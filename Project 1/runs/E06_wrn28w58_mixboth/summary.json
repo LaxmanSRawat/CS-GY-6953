@@ -1,0 +1,7 @@
+{
+ "name": "E06_wrn28w58_mixboth",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 200,
+ "val_acc_tta": 0.968
+}

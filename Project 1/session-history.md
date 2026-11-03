@@ -43,3 +43,17 @@ This is the running log of the project. Each session appends what was done, what
 **Error budget.** Cat and dog images are about 45% of the student's held-out errors (61 to 69 of about 145), which makes them the largest bucket. A stronger teacher is the main tool aimed at it.
 
 **A note on the leaderboard.** Matching 0.914 on the fitted line would take about 98.3 held-out, which is beyond any 5M CIFAR model we know of. The teams at the top have probably submitted many times, and the maximum of many noisy public scores (±0.009 each) drifts upward, so their private scores are likely lower than their public ones. Our aim is still the highest held-out accuracy, not chasing the public number.
+
+## Session 4, 2026-11-03: Omen back online, E06, and the shared GitHub repo
+
+**Omen.** The Omen box came back, and Tailscale is far faster than before (the 147 MB pack went over in about 10 s). `torch.compile` failed at first because Triton could not build its C helper without the Python headers, so `python3.12-dev` was installed with apt. A 200-epoch `wrn28_w58` run takes about an hour there (17 s per epoch), so Omen handles one student per hour alongside HPC.
+
+**E06 (mixup and CutMix without distillation) was rejected.** It reached 96.80, 0.26 below E03a, fixing 49 held-out images and breaking 62. Its mean confidence on held-out fell to 0.75 (0.89 for E05), and its cat/dog errors rose to 76, so mixing on every batch on top of label smoothing makes the student too soft at 200 epochs. This matters for the function-matching runs on HPC: if E07b (with mixing) beats E07c (without), the gain comes from the teachers' soft targets on mixed images and not from the mixing itself.
+
+**Fallback final.** F01 trains the E05 recipe (400 epochs) on all 50k images on Omen, so a solid submission exists whatever distillation does. It has no held-out score of its own, and E05's 97.24 stands in for it.
+
+**Shared repo.** The project is now in the private GitHub repo `LaxmanSRawat/CS-GY-6953` so a teammate can contribute. `.gitignore` keeps out `.env`, `.venv`, `hw1/`, `hw2/`, `data.zip`, the packed `.npz`, model weights and HPC archives; the raw `data/` folder, the code, run logs and logits are committed. Omen-specific notes moved to `CLAUDE.local.md` files and `scripts/omen.sh` is ignored, because the teammate has no access to Omen.
+
+**HPC.** The user started a 3-hour OOD session for the session 3 queue (E07b, T03, E07c).
+
+**Shift TTA (E12) adopted.** Averaging over a flip and 13 small shifts (up to 2 px, reflect-padded) instead of the flip alone added +0.20 to E03a, +0.10 to E05 (97.38) and +0.04 to T02 on held-out. Each gain alone is within noise, but the sign was positive for every model and the method costs nothing at training time, so final submissions use it: `python src/tta.py runs/<run>` writes `*_logits_shift.npy`, and `python src/predict.py runs/<run> --tta shift --tag ...` reads them. It takes about 2.5 minutes per student on the Mac.

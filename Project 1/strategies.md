@@ -22,6 +22,9 @@ All session 1 runs used 200 epochs on HPC (2026-11-01, about 2.6 GPU-hours in to
 | E04 | E03a + SAM (rho 0.05) | +0.3 to +0.6 | +0.3 | 96.94 (−0.12; fixes 46, breaks 52) | | rejected for the student |
 | E05 | E03a at 400 epochs | +0.2 to +0.5 | +0.2 | 97.24 (+0.18; fixes 54, breaks 45) | | just under the bar and within noise; kept as the default for long final runs |
 | T02 | Teacher `wrn28_10_T` + STRONG + SAM, seed 1 | +0.1 over T01 | — | 97.68 | not submitted | teacher; T01+T02 ensemble = **97.90** |
+| E06 | E03a + mixup/CutMix on every batch (`--mix both`, no unmixed tail), Omen | +0.2 to +0.4 | +0.2 | 96.80 (−0.26; fixes 49, breaks 62) | | rejected: mixing plus label smoothing over-softens the student (mean confidence 0.75 against 0.89) and costs cat/dog accuracy (76 errors against 61 to 69) |
+| E12 | Shift TTA: flip plus 13 reflect-padded shifts of up to 2 px (`src/tta.py`, `predict.py --tta shift`) | +0.1 | +0.1 | E03a +0.20, E05 +0.10 (97.38), T02 +0.04, over flip only | | **adopted** for final submissions: costs nothing at training time and the sign is positive for every model |
+| F01 | E05 recipe (400 epochs) on all 50k (`--val 0`), Omen, started 2026-11-03 | +0.1 to +0.2 public over E05 | — | no held-out (stands in as E05's 97.24) | | fallback final in case distillation does not pay off |
 
 Session 2 (HPC, 2026-11-02). "Fixes" and "breaks" count the held-out images a run gets right that E03a got wrong, and the reverse. A difference is only meaningful when the two counts differ by much more than their square root (about ±10 here), so every student result in session 2 is within noise of E03a: the student has plateaued at about 97.1 to 97.2 with this recipe.
 
