@@ -1,0 +1,21 @@
+{
+ "tag": "S_E07b_funmatch",
+ "runs": [
+  "runs/E07b_wrn28w58_funmatch"
+ ],
+ "params": 4805542,
+ "tta": "flip",
+ "pred_class_counts": [
+  171,
+  218,
+  204,
+  209,
+  198,
+  210,
+  186,
+  201,
+  206,
+  197
+ ],
+ "val_acc_tta": 0.9722
+}

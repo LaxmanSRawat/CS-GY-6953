@@ -1,0 +1,6 @@
+{
+ "name": "F01_wrn28w58_400ep_full",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 400
+}

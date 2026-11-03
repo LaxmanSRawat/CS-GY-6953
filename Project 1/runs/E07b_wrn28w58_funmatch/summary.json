@@ -1,0 +1,7 @@
+{
+ "name": "E07b_wrn28w58_funmatch",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 200,
+ "val_acc_tta": 0.9722
+}

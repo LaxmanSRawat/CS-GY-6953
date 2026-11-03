@@ -57,6 +57,11 @@ RUNS = [
     # ablation of E07b: same, without input mixing
     ("E07c_wrn28w58_funmatch_nomix", f"{BEST} --epochs 200 --teacher runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 "
                                      "--kd 1.0 --kd-t 1"),
+    # Session 4 (from 2026-11-03). E07b gained only +0.16 held-out but agrees with the teachers on 96.1% of test images
+    # (E03a 94.5%), so function matching carries the teachers' behaviour onto the shifted test set. Omen measures the
+    # long 3-teacher version on held-out (E07d, 600 epochs); this is the same recipe on all 50k, as the final candidate.
+    ("F02_wrn28w58_fm3_600ep_full", f"{BEST} --epochs 600 --val 0 --teacher runs/T01_wrn28_10_strong "
+                                    "runs/T02_wrn28_10_sam05 runs/T03_wrn28_10_sam05_ls0 --kd 1.0 --kd-t 1 --mix both"),
 ]
 WORKERS = min(8, os.cpu_count() or 1)
 """),
