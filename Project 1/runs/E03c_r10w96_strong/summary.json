@@ -1,0 +1,7 @@
+{
+ "name": "E03c_r10w96_strong",
+ "arch": "r10w96",
+ "params": 2755690,
+ "epochs": 200,
+ "val_acc_tta": 0.949
+}

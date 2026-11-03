@@ -1,0 +1,7 @@
+{
+ "name": "E07a_wrn28w58_kdT01",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 200,
+ "val_acc_tta": 0.971
+}

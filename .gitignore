@@ -1,0 +1,34 @@
+# Secrets and personal setup
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json
+Project 1/scripts/omen.sh
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Other coursework that is not part of the team project
+hw1/
+hw2/
+
+# Data: the raw data/ folder is committed; the zip (125 MB) duplicates it and the packed
+# .npz (147 MB) is rebuilt by src/pack_data.py. Both are over GitHub's 100 MB file limit.
+Project 1/data.zip
+Project 1/data/*.npz
+
+# Training outputs: weights and resume checkpoints are large (up to 139 MB per teacher).
+# Logs, configs, summaries and logits stay, so every run can be compared and ensembled.
+Project 1/runs/**/*.pt
+Project 1/runs/**/*.tmp
+Project 1/runs/_*/
+
+# HPC transfer archives: the bundle is rebuilt by hpc/make_bundle.sh, and the result
+# archives are already unpacked into runs/
+Project 1/hpc/cifar_hpc_bundle.zip
+Project 1/hpc/results/

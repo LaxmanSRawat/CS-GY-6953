@@ -1,0 +1,108 @@
+"""Build hpc/cifar_hpc.ipynb, the notebook that runs a queue of train.py commands in an OOD Jupyter session.
+
+OOD only allows interactive Jupyter (no sbatch), so the notebook is the job. Edit RUNS in the generated notebook
+(or here, then rebuild) to change the queue. Run: python hpc/make_notebook.py
+"""
+import json
+from pathlib import Path
+
+cells = [
+    ("markdown", """# CIFAR-10 ResNet challenge on NYU HPC (OOD Jupyter)
+
+1. Upload `cifar_hpc_bundle.zip` to the home folder with the OOD file browser, then in a Jupyter terminal run
+   `cd ~ && unzip -oq cifar_hpc_bundle.zip`. The first bundle carries the 147 MB data pack; later ones only code.
+2. Start a **GPU** Jupyter session (2 to 3 hours is fine, with at least 8 CPU cores), open this notebook and use
+   Run All. Idle GPU nodes are reclaimed after about 20 minutes, so start the queue straight after setup.
+3. The queue is meant to span several sessions. Runs checkpoint every 2 epochs and resume from `runs/<name>/last.pt`,
+   and finished runs (with `summary.json`) are skipped, so when a session ends, start a new one and Run All again.
+   At most 2 epochs are lost. Each epoch line shows `eta_min`, the minutes left for that run.
+4. Each finished run is packed straight away, so `~/cifar-resnet/results/` holds one `<run>.tar.gz` per finished run.
+   Download the new ones (any time, even mid-queue) and unpack them locally with
+   `for f in *.tar.gz; do tar -xzf "$f" -C "Project 1/runs"; done`."""),
+    ("code", """import os, subprocess, sys, time, json, shutil
+from pathlib import Path
+PROJ = Path.home() / "cifar-resnet"
+SCRATCH = Path(os.environ.get("SCRATCH", Path.home()))
+ENV = SCRATCH / "cifar_env"
+os.chdir(PROJ)
+print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"], capture_output=True, text=True).stdout)
+assert (PROJ / "data" / "cifar_pack.npz").exists(), "data/cifar_pack.npz missing: upload the data bundle first"
+"""),
+    ("code", """# One-time environment on scratch (a few minutes). torch wheels bundle their own CUDA libraries.
+PY = ENV / "bin" / "python"
+if not PY.exists():
+    subprocess.run([sys.executable, "-m", "venv", str(ENV)], check=True)
+    subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-cache-dir", "torch", "torchvision", "numpy", "pandas"], check=True)
+print(subprocess.run([str(PY), "-c", "import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"],
+                     capture_output=True, text=True))
+"""),
+    ("code", """# The queue: (run name, train.py arguments). Edit freely; finished runs are skipped.
+# Session 1 (2026-11-01, all finished): E01, E02, E03a-c and T01; their run folders stay on the cluster and are
+# skipped. Session 2 changes one thing at a time from E03a (wrn28_w58 + STRONG, 200 epochs, held-out 97.06).
+STRONG = "--aug ta --cutout 0.5 --ls 0.1 --ema 0.999"
+BEST = f"--arch wrn28_w58 {STRONG}"
+RUNS = [
+    ("E07a_wrn28w58_kdT01", f"{BEST} --epochs 200 --teacher runs/T01_wrn28_10_strong --kd 0.9 --kd-t 4"),
+    ("E04_wrn28w58_sam05", f"{BEST} --epochs 200 --sam 0.05"),
+    ("E05_wrn28w58_400ep", f"{BEST} --epochs 400"),
+    # second teacher for E08 (ensemble distillation); over the limit on purpose, never submitted on its own
+    ("T02_wrn28_10_sam05", f"--arch wrn28_10_T --epochs 200 {STRONG} --sam 0.05 --allow-over-limit --seed 1"),
+    # Session 3 (from 2026-11-02). E07a's plain KD gave +0.04, so try function matching (Beyer et al. 2022): KD loss
+    # only (--kd 1), T=1, teacher = T01+T02 ensemble (97.90 held-out), and mixup/CutMix inputs that the teachers also see.
+    ("E07b_wrn28w58_funmatch", f"{BEST} --epochs 200 --teacher runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 "
+                               "--kd 1.0 --kd-t 1 --mix both"),
+    # third teacher without label smoothing (LS teachers distill worse, Mueller et al. 2019)
+    ("T03_wrn28_10_sam05_ls0", f"--arch wrn28_10_T --epochs 200 --aug ta --cutout 0.5 --ema 0.999 --sam 0.05 "
+                               "--allow-over-limit --seed 2"),
+    # ablation of E07b: same, without input mixing
+    ("E07c_wrn28w58_funmatch_nomix", f"{BEST} --epochs 200 --teacher runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 "
+                                     "--kd 1.0 --kd-t 1"),
+]
+WORKERS = min(8, os.cpu_count() or 1)
+"""),
+    ("code", """def run(name, args):
+    out = PROJ / "runs" / name
+    if (out / "summary.json").exists():
+        print("skip", name); return
+    out.mkdir(parents=True, exist_ok=True)
+    cmd = f"{PY} src/train.py {args} --workers {WORKERS} --out runs/{name}"
+    print(">>", cmd, flush=True)
+    with open(out / "stdout.log", "a") as log:
+        p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in p.stdout:
+            log.write(line); log.flush()
+            if line.startswith(("{", "SUMMARY", "resumed", "Traceback")) or "Error" in line:
+                print(line, end="", flush=True)
+        p.wait()
+    if p.returncode:
+        print(f"{name} failed with code {p.returncode}; see {out / 'stdout.log'}")
+    else:
+        pack(name)
+
+def pack(name):
+    # One small archive per finished run (no last.pt), ready for the OOD file browser
+    (PROJ / "results").mkdir(exist_ok=True)
+    subprocess.run(["tar", "czf", f"results/{name}.tar.gz", "--exclude=last.pt", "-C", "runs", name], check=True)
+    print(f"packed ~/cifar-resnet/results/{name}.tar.gz", flush=True)
+
+for name in [n for n, _ in RUNS if (PROJ / "runs" / n / "summary.json").exists()]:
+    if not (PROJ / "results" / f"{name}.tar.gz").exists():
+        pack(name)
+print("to do:", [n for n, _ in RUNS if not (PROJ / "runs" / n / "summary.json").exists()])
+for name, args in RUNS:
+    run(name, args)
+"""),
+]
+
+nb = {
+    "cells": [
+        {"cell_type": t, "metadata": {}, "source": s.splitlines(keepends=True),
+         **({"outputs": [], "execution_count": None} if t == "code" else {})}
+        for t, s in cells
+    ],
+    "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
+    "nbformat": 4, "nbformat_minor": 5,
+}
+out = Path(__file__).with_name("cifar_hpc.ipynb")
+out.write_text(json.dumps(nb, indent=1))
+print("wrote", out)

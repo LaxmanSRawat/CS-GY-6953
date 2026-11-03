@@ -1,0 +1,7 @@
+{
+ "name": "E05_wrn28w58_400ep",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 400,
+ "val_acc_tta": 0.9724
+}

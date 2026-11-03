@@ -1,0 +1,45 @@
+# Session history
+
+This is the running log of the project. Each session appends what was done, what worked, what didn't, and by how much, so that a later session can pick up the context by reading it top to bottom. The newest session is at the bottom. Detailed scores live in `strategies.md`; this log explains them.
+
+## Session 1, 2026-11-01: setup, rules, data audit and pipeline
+
+**Rules and the board.** The rules came from the Kaggle CLI (`kaggle competitions pages --content`), because WebFetch got a 404 from the page. The model must be a residual CNN with at most 5M trainable parameters, trained from scratch on the provided 50k images. Distillation is allowed from teachers trained the same way, and those teachers can be any size. The 2,000 test images split evenly into public and private halves, there are 5 submissions a day, and Kaggle closes on 2026-11-07 at 04:59 UTC. The public top was 0.914 among 36 teams, which is low for CIFAR-10 and was the first sign that the test images are shifted.
+
+**Data audit.** The training set is standard CIFAR-10 train, with 5,000 images per class and float64 channel means of 0.4914, 0.4822 and 0.4465. The test images are brighter (0.513, 0.498, 0.461) and higher in contrast (std 0.265 against 0.247), and none of them is a near-duplicate of a training image, so the test set looks like a newly collected CIFAR-style set. For that reason the plan ranks ideas on held-out CIFAR data and uses the public board only to check that a gain survives the shift. One false alarm cost a few minutes: a float32 mean over 150M values came out as 0.328, which looked like a changed training set until the float64 recomputation fixed it. Image statistics should always be computed in float64.
+
+**Pipeline.** `src/pack_data.py` packs the PNGs into one 147 MB `.npz`. `src/models.py` holds a configurable ResNet: the main candidates are `r18w42` (4.81M), `wrn28_w58` (4.80M), `wrn22_4` (4.30M) and `r10w96` (2.76M), and `_T` teachers go up to 36M. `src/train.py` trains with a fixed stratified held-out split and supports TrivialAugment, cutout, mixup and CutMix, label smoothing, EMA, SAM and distillation, saving flip-TTA logits and resuming from `last.pt`. `src/predict.py` writes a checked submission and refuses any model or ensemble over 5M parameters. All of it passed a smoke test on the Mac's MPS backend, covering SAM, EMA, mixing, distillation, resuming and the over-limit refusal. The test caught one bug, where the saved RNG state was loaded onto the GPU device and broke resuming, and it has been fixed.
+
+**Compute.** Omen was offline in Tailscale (last seen 20 hours earlier), the Torch login only resolves on the NYU VPN, and Lightning AI and Colab are out of credits. That leaves Omen, driven by `scripts/omen.sh`, and NYU HPC through interactive OOD Jupyter only (no sbatch), driven by `hpc/cifar_hpc.ipynb` from `hpc/make_bundle.sh`.
+
+**Next.** Once a GPU is up, run E01 (baseline) and E02 (strong recipe) to get the first submission and the first held-out vs public pair, then start the 36M teacher early, because distillation (E07) is the largest expected gain and the teacher takes the longest to train.
+
+**Later the same day: short HPC sessions.** The user can usually get only 2 to 3 hour GPU sessions on OOD, so the queue now spans several sessions. Checkpoints are written every 2 epochs (down from 5), every finished run is packed on its own as `results/<run>.tar.gz` so it can be downloaded mid-queue, and each epoch line prints `eta_min`. The plan is to keep the short student runs on HPC and move the long 36M teacher to Omen, where it can run unattended overnight, as soon as Omen is back online.
+
+## Session 2, 2026-11-01 (evening): first HPC results
+
+**What ran.** The user ran the original notebook's six-run queue in one HPC session of under 3 hours, so the newer bundle was not needed. The GPU was fast: about 9 s per epoch for `wrn28_w58` and 11 s for the 36M teacher, which comes to about 30 minutes per 200-epoch student and 38 minutes for the teacher. The results archive is kept in `hpc/results/`, and the runs are unpacked in `runs/`.
+
+**What worked.** The strong recipe (TrivialAugment, cutout, label smoothing 0.1 and EMA) lifted the ResNet-18 layout from 95.84 to 96.60, which is +0.76 against a bar of +0.4. The WRN-28 layout at the same size (`wrn28_w58`, 4.81M) then reached 97.06, another +0.46 against a bar of +0.3, and it is the current best legal model. `wrn22_4` came close at 96.96 with only 4.30M parameters. The 36M teacher reached 97.60.
+
+**What didn't.** `r10w96` (2.76M, one block per stage) fell to 94.90, so shallow and very wide is clearly worse. Averaging the teacher with the students gave nothing over the teacher alone. EMA mattered most early on and was worth almost nothing by epoch 200, so it is cheap insurance and not a source of gains.
+
+**What the numbers say about the test.** Students agree with the teacher on 97.6% of held-out images but only on 94.2% of test images, and their mean confidence drops from 0.887 to 0.852, so the shift is real and costs every model a few points. Cat and dog confusions are 29% of the held-out errors.
+
+**Next.** Three submission files are ready (E01, E02, E03a), which will give three held-out vs public pairs to check that validation tracks the board. They are waiting for the user's go-ahead. The session 2 queue (16 KB code bundle; data and session 1 runs are already on the cluster) runs distillation from T01 (E07a), SAM (E04), 400 epochs (E05) and a second, SAM-trained teacher (T02), each one change from E03a.
+
+**First leaderboard scores (2026-11-01 22:58 UTC, with the user's go-ahead).** E01 scored 0.853, E02 0.875 and E03a 0.880 on the public board, against held-out scores of 95.84, 96.60 and 97.06. The order matches, so held-out is safe for ranking ideas. The level is about 9 points below held-out, larger than the 5 points assumed, and that gap is now the largest bucket. A shift test on held-out data showed that the measured brightness and contrast change costs nothing and that sharpening costs about 1 point at most. There are no JPEG artifacts, so the gap comes from harder, re-collected images and not from processing. A rough probit fit through the three points says a public score of 0.914 needs about 98.3 held-out, which is 1.2 points above the current best. The likely route is distillation, SAM, longer training and training on all 50k images, all of which are queued or planned. Two submissions remain until the reset at 00:00 UTC.
+
+## Session 3, 2026-11-02: session 2 results and a new distillation plan
+
+**What ran.** The session 2 queue finished on HPC: distillation from T01 (E07a), SAM (E04), 400 epochs (E05) and a second teacher trained with SAM (T02). The archives are in `hpc/results/` and unpacked in `runs/`.
+
+**What didn't work.** None of the student changes cleared its bar. Plain distillation from T01 gave 97.10 (+0.04), SAM on the student gave 96.94 (−0.12), and 400 epochs gave 97.24 (+0.18, just under the +0.2 bar). An image-by-image comparison with E03a shows all three are within noise, since each fixes and breaks a similar number of images (43/41, 46/52 and 54/45). The student seems to have plateaued at about 97.1 to 97.2 with this recipe. SAM did help the big teacher a little (T02 reached 97.68 against T01's 97.60), and the two teachers together reach 97.90.
+
+**Why distillation probably failed.** The teacher was trained with label smoothing, which is known to strip out the class-similarity information distillation relies on. On top of that, T=4 flattened its outputs and the teacher was only 0.5 points ahead. The code itself is correct, because the teacher sees exactly the augmented image the student sees.
+
+**What changes.** Session 3 tests function matching (Beyer et al. 2022): a KD-only loss at T=1 against the T01+T02 ensemble, on mixup and CutMix inputs (E07b), the same without mixing (E07c), and a third teacher without label smoothing (T03). If E07b works, the next step is longer runs, since that method is known to keep improving with training length, and then a final run on all 50k images.
+
+**Error budget.** Cat and dog images are about 45% of the student's held-out errors (61 to 69 of about 145), which makes them the largest bucket. A stronger teacher is the main tool aimed at it.
+
+**A note on the leaderboard.** Matching 0.914 on the fitted line would take about 98.3 held-out, which is beyond any 5M CIFAR model we know of. The teams at the top have probably submitted many times, and the maximum of many noisy public scores (±0.009 each) drifts upward, so their private scores are likely lower than their public ones. Our aim is still the highest held-out accuracy, not chasing the public number.

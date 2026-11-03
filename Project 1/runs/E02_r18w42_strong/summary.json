@@ -1,0 +1,7 @@
+{
+ "name": "E02_r18w42_strong",
+ "arch": "r18w42",
+ "params": 4814764,
+ "epochs": 200,
+ "val_acc_tta": 0.966
+}

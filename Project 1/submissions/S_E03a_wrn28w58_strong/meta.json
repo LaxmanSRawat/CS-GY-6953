@@ -1,0 +1,20 @@
+{
+ "tag": "S_E03a_wrn28w58_strong",
+ "runs": [
+  "runs/E03a_wrn28w58_strong"
+ ],
+ "params": 4805542,
+ "pred_class_counts": [
+  173,
+  219,
+  195,
+  200,
+  196,
+  223,
+  181,
+  204,
+  207,
+  202
+ ],
+ "val_acc_tta": 0.9706
+}

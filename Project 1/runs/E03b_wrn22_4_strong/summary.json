@@ -1,0 +1,7 @@
+{
+ "name": "E03b_wrn22_4_strong",
+ "arch": "wrn22_4",
+ "params": 4298970,
+ "epochs": 200,
+ "val_acc_tta": 0.9696
+}

@@ -1,0 +1,7 @@
+{
+ "name": "T01_wrn28_10_strong",
+ "arch": "wrn28_10_T",
+ "params": 36479194,
+ "epochs": 200,
+ "val_acc_tta": 0.976
+}

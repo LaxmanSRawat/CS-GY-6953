@@ -1,0 +1,20 @@
+{
+ "tag": "S_E02_r18w42_strong",
+ "runs": [
+  "runs/E02_r18w42_strong"
+ ],
+ "params": 4814764,
+ "pred_class_counts": [
+  167,
+  210,
+  202,
+  213,
+  196,
+  218,
+  180,
+  199,
+  212,
+  203
+ ],
+ "val_acc_tta": 0.966
+}
