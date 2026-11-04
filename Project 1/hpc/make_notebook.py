@@ -66,15 +66,28 @@ RUNS = [
     # (about 5.3 h, two sessions). F02 follows only if there is time; E07d/E07e are valid finals on their own.
     ("E07e_wrn28w58_fm3_1200ep", f"{BEST} --epochs 1200 --teacher runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 "
                                  "runs/T03_wrn28_10_sam05_ls0 --kd 1.0 --kd-t 1 --mix both"),
+    # Session 6 (from 2026-11-04). E07e (1200 epochs) gave 97.70, so the student is saturated: 83 of E07d's 110
+    # held-out errors are also teacher errors, and the teachers disagree much more on the test images (95.2-95.5%)
+    # than on held-out (98.4%). So add a fourth teacher with T03's recipe (~73 min) and distill from all four (~3.2 h).
+    # E07f runs only if the four-teacher ensemble beats the three-teacher one on held-out (GATES below).
+    ("T04_wrn28_10_sam05_ls0_s3", f"--arch wrn28_10_T --epochs 200 --aug ta --cutout 0.5 --ema 0.999 --sam 0.05 "
+                                  "--allow-over-limit --seed 3"),
+    ("E07f_wrn28w58_fm4_600ep", f"{BEST} --epochs 600 --teacher runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 "
+                                "runs/T03_wrn28_10_sam05_ls0 runs/T04_wrn28_10_sam05_ls0_s3 --kd 1.0 --kd-t 1 --mix both"),
     ("F02_wrn28w58_fm3_600ep_full", f"{BEST} --epochs 600 --val 0 --teacher runs/T01_wrn28_10_strong "
                                     "runs/T02_wrn28_10_sam05 runs/T03_wrn28_10_sam05_ls0 --kd 1.0 --kd-t 1 --mix both"),
 ]
 WORKERS = min(8, os.cpu_count() or 1)
+TEACHERS3 = ["runs/T01_wrn28_10_strong", "runs/T02_wrn28_10_sam05", "runs/T03_wrn28_10_sam05_ls0"]
+# A gated run starts only if its check passes; the check runs when the queue reaches it.
+GATES = {"E07f_wrn28w58_fm4_600ep": (TEACHERS3, TEACHERS3 + ["runs/T04_wrn28_10_sam05_ls0_s3"])}
 """),
     ("code", """def run(name, args):
     out = PROJ / "runs" / name
     if (out / "summary.json").exists():
         print("skip", name); return
+    if name in GATES and not gate_passes(*GATES[name]):
+        print("gate failed, skip", name); return
     out.mkdir(parents=True, exist_ok=True)
     cmd = f"{PY} src/train.py {args} --workers {WORKERS} --out runs/{name}"
     print(">>", cmd, flush=True)
@@ -89,6 +102,17 @@ WORKERS = min(8, os.cpu_count() or 1)
         print(f"{name} failed with code {p.returncode}; see {out / 'stdout.log'}")
     else:
         pack(name)
+
+def gate_passes(old, new):
+    # The new teacher set must beat the old one on held-out (softmax average of the saved logits)
+    accs = []
+    for runs in (old, new):
+        r = subprocess.run([str(PY), "src/compare.py", *runs, "--ensemble"], capture_output=True, text=True)
+        if r.returncode:
+            print(r.stderr); return False
+        accs.append(float(r.stdout.split()[-1]))
+    print(f"gate: {len(old)} teachers {accs[0]:.4f}, {len(new)} teachers {accs[1]:.4f}", flush=True)
+    return accs[1] > accs[0]
 
 def pack(name):
     # One small archive per finished run (no last.pt), ready for the OOD file browser

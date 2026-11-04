@@ -2,6 +2,7 @@
 
   python src/compare.py runs/E07e_wrn28w58_fm3_1200ep                      # against E07d and the three teachers
   python src/compare.py runs/A runs/B --ref runs/E03a_wrn28w58_strong
+  python src/compare.py runs/T01_wrn28_10_strong runs/T02_wrn28_10_sam05 --ensemble   # held-out of the softmax average
 
 For each run it prints held-out accuracy (flip TTA, and shift TTA when tta.py has been run), the images it fixes and
 breaks against the reference, cat/dog errors, agreement with the teacher ensemble on the test images, the number of
@@ -37,10 +38,14 @@ def main():
     p.add_argument("--ref", default="runs/E07d_wrn28w58_fm3_600ep")
     p.add_argument("--teachers", nargs="*", default=TEACHERS)
     p.add_argument("--data", default=str(ROOT / "data" / "cifar_pack.npz"))
+    p.add_argument("--ensemble", action="store_true", help="only print the held-out accuracy of the runs averaged")
     args = p.parse_args()
     y = np.load(args.data)["y_train"]
     _, va = val_split(y, 5000)
     yv = y[va]
+    if args.ensemble:
+        print(f"{(np.mean([softmax(load(r, 'val')) for r in args.runs], 0).argmax(1) == yv).mean():.4f}")
+        return
     ref_v, ref_t = load(args.ref, "val").argmax(1), load(args.ref, "test").argmax(1)
     teach_t = np.mean([softmax(load(t, "test")) for t in args.teachers], 0).argmax(1)
     print(f"reference {Path(args.ref).name}: held-out {(ref_v == yv).mean():.4f}, "
