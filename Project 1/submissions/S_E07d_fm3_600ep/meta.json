@@ -1,0 +1,21 @@
+{
+ "tag": "S_E07d_fm3_600ep",
+ "runs": [
+  "runs/E07d_wrn28w58_fm3_600ep"
+ ],
+ "params": 4805542,
+ "tta": "flip",
+ "pred_class_counts": [
+  174,
+  220,
+  208,
+  206,
+  194,
+  210,
+  184,
+  202,
+  205,
+  197
+ ],
+ "val_acc_tta": 0.978
+}
