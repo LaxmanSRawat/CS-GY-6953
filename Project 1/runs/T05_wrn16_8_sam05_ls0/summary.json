@@ -1,0 +1,7 @@
+{
+ "name": "T05_wrn16_8_sam05_ls0",
+ "arch": "wrn16_8_T",
+ "params": 10961370,
+ "epochs": 200,
+ "val_acc_tta": 0.975
+}
