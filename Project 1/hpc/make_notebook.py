@@ -4,6 +4,7 @@ OOD only allows interactive Jupyter (no sbatch), so the notebook is the job. Edi
 (or here, then rebuild) to change the queue. Run: python hpc/make_notebook.py
 """
 import json
+import os
 from pathlib import Path
 
 cells = [
@@ -76,7 +77,14 @@ RUNS = [
                                 "runs/T03_wrn28_10_sam05_ls0 runs/T04_wrn28_10_sam05_ls0_s3 --kd 1.0 --kd-t 1 --mix both"),
     ("F02_wrn28w58_fm3_600ep_full", f"{BEST} --epochs 600 --val 0 --teacher runs/T01_wrn28_10_strong "
                                     "runs/T02_wrn28_10_sam05 runs/T03_wrn28_10_sam05_ls0 --kd 1.0 --kd-t 1 --mix both"),
+    # Open for teammates (strategies.md): a teacher with a different architecture for variety (about 40 min on an A100).
+    # Build a bundle with only this run: ONLY_RUNS=T05_wrn16_8_sam05_ls0 bash hpc/make_bundle.sh --data
+    ("T05_wrn16_8_sam05_ls0", "--arch wrn16_8_T --epochs 200 --aug ta --cutout 0.5 --ema 0.999 --sam 0.05 "
+                              "--allow-over-limit --seed 4"),
 ]
+ONLY = None  # replaced at build time by ONLY_RUNS (space-separated run names); None keeps the whole queue
+if ONLY:
+    RUNS = [r for r in RUNS if r[0] in ONLY]
 WORKERS = min(8, os.cpu_count() or 1)
 TEACHERS3 = ["runs/T01_wrn28_10_strong", "runs/T02_wrn28_10_sam05", "runs/T03_wrn28_10_sam05_ls0"]
 # A gated run starts only if its check passes; the check runs when the queue reaches it.
@@ -128,6 +136,10 @@ for name, args in RUNS:
     run(name, args)
 """),
 ]
+
+only = os.environ.get("ONLY_RUNS", "").split()
+if only:
+    cells = [(t, s.replace("ONLY = None", f"ONLY = {only!r}")) for t, s in cells]
 
 nb = {
     "cells": [
