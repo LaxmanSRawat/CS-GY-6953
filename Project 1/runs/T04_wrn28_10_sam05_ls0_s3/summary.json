@@ -1,0 +1,7 @@
+{
+ "name": "T04_wrn28_10_sam05_ls0_s3",
+ "arch": "wrn28_10_T",
+ "params": 36479194,
+ "epochs": 200,
+ "val_acc_tta": 0.979
+}
