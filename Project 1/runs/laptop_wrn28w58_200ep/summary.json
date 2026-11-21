@@ -1,0 +1,7 @@
+{
+ "name": "laptop_wrn28w58_200ep",
+ "arch": "wrn28_w58",
+ "params": 4805542,
+ "epochs": 20,
+ "val_acc_tta": 0.9202
+}

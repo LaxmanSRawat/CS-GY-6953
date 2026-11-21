@@ -1,0 +1,21 @@
+{
+ "tag": "S_laptop_20ep",
+ "runs": [
+  "runs/laptop_wrn28w58_200ep"
+ ],
+ "params": 4805542,
+ "tta": "flip",
+ "pred_class_counts": [
+  166,
+  220,
+  192,
+  206,
+  202,
+  211,
+  188,
+  202,
+  208,
+  205
+ ],
+ "val_acc_tta": 0.9202
+}
