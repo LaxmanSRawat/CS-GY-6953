@@ -29,7 +29,7 @@ P02s1_v3           train --prompt v3 --seed 1 --eval-train
 P02_v3_train       eval  --adapter runs/P02_v3/adapter --split train
 P01_v2_train       eval  --adapter runs/P01_starter_v2/adapter --split train
 
-# Session 4 (planned 2026-12-04): E02 (v3, 2 epochs; val 99.3, train 99.1) is the reference; one change each.
+# Session 4 (2026-12-04, job 56756, all DONE): E02 as the reference.
 # H01/H02 are the unbiased check of "2 epochs": both train on the same 1,500 questions and are scored on the 300
 # held out (compare.py --split holdout). Run with 4 lanes (the default since session 4); out-of-memory runs retry.
 E03_v3_2ep_g8      train --prompt v3 --epochs 2 --num-gen 8 --batch 32 --eval-train
@@ -37,3 +37,11 @@ R01_v3_2ep_steps   train --prompt v3 --epochs 2 --reward steps --eval-train
 T01_v3_2ep_t12     train --prompt v3 --epochs 2 --temperature 1.2 --eval-train
 H02_v3_2ep_ho      train --prompt v3 --epochs 2 --holdout 300
 H01_v3_1ep_ho      train --prompt v3 --holdout 300
+
+# Session 5 (planned 2026-12-04): E02 is the reference; one change each. A01/A02 spend the parameter budget
+# differently (the starter layout uses 540,672 of 1,000,000); E02s1/E02s2 measure how often v3 runs collapse and
+# give more candidates to choose the final model from on validation.
+A01_v3_2ep_r7attn  train --prompt v3 --epochs 2 --rank 7 --alpha 14 --targets q_proj,k_proj,v_proj,o_proj --eval-train
+A02_v3_2ep_r1all   train --prompt v3 --epochs 2 --rank 1 --alpha 2 --targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj --eval-train
+E02s1_v3_2ep       train --prompt v3 --epochs 2 --seed 1 --eval-train
+E02s2_v3_2ep       train --prompt v3 --epochs 2 --seed 2 --eval-train

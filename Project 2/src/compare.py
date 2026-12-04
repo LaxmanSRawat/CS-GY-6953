@@ -71,6 +71,11 @@ def main():
             row[d[0].upper()] = v[v.difficulty == d].ok.mean() * 100
         for t, g in v.groupby("template"):
             row[t] = g.ok.mean() * 100
+        # Collapse check: share of "N * N - N" answers whose first line multiplies by a multiple of ten (the split
+        # taught by prompt v3). Healthy v3 runs split 98%; collapsed runs (T01, H02) about 6%.
+        mm = v[v.expression.map(C.template_of) == "N * N - N"]
+        if len(mm):
+            row["split%"] = mm.completion.str.split("\n").str[0].str.match(r"^\s*\d+\s*\*\s*\d0\s*=").mean() * 100
         if rv is not None and Path(run) != Path(ref):
             m = v.merge(rv[["id", "pred"]], on="id", suffixes=("", "_ref"))
             ref_ok = (m.pred_ref == m.answer).fillna(False).astype(bool)
@@ -89,7 +94,7 @@ def main():
                 print(f"    {r.expression} = {r.answer}, got {r.pred}: {r.completion!r}")
     df = pd.DataFrame(rows).T
     order = ["acc", "E", "M", "H"] + sorted(c for c in df.columns if "N" in c) + \
-        [c for c in ("fix", "break", "test_agree") if c in df.columns]
+        [c for c in ("split%", "fix", "break", "test_agree") if c in df.columns]
     print(f"\n{args.split} split; reference for fix/break/test_agree: {Path(ref).name}")
     print(df[order].round(1).to_string())
 

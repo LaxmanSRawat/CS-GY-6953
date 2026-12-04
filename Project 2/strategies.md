@@ -46,5 +46,11 @@ Every approach planned or tried, with its expected gain and reject line set **be
 
 | ID | Change | Why | Expected | Reject if below |
 |----|--------|-----|----------|-----------------|
-| A01 | LoRA layout: r=4 on q,k,v,o or r=1 on every linear layer (same 540k budget), then up to about 946k | arithmetic is thought to live partly in the MLPs | +1 to +3 | +3 |
+**HPC session 5 queue** (`hpc/queue.txt`, 4 lanes), each one change from E02. A prompt `v5` that subtracts the 2-digit number from the units product first was dropped before running: that product is smaller than the number subtracted in 21 to 26% of these questions (a negative intermediate), and E02 is as accurate when the final subtraction borrows into the hundreds as when it does not (95.4 against 95.2 on the training set), so borrowing is not what goes wrong. The errors look like general imprecision, which points at capacity. `compare.py` now prints `split%` (the collapse check: 98 in healthy `v3` runs, 6 in collapsed ones).
+
+| ID | Change | Why | Expected | Reject if below |
+|----|--------|-----|----------|-----------------|
+| A01 | E02 with LoRA rank 7 (alpha 14) on q, k, v and o: 946,176 parameters | uses 95% of the budget instead of 54%, and adds the key and output projections | +0.3 to +1 on hard | validation ≥ E02, training set fixes − breaks ≥ 6, split% ≥ 95 |
+| A02 | E02 with LoRA rank 1 (alpha 2) on every linear layer, MLP included: 549,888 parameters | arithmetic is thought to sit partly in the MLPs; same budget as the starter | +0.3 to +1 on hard | same as A01 |
+| E02s1, E02s2 | E02 with seeds 1 and 2 | how often `v3` runs collapse (2 of 10 so far), and more candidates to choose the final model from on validation | 0 | — (a seed with validation ≥ E02 and a better training-set score is a final candidate) |
 | S01 | SFT warm start on `<expression>` then `FINAL: <answer>` from training labels only, then GRPO | teaches format directly; report SFT-only separately | +3 to +8 | +3 over the best GRPO-only run. **Ask the user first** whether SFT targets with intermediate steps computed from training expressions count as "provided answers" (likely not; answer-only targets are safe) |
