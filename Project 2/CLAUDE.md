@@ -1,0 +1,51 @@
+# CLAUDE.md - Project 2: Arithmetic Reasoning with LoRA and GRPO
+
+**Competition**: Kaggle `nyu-dl-f26-project-2` (pass the slug explicitly; the CLI default is still Project 1's competition, and `kaggle competitions pages` ignores its argument, so read pages through the Python API: `KaggleApi().competition_list_pages('nyu-dl-f26-project-2')`).
+**Deadlines**: Kaggle closes **2026-12-13 23:59 ET** (2026-12-14 04:59 UTC). The report (PDF, at most 8 pages, every member uploads to Brightspace) is due **2026-12-15 23:59 ET**.
+**Goal**: the top of the private leaderboard. On 2026-12-03 the public board had 2 teams, with a top score of 0.878.
+
+**Read before working**: [strategies.md](strategies.md) (every idea, its bar and its result) and [session-history.md](session-history.md) (the running log; append to it at the end of every session). Follow the same playbook as Project 1: set a bar before each experiment, change one thing at a time, and log rejected ideas as well as adopted ones.
+
+## Rules that constrain every decision
+
+- **Base model: Qwen2.5-0.5B-Instruct, frozen.** Train only LoRA adapter parameters, **at most 1,000,000 trainable parameters**. No other pretrained models or adapters, and no separate model. `src/train_grpo.py` refuses an over-limit layout and asserts the trainable count. `python src/common.py` prints the count of common layouts (the starter, rank 8 on q/v, has 540,672).
+- **GRPO is required.** An SFT warm start is allowed on the provided training questions and answers only, and if used, the SFT-only result and GRPO's contribution must be reported separately.
+- **Data**: train only on `train.csv` (1,800). `validation.csv` (300) is for evaluation and model selection only, never training. No training on test questions, no external data and **no additional generated labelled arithmetic problems**. The training reward may compare against the training labels.
+- **Inference**: one greedy completion per question, **at most 128 new tokens**, a fixed prompt template and a fixed answer parser. The prompt must not use the row id or the difficulty label. No sampling, reranking, ensembling, calculators, Python arithmetic, solvers, external LLMs or answer lookup. The response must end with a separate line `FINAL: <integer>`.
+- 5 submissions per day per team. The public board is 30% of the 600 test questions (180), so a public score has a standard error of about 0.03; rank ideas on validation, not the board.
+- Deliverables: a public GitHub repository with code, commands, configs, seeds, the final adapter, the submission CSV and the exact inference script, plus the report. The report needs the base model, the supplied GRPO baseline and the final method compared, at least one controlled variation, overall and per-difficulty validation accuracy, the LoRA config and parameter count, the GPU type and training time, a training-reward plot, and representative successes and failures. Course staff may rerun the adapter on a fresh hidden set, so avoid anything tuned to these exact questions.
+
+## Open questions
+
+- **Official starter notebook, prompt and parser.** The pages mention a "supplied GRPO baseline", a "provided answer parser" and a course handout, but none came with the Kaggle data. Until they arrive, `src/common.py` uses our own prompt (`v1`) and a strict parser (the last line that is exactly `FINAL: <int>`), and every summary also records `acc_lenient_parser` (any `FINAL: <int>` anywhere) to show how much the parser choice matters. When the official files arrive, put them in `starter/`, switch `parse_answer` to the official parser and re-score.
+
+## Data facts (audit on 2026-12-03)
+
+- Six templates, 300 training questions each (50 per template in validation, 100 in test): easy `N + N` and `N - N` (two-digit operands); medium `N * N` (two-digit times one-digit) and `N + N * N`; hard `(N - N) * N` and `N * N - N` (two-digit times two-digit, minus two-digit). Answers are integers from 0 to 9,644 and never negative. Every label equals the evaluated expression, there are no duplicates, and no expression appears in more than one split.
+- Validation has 100 questions per difficulty, so a per-difficulty accuracy has a standard error of about 0.04 and the overall one about 0.025. Compare runs question by question (fixes against breaks), not only by the headline number.
+
+## Code layout and commands
+
+All commands run from `Project 2/`, with `../.venv/bin/python` on the Mac.
+
+- `src/common.py`: the data loader, the prompt templates (`PROMPTS`; `v2` adds one worked example as an earlier chat turn, see P00), the parser, the reward functions (`REWARDS`) and the LoRA parameter budget.
+- `src/evaluate.py`: **the inference script for submissions.** Greedy decoding with every generation option set explicitly (the model's own `generation_config` would otherwise add sampling and `repetition_penalty=1.1`). `--adapter <run>/adapter` or none for the frozen base, `--split validation|test|train`; the prompt defaults to the one the adapter was trained with. `evaluate_split()` writes `<split>_completions.jsonl` and `<split>_summary.json` (overall, per-difficulty and per-template accuracy, format rate and the lenient-parser accuracy), and for the test split `submission.csv`. It sets `USE_HUB_KERNELS=NO` before importing transformers, because transformers 5 otherwise fetches GPU kernels from the Hub, which broke HW3's offline HPC jobs.
+- `src/train_grpo.py`: one GRPO run with TRL's `GRPOTrainer`. The defaults are the described starter (LoRA r=8, alpha 16 on q/v, starter reward, group size 4, 64 completion tokens, KL beta 0.04, lr 5e-5, 16 completions per step, 1 epoch). It writes `config.json`, `log.jsonl` (reward, KL and length per step), `adapter/`, the validation and test completions and summaries, `submission.csv` (ready for Kaggle) and `summary.json` (GPU, number of runs sharing it, training minutes, first and last reward, validation accuracy). Each step prints a `[progress]` line with the reward and an ETA. Checkpoints go to `trainer/` every 50 steps (ignored by git), and re-running the same command resumes.
+- Smoke test on the Mac (MPS, under a minute): `../.venv/bin/python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --batch 8 --eval-limit 12 --eval-batch 12`, then delete `runs/_smoke`. The Mac is too slow for real runs (about 10 s per step, and far slower with two processes sharing MPS).
+- Kaggle: `../.venv/bin/kaggle competitions submit nyu-dl-f26-project-2 -f runs/<run>/submission.csv -m "<id>: <what>"`, and `... submissions nyu-dl-f26-project-2`, `... leaderboard nyu-dl-f26-project-2 -s`. Submit only after a validation check and with the user's go-ahead, and record every submission in `strategies.md`.
+
+## Compute: NYU HPC only
+
+All GPU work runs on NYU HPC (ood-burst, account `cs_gy_6923-2026fa`, partition `c12m85-a100-1`, one A100 40 GB with 12 vCPUs); the user decided on 2026-12-03 not to use Omen for this project. Every run lands in `runs/<id>_<name>/` and scores the same validation set, so results are comparable across sessions. The scripts in `hpc/` follow the ones that worked for HW3 Q2 on 2026-12-03 (`../hw3/hpc/`), which in turn follow CS-GY-6643 Project 4.
+
+**Several runs per GPU.** One GRPO run on a 0.5B model leaves an A100 mostly idle, because it generates tokens one at a time in small batches (in HW3 Q3 one LoRA lane on Qwen-0.5B kept the GPU about 20% busy and four lanes about 69%; three CLIP runs in HW3 Q2 kept it 88% busy). So `hpc/pack.sh` runs the queue in `hpc/queue.txt` with `LANES` runs at once (default 4, set `P2_LANES`), starts the next pending run as soon as any lane frees, and gives each run `12 / LANES` CPU threads. Put the longest runs first. If a run dies of CUDA out-of-memory, the pack queues it again (at most twice) and drops to one lane fewer. Prompts with two worked examples (`v3`, `v4`) use more memory per run: 5 such lanes ran out of memory on the 40 GB A100 (session 3), so use `P2_LANES=3` or 4 for them. A run is skipped once `runs/<id>/DONE` exists, and an unfinished training run resumes from its last checkpoint, so the same queue can be started again in a new session. Training minutes recorded while lanes share the GPU are inflated (each summary records `parallel_lanes`); for the report's training-time figure, time the final recipe alone or say how many lanes shared the GPU.
+
+**Order of work for a session**
+
+1. On the Mac, edit `hpc/queue.txt` (one line per run: `<id> train|eval <arguments>`, ids from `strategies.md`), then `bash hpc/make_bundle.sh` to build `hpc/p2_hpc_bundle.zip` (about 45 KB: code, data, queue, scripts).
+2. Upload the zip to `/scratch/$USER` with the OOD Files page, and in a Jupyter terminal run `cd /scratch/$USER && unzip -oq p2_hpc_bundle.zip && cd cs6953_p2`. Unzipping over an older copy replaces the code and the queue and keeps `runs/`.
+3. Once, in a **CPU** session (`n2c48m24`), so no GPU bills while downloading: `bash hpc/submit.sh setup` (a venv at `$SCRATCH/p2_env` from `requirements.txt`, falling back to HW3's uv Python if the node has no Python 3.10+), `bash hpc/submit.sh fetch` (the model into `$SCRATCH/hf_cache`), and `bash hpc/submit.sh check`.
+4. In an **A100 Jupyter session**: `bash hpc/submit.sh run`. It starts the pack under `nohup` on the session's own GPU and cancels the session when the pack succeeds, so the GPU stops billing (`--keep` leaves it open). `status` shows each run's last progress line, `results` packs the finished runs early, and `stop` ends everything. `submit` (sbatch from a CPU session) is the fallback; check `sacct -D -j <id>` after 15 minutes and cancel by name (`scancel -n p2-grpo`, never `scancel -u`).
+5. Download `results/p2_runs_<job>.tar.gz` through the OOD Files page and unpack it on the Mac with `tar xzf p2_runs_<job>.tar.gz -C "Project 2"`. The archive holds every run without `trainer/`, plus the pack log and the GPU report (`hpc/report_gpu.py`: utilisation, and per run its time, reward and validation accuracy).
+
+Sessions are usually 2 to 3 hours and idle GPU sessions are reclaimed after about 20 minutes, so start the pack right after the session opens. The whole path (queue, lanes, skip on DONE, report, archive) passed a local test on the Mac with a three-run queue on 2026-12-03.

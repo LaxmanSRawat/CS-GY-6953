@@ -1,0 +1,39 @@
+# Project 2 run queue: one run per line, "<run id> <train|eval> <arguments for train_grpo.py or evaluate.py>".
+# pack.sh runs LANES of them at once on one GPU and starts the next as soon as one finishes, in this order.
+# A run whose runs/<id>/DONE exists is skipped, and an unfinished training run resumes from its last checkpoint,
+# so the same queue can simply be started again in a new session. Lines starting with # are ignored.
+# Put the longest runs first so the short ones fill in around them. Ids match strategies.md.
+
+# Session 1 (2026-12-03, job 55375, all DONE): the two baselines, the seed spread, and the first two one-change experiments.
+B01_starter        train
+B01s1_starter      train --seed 1
+P01_starter_v2     train --prompt v2
+L01_starter_128    train --max-completion 128
+B00_base_v1        eval  --split validation
+P00_base_v2        eval  --split validation --prompt v2
+
+# Session 2 (2026-12-04, job 55476, all DONE): P01 (prompt v2) as the reference.
+E01_v2_2ep         train --prompt v2 --epochs 2
+G01_v2_g8          train --prompt v2 --num-gen 8 --batch 32
+C01_v2_mulsub3     train --prompt v2 --oversample mulsub=3
+P01s1_v2           train --prompt v2 --seed 1
+P02_v3             train --prompt v3
+
+# Session 3 (2026-12-04, job 56158, all DONE): P02 (prompt v3) as the reference.
+# Validation is nearly saturated (3 errors of 300), so every new run also scores the 1,800 training questions
+# (--eval-train), and the two evals below give P02 and P01 the same train-set numbers for comparison.
+E02_v3_2ep         train --prompt v3 --epochs 2 --eval-train
+G02_v3_g8          train --prompt v3 --num-gen 8 --batch 32 --eval-train
+P03_v4_96          train --prompt v4 --max-completion 96 --eval-train
+P02s1_v3           train --prompt v3 --seed 1 --eval-train
+P02_v3_train       eval  --adapter runs/P02_v3/adapter --split train
+P01_v2_train       eval  --adapter runs/P01_starter_v2/adapter --split train
+
+# Session 4 (planned 2026-12-04): E02 (v3, 2 epochs; val 99.3, train 99.1) is the reference; one change each.
+# H01/H02 are the unbiased check of "2 epochs": both train on the same 1,500 questions and are scored on the 300
+# held out (compare.py --split holdout). Run with 4 lanes (the default since session 4); out-of-memory runs retry.
+E03_v3_2ep_g8      train --prompt v3 --epochs 2 --num-gen 8 --batch 32 --eval-train
+R01_v3_2ep_steps   train --prompt v3 --epochs 2 --reward steps --eval-train
+T01_v3_2ep_t12     train --prompt v3 --epochs 2 --temperature 1.2 --eval-train
+H02_v3_2ep_ho      train --prompt v3 --epochs 2 --holdout 300
+H01_v3_1ep_ho      train --prompt v3 --holdout 300

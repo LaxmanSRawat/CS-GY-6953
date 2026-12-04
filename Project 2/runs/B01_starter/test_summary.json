@@ -1,0 +1,12 @@
+{
+ "split": "test",
+ "prompt": "v1",
+ "device": "cuda",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "batch": 64,
+ "max_new_tokens": 128,
+ "seconds": 32.7,
+ "truncated": 0,
+ "mean_completion_chars": 69.6,
+ "missing": 0
+}

@@ -1,0 +1,22 @@
+{
+ "run": "E03_v3_2ep_g8",
+ "lora_params": 540672,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "parallel_lanes": 3,
+ "train_minutes": 38.9,
+ "steps": 900,
+ "reward_first10pct": 0.7654,
+ "reward_last10pct": 0.9834,
+ "val_n": 300,
+ "val_accuracy": 0.9967,
+ "val_acc_easy": 1.0,
+ "val_acc_medium": 1.0,
+ "val_acc_hard": 0.99,
+ "val_format_ok": 1.0,
+ "val_acc_lenient_parser": 0.9967,
+ "val_truncated": 0,
+ "train_accuracy": 0.9894,
+ "train_acc_easy": 1.0,
+ "train_acc_medium": 0.995,
+ "train_acc_hard": 0.9733
+}

@@ -1,0 +1,9 @@
+# Versions used for every run in this project (Mac smoke tests and GPU runs).
+torch>=2.6
+transformers==5.25.1
+peft==0.22.0
+trl==1.19.0
+accelerate==1.16.0
+datasets==5.1.0
+pandas
+matplotlib

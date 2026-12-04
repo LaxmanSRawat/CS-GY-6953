@@ -1,0 +1,23 @@
+{
+ "run": "H01_v3_1ep_ho",
+ "lora_params": 540672,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "parallel_lanes": 3,
+ "train_minutes": 16.8,
+ "steps": 375,
+ "reward_first10pct": 0.5843,
+ "reward_last10pct": 0.9782,
+ "val_n": 300,
+ "val_accuracy": 0.98,
+ "val_acc_easy": 1.0,
+ "val_acc_medium": 1.0,
+ "val_acc_hard": 0.94,
+ "val_format_ok": 1.0,
+ "val_acc_lenient_parser": 0.98,
+ "val_truncated": 0,
+ "holdout_n": 300,
+ "holdout_accuracy": 0.9767,
+ "holdout_acc_easy": 1.0,
+ "holdout_acc_medium": 0.96,
+ "holdout_acc_hard": 0.97
+}
