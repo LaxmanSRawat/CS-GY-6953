@@ -23,7 +23,7 @@ os.environ.setdefault("USE_HUB_KERNELS", "NO")  # see evaluate.py
 import pandas as pd
 import torch
 from datasets import Dataset
-from peft import LoraConfig
+from peft import LoraConfig, PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback
 from trl import GRPOConfig, GRPOTrainer
 
@@ -68,6 +68,23 @@ def build_train_df(limit=0, oversample=(), holdout=0):
         df = pd.concat([df] + [part] * (int(k) - 1), ignore_index=True)
     return df, held
 
+def wait_for_sft(adapter, out, minutes=120):
+    """Wait for the sft.py run that writes this adapter (it may share the GPU queue with this run). Returns False
+    when its gate failed, in which case this run has nothing to do."""
+    sft = Path(adapter).parent
+    for _ in range(minutes * 2):
+        if (sft / "GATE_FAILED").exists():
+            (out / "SKIPPED").write_text(f"the gate of {sft.name} failed\n")
+            print(f"skipped: the gate of {sft.name} failed")
+            return False
+        if (sft / "sft_summary.json").exists():
+            return True
+        if (sft / "FAILED").exists():
+            raise SystemExit(f"{sft.name} failed, so there is no adapter to start from")
+        time.sleep(30)
+    raise SystemExit(f"gave up waiting for {sft.name}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -76,6 +93,9 @@ def main():
     ap.add_argument("--alpha", type=int, default=16)
     ap.add_argument("--dropout", type=float, default=0.05)
     ap.add_argument("--targets", default="q_proj,v_proj")
+    ap.add_argument("--init-adapter", default=None,
+                    help="warm start from the adapter sft.py wrote (the LoRA options must match it); the KL penalty "
+                         "is then measured against that adapter, not the base model")
     # GRPO
     ap.add_argument("--reward", default="starter", choices=list(C.REWARDS))
     ap.add_argument("--prompt", default=C.DEFAULT_PROMPT, choices=list(C.PROMPTS))
@@ -117,6 +137,9 @@ def main():
     if n_lora > C.PARAM_LIMIT:
         raise SystemExit(f"{n_lora:,} trainable parameters is over the {C.PARAM_LIMIT:,} limit")
 
+    if args.init_adapter and not wait_for_sft(args.init_adapter, out):
+        return
+
     device = E.pick_device("auto")
     cuda = device == "cuda"
     cfg = {**vars(args), "base_model": C.BASE_MODEL, "lora_params": n_lora, "device": device,
@@ -141,6 +164,9 @@ def main():
         C.BASE_MODEL, dtype=torch.bfloat16 if cuda else torch.float32)
     lora = LoraConfig(r=args.rank, lora_alpha=args.alpha, lora_dropout=args.dropout,
                       target_modules=targets, task_type="CAUSAL_LM")
+    if args.init_adapter:
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+        lora = None
 
     gcfg = GRPOConfig(
         output_dir=str(out / "trainer"),
@@ -178,7 +204,8 @@ def main():
     t0 = time.time()
     trainer.train(resume_from_checkpoint=resume or None)
     train_secs = time.time() - t0
-    trainer.model.save_pretrained(out / "adapter")
+    # a warm-started model also holds TRL's frozen "ref" copy, which is not part of the result
+    trainer.model.save_pretrained(out / "adapter", selected_adapters=["default"])
 
     # Score the final adapter with the exact submission inference settings.
     model = trainer.model.eval()

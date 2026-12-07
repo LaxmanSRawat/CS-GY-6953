@@ -6,11 +6,20 @@
 
 **Read before working**: [strategies.md](strategies.md) (every idea, its bar and its result, and "Where things stand") and [session-history.md](session-history.md) (the running log). Follow the same playbook as Project 1: set a bar before each experiment, change one thing at a time, and log rejected ideas as well as adopted ones. **When the user sends `--conclude`**, close the session as the root `CLAUDE.md` describes: append to `session-history.md`, update `strategies.md` if results or plans changed, and update the "Current state" below if it changed.
 
-## Current state (2026-12-07, session 8)
+## Current state
 
 - **The official starter kit is in `starter/`** (unmodified; its CSVs are the files in `data/`), and `common.parse_answer` is now the official parser. It agrees with `starter/reward.py` on all 64,200 saved completions, and no submitted or final run changes.
-- **The report's baseline is still missing.** `B01_starter` is not the supplied baseline, and under the official parser it scores 0.3. `SB01_supplied` (the supplied settings) and `SB00_base_starter` are queued in `hpc/queue.txt`, not yet run. On the Mac, the frozen base with the supplied prompt scored 46.3 (`B00m_base_starter_mac`).
-- **Not yet verified:** `train_grpo.py` has not completed a run since the parser change and the new `--schedule` option.
+- **Session 9 ran `hpc/queue_s9.txt` on HPC** (job 69665, 2026-12-09, 3 lanes on one A100; 11 minutes of GPU samples, utilisation mean 60% / median 44%, memory peak 10.2 GB). Its five run folders and logs are on the Mac only: `.gitignore` excludes them.
+
+  | Run | Validation | Easy / Medium / Hard | Format | Notes |
+  |---|---|---|---|---|
+  | `SB00_base_starter` (frozen base, supplied prompt) | 46.0 | 96 / 39 / 3 | 96.3% | eval only; the Mac gave 46.3 (`B00m_base_starter_mac`) |
+  | `SB01_supplied` (supplied GRPO baseline) | 45.7 | 96 / 38 / 3 | 98.7% | 150 steps, 2.5 min (3 lanes), 540,672 parameters, reward 0.369 to 0.525, not submitted |
+  | `S01_sft` | no model | | | stopped at the trace coverage check |
+  | `SG01_sft_grpo`, `SG02_sft_grpo` | no model | | | skipped, no adapter to start from (`SKIPPED`; `DONE` only means the process exited) |
+
+- **The report's baseline now exists:** `SB00_base_starter` and `SB01_supplied`, not `B01_starter` (our own earlier setting, 0.3 under the official parser). The supplied GRPO baseline is one question below the frozen base. By template (base, then supplied GRPO): `N + N` 96 / 96, `N - N` 96 / 96, `N * N` 76 / 74, `N + N * N` 2 / 2, `(N - N) * N` 6 / 6, `N * N - N` 0 / 0.
+- **The SFT warm start is finished and produced no result.** The format gate on HPC: direct (`v3`) 76.3% on format, 29.7% answers right; split (`v7`) 18.7% on format, 27.3% right (`--skip-format-gate` overrode it). Trace collection kept 2,229 traces, but only 35% of `N * N - N` questions had one (at least 50% required). Other templates: `N + N * N` 91%, `N + N` 99.7%, the rest 100%.
 - **The method is frozen.** Final recipe: prompt `v3`, starter reward, LoRA r=8 / alpha 16 / dropout 0.05 on q_proj and v_proj (540,672 parameters), groups of 4, 64 completion tokens, KL beta 0.04, lr 5e-5, 2 epochs (900 steps). Three seeds score 99.3 / 98.7 / 99.3 on validation. The token-level `dapo` loss (D01, D02) ties it.
 - **Final picks: E02 and D01.** E02 (`runs/E02_v3_2ep`, validation 99.3, public 0.983) is the first. D01 (`runs/D01_v3_2ep_dapo`, validation 99.7, training set 99.2, fresh-420 415 / 420) is the second. Both are submitted (public 0.983 each); select them on the Kaggle Submissions page before the deadline. E03 is not a useful second pick, because its private answers are identical to E02's.
 - **Kaggle submissions:**
@@ -25,7 +34,7 @@
 - **What doesn't work:** see `strategies.md`. Prompts that lengthen the working make GRPO collapse into one-line products (`v6` collapsed in 5 of 5 runs, with either loss), so check `split%` in `compare.py` (98 to 99 for healthy runs, 6 to 9 for collapsed ones) before trusting any run.
 - **Session 7 (HPC 57430) showed** that `v6` collapses with `dapo` too (D61, D62), so the prompt, not the loss's length bias, causes that collapse.
 - **Then:** the report and the public repository. `strategies.md` has the checklist.
-- **Git:** branch `project2` is on GitHub with sessions 1 to 7 (last commit 9d5515dd). Session 8's changes are uncommitted.
+- **Git:** the last commit is a520f5ab (starter kit, parser, queued baselines). The changes since, including the SFT code and `queue_s9.txt`, are uncommitted.
 
 ## Rules that constrain every decision
 
@@ -39,10 +48,9 @@
 
 ## Open questions
 
-Both touch the handout's ban on "generat[ing] additional labeled arithmetic problems", which it does not limit to training. Ask the course staff before the final submission.
+**Decided 2026-12-07:** generated problems are acceptable as long as they stay out of the training loop. `fresh/fresh420_s0.csv` (`src/make_fresh.py`) qualifies: it only scored finished adapters, including when picking the finals. Disclose it in the report.
 
-- **The `v3` prompt's worked example** `47 * 86 - 39 = 4003` is a made-up labelled problem, and the final picks use it.
-- **`fresh/fresh420_s0.csv`** (`src/make_fresh.py`) is 420 generated labelled problems, used for evaluation. The final picks can be justified on validation and the training set alone.
+- **The `v3` prompt's worked example** `47 * 86 - 39 = 4003` is a made-up labelled problem, and it is part of every training prompt of the final picks (not a training question or reward target).
 
 ## Data facts (audit on 2026-12-03)
 
@@ -70,7 +78,7 @@ All commands run from `Project 2/`, with `../.venv/bin/python` on the Mac.
   - `--oversample KEY=K` repeats one template's questions.
 - `src/compare.py`: judges finished runs from their saved completions in seconds, with no GPU: `cd src && ../../.venv/bin/python compare.py ../runs/<ref> ../runs/<run> ... [--split validation|train|holdout] [--errors N]`. It reports accuracy overall, per difficulty and per template; `split%`, the collapse check; fixes and breaks against the first run; test agreement; and the reward and length trends from `log.jsonl`. Pass run paths one by one, because in zsh a variable holding several paths does not split into separate words.
 - `src/make_fresh.py --n 420 --seed 0`: a fresh labelled set from the data's own generator, excluding every provided expression, for **evaluation only** (the rules forbid training on generated problems). Score it with `src/evaluate.py --adapter runs/<run>/adapter --questions fresh/fresh420_s0.csv --out runs/_fresh/<run>`; the Mac reproduces the A100's completions exactly, at about 80 s per 420 questions.
-- Smoke test on the Mac (MPS, under a minute): `../.venv/bin/python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --batch 8 --eval-limit 12 --eval-batch 12`, then delete `runs/_smoke`. On 2026-12-07 a chain of Mac smoke tests that included this training froze an 8 GB Mac, so don't run it on such a machine. The Mac is too slow for real runs (about 10 s per step, and far slower with two processes sharing MPS).
+- Smoke test on the Mac (MPS, under a minute): `../.venv/bin/python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --batch 8 --eval-limit 12 --eval-batch 12`, then delete `runs/_smoke`. Don't run it on an 8 GB Mac: a chain of smoke tests that included this training froze one. The Mac is too slow for real runs (about 10 s per step, and far slower with two processes sharing MPS).
 - Kaggle: `../.venv/bin/kaggle competitions submit nyu-dl-f26-project-2 -f runs/<run>/submission.csv -m "<id>: <what>"`, and `... submissions nyu-dl-f26-project-2`, `... leaderboard nyu-dl-f26-project-2 -s`. Submit only after a validation check and with the user's go-ahead, and record every submission in `strategies.md`.
 
 ## Compute: NYU HPC only

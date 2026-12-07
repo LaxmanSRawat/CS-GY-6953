@@ -9,10 +9,9 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/cs6953_p2/hpc"
 cp -R "$P2/src" "$P2/data" "$P2/requirements.txt" "$stage/cs6953_p2/"
-cp "$P2"/hpc/*.sh "$P2"/hpc/*.py "$P2/hpc/queue.txt" "$stage/cs6953_p2/hpc/"
+cp "$P2"/hpc/*.sh "$P2"/hpc/*.py "$P2"/hpc/queue*.txt "$stage/cs6953_p2/hpc/"
 rm -f "$stage/cs6953_p2/hpc/make_bundle.sh"
-find "$stage" -name __pycache__ -prune -exec rm -rf {} + -o -name .DS_Store -delete
+find "$stage" -depth \( -name __pycache__ -o -name .DS_Store \) -exec rm -rf {} +
 rm -f "$P2/hpc/p2_hpc_bundle.zip"
 (cd "$stage" && zip -qr "$P2/hpc/p2_hpc_bundle.zip" cs6953_p2)
-echo "wrote $P2/hpc/p2_hpc_bundle.zip ($(du -h "$P2/hpc/p2_hpc_bundle.zip" | cut -f1)); pending in the queue:"
-grep -vE '^\s*(#|$)' "$P2/hpc/queue.txt" | awk '{print "  " $1}'
+echo "wrote $P2/hpc/p2_hpc_bundle.zip ($(du -h "$P2/hpc/p2_hpc_bundle.zip" | cut -f1))"

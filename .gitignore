@@ -41,3 +41,10 @@ Project 2/runs/_*/
 Project 2/hpc/p2_hpc_bundle.zip
 Project 2/hpc/logs/
 Project 2/results/
+
+# Project 2 session 9: unpacked HPC results, kept on disk only
+Project 2/runs/S01_sft/
+Project 2/runs/SB00_base_starter/
+Project 2/runs/SB01_supplied/
+Project 2/runs/SG01_sft_grpo/
+Project 2/runs/SG02_sft_grpo/

@@ -144,6 +144,25 @@ PROMPTS = {
             ("58 + 7 * 4", "7 * 4 = 28\n58 + 28 = 86\nFINAL: 86"),
         ],
     },
+    # S01 (SFT warm start): v3, but a subtraction from a number of 100 or more keeps one hundred with the last two
+    # digits, subtracts there and adds the rest back. The second worked example is a training question (train_0142)
+    # with its provided answer.
+    "v7": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "To subtract from a number of 100 or more, split it into hundreds and a rest between 100 and 199, "
+            "subtract from the rest, then add the hundreds back. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("59 * 63 - 54", "59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n3717 = 3600 + 117\n"
+                             "117 - 54 = 63\n3600 + 63 = 3663\nFINAL: 3663"),
+        ],
+    },
 }
 DEFAULT_PROMPT = "v1"
 
@@ -185,6 +204,39 @@ def parse_answer_lenient(text):
     The gap between this and parse_answer measures how much a run loses to formatting."""
     m = _FINAL_ANY.findall(text or "")
     return int(m[-1]) if m else None
+
+
+# ---------------------------------------------------------------- format of the last subtraction
+# For "N * N - N" questions. Text matching only: no arithmetic is done here.
+
+def direct_subtraction(completion, subtrahend):
+    """(x, y) when the answer ends "x - subtrahend = y" and "FINAL: y" (prompt v3), else None."""
+    lines = [line.strip() for line in (completion or "").strip().splitlines()]
+    if len(lines) < 2:
+        return None
+    m = re.fullmatch(rf"(\d+) - {subtrahend} = (\d+)", lines[-2])
+    if not m or lines[-1] != f"FINAL: {m[2]}":
+        return None
+    return int(m[1]), int(m[2])
+
+
+def hundreds_split(completion, subtrahend):
+    """(x, y) when the answer ends "x = h + r", "r - subtrahend = d", "h + d = y", "FINAL: y" (prompt v7),
+    else None."""
+    lines = [line.strip() for line in (completion or "").strip().splitlines()]
+    if len(lines) < 4:
+        return None
+    split = re.fullmatch(r"(\d+) = (\d+) \+ (\d+)", lines[-4])
+    if not split:
+        return None
+    x, hundreds, rest = split.groups()
+    diff = re.fullmatch(rf"{rest} - {subtrahend} = (\d+)", lines[-3])
+    if not diff:
+        return None
+    total = re.fullmatch(rf"{hundreds} \+ {diff[1]} = (\d+)", lines[-2])
+    if not total or lines[-1] != f"FINAL: {total[1]}":
+        return None
+    return int(x), int(total[1])
 
 
 def completion_text(completion):

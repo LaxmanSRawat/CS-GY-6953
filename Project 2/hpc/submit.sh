@@ -178,6 +178,7 @@ print('model cached:', C.BASE_MODEL, '| data:', {s: len(C.load_split(s)) for s i
         pkill -u "$USER" -f "hpc/pack.sh" || true
         pkill -u "$USER" -f "src/train_grpo.py" || true
         pkill -u "$USER" -f "src/evaluate.py" || true
+        pkill -u "$USER" -f "src/sft.py" || true
         echo "stopped; unfinished training resumes from its last checkpoint on the next 'run'"
         ;;
     *)

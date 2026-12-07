@@ -76,6 +76,9 @@ def main():
         mm = v[v.expression.map(C.template_of) == "N * N - N"]
         if len(mm):
             row["split%"] = mm.completion.str.split("\n").str[0].str.match(r"^\s*\d+\s*\*\s*\d0\s*=").mean() * 100
+            # the same check for v7's hundreds split in the last subtraction (0 for other prompts)
+            row["hsplit%"] = sum(C.hundreds_split(c, e.split()[-1]) is not None
+                                 for c, e in zip(mm.completion, mm.expression)) / len(mm) * 100
         if rv is not None and Path(run) != Path(ref):
             m = v.merge(rv[["id", "pred"]], on="id", suffixes=("", "_ref"))
             ref_ok = (m.pred_ref == m.answer).fillna(False).astype(bool)
@@ -94,7 +97,7 @@ def main():
                 print(f"    {r.expression} = {r.answer}, got {r.pred}: {r.completion!r}")
     df = pd.DataFrame(rows).T
     order = ["acc", "E", "M", "H"] + sorted(c for c in df.columns if "N" in c) + \
-        [c for c in ("split%", "fix", "break", "test_agree") if c in df.columns]
+        [c for c in ("split%", "hsplit%", "fix", "break", "test_agree") if c in df.columns]
     print(f"\n{args.split} split; reference for fix/break/test_agree: {Path(ref).name}")
     print(df[order].round(1).to_string())
 

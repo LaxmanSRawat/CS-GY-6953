@@ -78,7 +78,7 @@ tail -n 1 "$LOGS/preflight-$JOB.log"
 ids=(); kinds=(); argv=(); tries=()
 while read -r id kind rest; do
     case "$id" in ''|\#*) continue ;; esac
-    case "$kind" in train|eval) ;; *) echo "queue: bad kind '$kind' for $id"; exit 1 ;; esac
+    case "$kind" in train|eval|sft) ;; *) echo "queue: bad kind '$kind' for $id"; exit 1 ;; esac
     if [ -f "runs/$id/DONE" ]; then echo "skip $id (DONE)"; continue; fi
     ids+=("$id"); kinds+=("$kind"); argv+=("$rest"); tries+=(0)
 done < "$QUEUE"
@@ -91,7 +91,11 @@ MAX_OOM_RETRIES=2
 
 start_run() {   # start queue entry $1 in the background; sets STARTED_PID
     local i=$1 id=${ids[$1]} script
-    script=src/train_grpo.py; [ "${kinds[$i]}" = eval ] && script=src/evaluate.py
+    case "${kinds[$i]}" in
+        eval) script=src/evaluate.py ;;
+        sft) script=src/sft.py ;;
+        *) script=src/train_grpo.py ;;
+    esac
     mkdir -p "runs/$id"
     echo "=== $(now) job $JOB, $lanes_now lanes" >> "runs/$id/stdout.log"
     # shellcheck disable=SC2086  # the queue's arguments are meant to word-split

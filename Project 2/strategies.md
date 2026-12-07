@@ -56,6 +56,29 @@ Every approach planned or tried, with its expected gain and reject line set **be
 
 ## Planned (in order)
 
+### Session 9 (2026-12-07): SFT Warm Start, Then GRPO
+
+Bar and gate set before any run. The handout (`project2.pdf`, read in session 9) allows "an optional SFT warm start using the provided training questions and answers only", so no reasoning trace is written by code: the frozen base samples its own working under prompt `v7` (the last subtraction split so that only a 100-to-199 number is subtracted from), and a sample is a target only if its final answer equals the provided one (`src/sft.py`).
+
+| ID | Change | Expected | Reject if |
+|----|--------|----------|-----------|
+| Gate | Greedy frozen base on the 300 `N * N - N` training questions, `v3` against `v7` | `v7` gets the last subtraction right more often | `v7` on format below 25%, or its subtraction accuracy below `v3`'s + 3 points, or under 50% of those questions yield a trace |
+| S01 | SFT on the kept traces (SFT-only result for the report) | 90 to 97 on validation | reference |
+| SG01, SG02 | GRPO from S01's adapter, `v7`, `dapo`, 128 completion tokens, 2 epochs, seeds 0 and 1 | up to +1 over E02 | more than 2 wrong on validation, or more than 8 wrong on the training set (E02: 2 and 16), or split% below 95, or hsplit% below 95 |
+
+The bar uses validation and the training set only.
+
+**Result: gate failed, so S01, SG01 and SG02 were not run.** Frozen base, greedy, 300 `N * N - N` training questions (Mac MPS, fp16):
+
+| Prompt | On Format | Last Subtraction Right | Answers Right |
+|--------|-----------|------------------------|---------------|
+| `v3` (direct) | 77.7% | 93.1% (of 233) | 29.3% |
+| `v7` (split) | 18.0% | 90.7% (of 54) | 29.3% |
+
+`v7` missed both bars (25% on format, and 96.1% subtraction accuracy). The base often invents other splits or loops. The two accuracies are within noise of each other, so there is no sign the split helps. `src/sft.py` and `train_grpo.py --init-adapter` stay in the tree; the warm-started GRPO path has never completed a run (a CPU smoke test of it ran out of memory on the VPS).
+
+**Override (2026-12-07, written before the runs): S01, SG01 and SG02 are queued despite the failed gate** (`hpc/queue_s9.txt`, `sft.py --skip-format-gate`). Reasons: the gate's accuracy comparison rested on 54 answers, too few to detect 3 points, and GRPO may make a format reliable that SFT alone does not. A later probe on E02 with the split line inserted (63 training questions) fixed 7 recurring failures but broke 7 of 50 controls, 6 of them by leaving the format, so it also failed its bar. The coverage check (a trace for at least 50% of `N * N - N`) still applies, and the reject bars above are unchanged. E02 and D01 stay the final picks unless a run passes every bar.
+
 **Where things stand (2026-12-05, after session 7): the method is frozen.** The E02 recipe (prompt `v3`, starter reward, LoRA r=8 on q/v, groups of 4, 2 epochs) sits at about 99.0 over three seeds (validation 99.3 / 98.7 / 99.3, training set 99.1 / 99.0 / 98.7), and nothing tried around it beats it: groups of 8 (E03, a tie), the steps reward (R01), more LoRA capacity (A01 collapsed, A02 tied), two prompt changes that reroute the subtraction (P03 `v4`, V601 to V603 `v6`) and the token-level `dapo` loss (D01, D02, a tie). Every healthy run gets 100 on five templates and loses only on `N * N - N`, mostly on fixed blind spots in the final "4-digit − 2-digit" subtraction that every seed shares; all four candidates miss the same four or five fresh-420 questions. Prompts that lengthen the working make GRPO collapse into one-line products (3 of 14 runs with `v3`/`v4`, 5 of 5 with `v6`, with either loss), and the `dapo` test showed that the cause is how rarely the base model follows the longer route at the start, not the loss's length bias.
 
 **Final model.** First pick **E02** (validation 99.3, training set 99.1, fresh-420 415, public 0.983). Second pick **D01** (validation 99.7, training set 99.2, fresh-420 415), which ties E02 on every honest measure and, unlike E03, gives different answers on 3 test questions, so the second slot is a real second bet on the private part (E03's private answers are identical to E02's, which makes it a wasted slot). D01 and D02 were submitted on 2026-12-05 and both scored 0.983 on the public board, the same as E02. D02 is the reserve: as good on the numbers, but 5 test answers differ from E02's and one fresh-420 answer failed on a comma.

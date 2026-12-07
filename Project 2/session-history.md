@@ -134,4 +134,4 @@ The running log of Project 2. Each session appends what was done, what worked, w
 
 **Problem.** A chain of smoke tests on the 8 GB Mac froze the machine, so the training smoke tests of this session's changes did not finish.
 
-**Open.** Run the two `SB` jobs on HPC; ask the course staff about the made-up `v3` example and the fresh-420 set (see `CLAUDE.md`); the report, the notebook and the public repository; select E02 and D01 on Kaggle.
+**Open.** Run the two `SB` jobs on HPC; decide on the made-up `v3` example (see `CLAUDE.md`; the fresh-420 set was judged acceptable because it never entered training); the report, the notebook and the public repository; select E02 and D01 on Kaggle.
