@@ -143,6 +143,9 @@ def main():
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0, help="first N questions only (smoke tests)")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--questions", default=None,
+                    help="score a CSV of id, expression, difficulty, answer instead of --split (e.g. a fresh set from "
+                         "src/make_fresh.py); outputs are named after the file")
     args = ap.parse_args()
 
     prompt = args.prompt
@@ -154,8 +157,11 @@ def main():
 
     device = pick_device(args.device)
     tok, model = load_model(args.adapter, device)
-    evaluate_split(tok, model, args.split, prompt, Path(args.out), device, args.batch, args.limit,
-                   extra={"adapter": args.adapter})
+    split, df = args.split, None
+    if args.questions:
+        split, df = Path(args.questions).stem, pd.read_csv(args.questions)
+    evaluate_split(tok, model, split, prompt, Path(args.out), device, args.batch, args.limit,
+                   extra={"adapter": args.adapter, "questions": args.questions}, df=df)
 
 
 if __name__ == "__main__":

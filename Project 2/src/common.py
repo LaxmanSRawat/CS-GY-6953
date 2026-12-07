@@ -102,6 +102,26 @@ PROMPTS = {
                              "4042 - 30 = 4012\n4012 - 9 = 4003\nFINAL: 4003"),
         ],
     },
+    # V601-V603: v3, but the number subtracted after a split product comes off the tens product (a round number,
+    # never below 100, so never negative) before the units product is added. Session 5 found that the remaining
+    # errors start mostly in the final "4-digit - 2-digit" subtraction, and a probe of E02 got 283/300 of the
+    # round-number subtractions right against 271/300 of the ones v3 asks for. The products still come first, so
+    # compare.py's split% check reads the first line as before.
+    "v6": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "If a number is subtracted from such a product, subtract it from the tens part first, "
+            "then add the units part. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 - 39 = 3721\n3721 + 282 = 4003\nFINAL: 4003"),
+        ],
+    },
     # v3 on the base model (Mac, 2026-12-03): 68.3, below v2's 80.3. It split additions too and often dropped
     # the units product. v3b limits the split to products of two two-digit numbers and spells out both parts.
     "v3b": {

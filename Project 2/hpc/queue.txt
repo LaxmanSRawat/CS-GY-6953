@@ -45,3 +45,19 @@ A01_v3_2ep_r7attn  train --prompt v3 --epochs 2 --rank 7 --alpha 14 --targets q_
 A02_v3_2ep_r1all   train --prompt v3 --epochs 2 --rank 1 --alpha 2 --targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj --eval-train
 E02s1_v3_2ep       train --prompt v3 --epochs 2 --seed 1 --eval-train
 E02s2_v3_2ep       train --prompt v3 --epochs 2 --seed 2 --eval-train
+
+# Session 6 (planned 2026-12-04): prompt v6 (subtract from the tens product, then add the units product) with the
+# E02 recipe, three seeds. One change from E02; the seeds tell a real gain from seed noise (E02's three seeds score
+# 93.3 to 95.3 on the training set's N * N - N) and show whether v6 collapses as often as v3.
+V601_v6_2ep        train --prompt v6 --epochs 2 --eval-train
+V602_v6_2ep        train --prompt v6 --epochs 2 --seed 1 --eval-train
+V603_v6_2ep        train --prompt v6 --epochs 2 --seed 2 --eval-train
+
+# Session 7 (planned 2026-12-04): TRL's "grpo" loss averages each completion over its own length, which favours
+# short correct answers (Dr. GRPO paper) and may be why runs collapse into one-line products. "dapo" (TRL's default)
+# averages over all tokens of the batch. D01/D02 test it on the E02 recipe, D61/D62 on the v6 prompt that collapsed
+# in 3 of 3 seeds with "grpo".
+D61_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --eval-train
+D62_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --seed 1 --eval-train
+D01_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --eval-train
+D02_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --seed 1 --eval-train
