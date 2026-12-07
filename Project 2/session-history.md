@@ -123,3 +123,15 @@ The running log of Project 2. Each session appends what was done, what worked, w
 **Fifth and sixth submissions.** With the user's go-ahead, D01 (ref 59380729) and D02 (ref 59380732) were submitted at 07:38 UTC on 2026-12-05, and both scored **0.983** on the public board, the same as E02 and P02. Three submissions were left for the day. All that remains on Kaggle is to select E02 and D01 as the final pair on the Submissions page.
 
 **Open at the end of session 7.** Nothing runs on HPC, and the method stays frozen. Kaggle has six submissions (P01, P02, E02, E03, D01, D02); the user still has to tick E02 and D01 as the final pair on the Submissions page (the CLI cannot), before 2026-12-13 23:59 ET. Next comes the report and the public repository (checklist in `strategies.md`), where D01/D02 and D61/D62 serve as a controlled variation of the loss. Uncommitted: everything since commit b687017f (`v6`, `make_fresh.py`, `evaluate.py --questions`, the project files, the logs and runs A01 to D62); branch `project2` is not pushed.
+
+## Session 8, 2026-12-07: the official starter kit, merged
+
+**What happened.** The handout (`project2.pdf`), data and starter kit reached a second teammate, who first built a separate pipeline without knowing about this branch. That pipeline was dropped in favour of this one. Kept from it: the starter kit in `starter/` and one frozen-base measurement.
+
+**Official parser.** `common.parse_answer` now matches `starter/reward.py` (0 disagreements on 64,200 saved completions). The one difference that matters: two `FINAL` lines are invalid. E02, D01 and every other `v2`/`v3`/`v6` run are unchanged. B01 falls from 55.7 to 0.3, B01s1 from 56.7 to 2.3 and L01 from 91.0 to 0.0.
+
+**Supplied baseline.** B01 differs from it in prompt, beta, learning rate, temperature, dropout, batch, length and schedule. `SB01_supplied` and `SB00_base_starter` are queued, with a new `--schedule` option in `train_grpo.py`. The supplied script scores with 64 new tokens, while `evaluate.py` uses 128. The frozen base with the supplied prompt scored 46.3 on the Mac (easy 95, medium 41, hard 3), with a bare `FINAL:` line in 299 of 300.
+
+**Problem.** A chain of smoke tests on the 8 GB Mac froze the machine, so the training smoke tests of this session's changes did not finish.
+
+**Open.** Run the two `SB` jobs on HPC; ask the course staff about the made-up `v3` example and the fresh-420 set (see `CLAUDE.md`); the report, the notebook and the public repository; select E02 and D01 on Kaggle.

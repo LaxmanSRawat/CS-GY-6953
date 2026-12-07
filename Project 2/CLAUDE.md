@@ -6,8 +6,11 @@
 
 **Read before working**: [strategies.md](strategies.md) (every idea, its bar and its result, and "Where things stand") and [session-history.md](session-history.md) (the running log). Follow the same playbook as Project 1: set a bar before each experiment, change one thing at a time, and log rejected ideas as well as adopted ones. **When the user sends `--conclude`**, close the session as the root `CLAUDE.md` describes: append to `session-history.md`, update `strategies.md` if results or plans changed, and update the "Current state" below if it changed.
 
-## Current state (2026-12-05, end of session 7)
+## Current state (2026-12-07, session 8)
 
+- **The official starter kit is in `starter/`** (unmodified; its CSVs are the files in `data/`), and `common.parse_answer` is now the official parser. It agrees with `starter/reward.py` on all 64,200 saved completions, and no submitted or final run changes.
+- **The report's baseline is still missing.** `B01_starter` is not the supplied baseline, and under the official parser it scores 0.3. `SB01_supplied` (the supplied settings) and `SB00_base_starter` are queued in `hpc/queue.txt`, not yet run. On the Mac, the frozen base with the supplied prompt scored 46.3 (`B00m_base_starter_mac`).
+- **Not yet verified:** `train_grpo.py` has not completed a run since the parser change and the new `--schedule` option.
 - **The method is frozen.** Final recipe: prompt `v3`, starter reward, LoRA r=8 / alpha 16 / dropout 0.05 on q_proj and v_proj (540,672 parameters), groups of 4, 64 completion tokens, KL beta 0.04, lr 5e-5, 2 epochs (900 steps). Three seeds score 99.3 / 98.7 / 99.3 on validation. The token-level `dapo` loss (D01, D02) ties it.
 - **Final picks: E02 and D01.** E02 (`runs/E02_v3_2ep`, validation 99.3, public 0.983) is the first. D01 (`runs/D01_v3_2ep_dapo`, validation 99.7, training set 99.2, fresh-420 415 / 420) is the second. Both are submitted (public 0.983 each); select them on the Kaggle Submissions page before the deadline. E03 is not a useful second pick, because its private answers are identical to E02's.
 - **Kaggle submissions:**
@@ -22,7 +25,7 @@
 - **What doesn't work:** see `strategies.md`. Prompts that lengthen the working make GRPO collapse into one-line products (`v6` collapsed in 5 of 5 runs, with either loss), so check `split%` in `compare.py` (98 to 99 for healthy runs, 6 to 9 for collapsed ones) before trusting any run.
 - **Session 7 (HPC 57430) showed** that `v6` collapses with `dapo` too (D61, D62), so the prompt, not the loss's length bias, causes that collapse.
 - **Then:** the report and the public repository. `strategies.md` has the checklist.
-- **Git:** branch `project2` holds commits e0b0dce6 and b687017f, and is local only, not pushed. The later work (`v6`, `make_fresh.py`, the logs, and runs A01 to D62) is uncommitted.
+- **Git:** branch `project2` is on GitHub with sessions 1 to 7 (last commit 9d5515dd). Session 8's changes are uncommitted.
 
 ## Rules that constrain every decision
 
@@ -36,7 +39,10 @@
 
 ## Open questions
 
-- **Official starter notebook, prompt and parser.** The pages mention a "supplied GRPO baseline", a "provided answer parser" and a course handout, but none came with the Kaggle data. Until they arrive, `src/common.py` uses our own prompt (`v1`) and a strict parser (the last line that is exactly `FINAL: <int>`), and every summary also records `acc_lenient_parser` (any `FINAL: <int>` anywhere) to show how much the parser choice matters. When the official files arrive, put them in `starter/`, switch `parse_answer` to the official parser and re-score.
+Both touch the handout's ban on "generat[ing] additional labeled arithmetic problems", which it does not limit to training. Ask the course staff before the final submission.
+
+- **The `v3` prompt's worked example** `47 * 86 - 39 = 4003` is a made-up labelled problem, and the final picks use it.
+- **`fresh/fresh420_s0.csv`** (`src/make_fresh.py`) is 420 generated labelled problems, used for evaluation. The final picks can be justified on validation and the training set alone.
 
 ## Data facts (audit on 2026-12-03)
 
@@ -49,11 +55,12 @@ All commands run from `Project 2/`, with `../.venv/bin/python` on the Mac.
 
 - `src/common.py`: the data loader, `template_of` and `TEMPLATE_KEYS`, the prompt templates, the parser, the reward functions (`REWARDS`: `starter` 1 / 0.1 / 0, and `steps`, which adds partial credit for correct lines of working during training only) and the LoRA parameter budget.
   - **Prompts (`PROMPTS`):** worked examples are earlier chat turns, because an example inside the user message gets copied.
+    - `starter`: the supplied baseline's prompt, from `starter/reward.py`.
     - `v1`: plain instructions.
     - `v2`: one example.
     - `v3`: the final prompt; it splits two-digit products into tens and units.
     - `v3b`, `v4`, `v6`: rejected variants.
-  - **Parser:** strict; the last non-empty line must be `FINAL: <int>`.
+  - **Parser:** the official one: exactly one line starts with `FINAL:`, and the last non-empty line is `FINAL: <int>`.
 - `src/evaluate.py`: **the inference script for submissions.** Greedy decoding with every generation option set explicitly (the model's own `generation_config` would otherwise add sampling and `repetition_penalty=1.1`). `--adapter <run>/adapter` or none for the frozen base, `--split validation|test|train`; the prompt defaults to the one the adapter was trained with. `evaluate_split()` writes `<split>_completions.jsonl` and `<split>_summary.json` (overall, per-difficulty and per-template accuracy, format rate and the lenient-parser accuracy), and for the test split `submission.csv`. It sets `USE_HUB_KERNELS=NO` before importing transformers, because transformers 5 otherwise fetches GPU kernels from the Hub, which broke HW3's offline HPC jobs.
 - `src/train_grpo.py`: one GRPO run with TRL's `GRPOTrainer`. The defaults are the described starter (LoRA r=8, alpha 16 on q/v, starter reward, group size 4, 64 completion tokens, KL beta 0.04, lr 5e-5, 16 completions per step, 1 epoch). It writes `config.json`, `log.jsonl` (reward, KL and length per step), `adapter/`, the validation and test completions and summaries, `submission.csv` (ready for Kaggle) and `summary.json` (GPU, number of runs sharing it, training minutes, first and last reward, validation accuracy). Each step prints a `[progress]` line with the reward and an ETA. Checkpoints go to `trainer/` every 50 steps (ignored by git), and re-running the same command resumes. Further options:
   - `--prompt`, `--reward`, `--rank`, `--alpha` and `--targets` change the prompt, reward and LoRA layout.
@@ -63,7 +70,7 @@ All commands run from `Project 2/`, with `../.venv/bin/python` on the Mac.
   - `--oversample KEY=K` repeats one template's questions.
 - `src/compare.py`: judges finished runs from their saved completions in seconds, with no GPU: `cd src && ../../.venv/bin/python compare.py ../runs/<ref> ../runs/<run> ... [--split validation|train|holdout] [--errors N]`. It reports accuracy overall, per difficulty and per template; `split%`, the collapse check; fixes and breaks against the first run; test agreement; and the reward and length trends from `log.jsonl`. Pass run paths one by one, because in zsh a variable holding several paths does not split into separate words.
 - `src/make_fresh.py --n 420 --seed 0`: a fresh labelled set from the data's own generator, excluding every provided expression, for **evaluation only** (the rules forbid training on generated problems). Score it with `src/evaluate.py --adapter runs/<run>/adapter --questions fresh/fresh420_s0.csv --out runs/_fresh/<run>`; the Mac reproduces the A100's completions exactly, at about 80 s per 420 questions.
-- Smoke test on the Mac (MPS, under a minute): `../.venv/bin/python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --batch 8 --eval-limit 12 --eval-batch 12`, then delete `runs/_smoke`. The Mac is too slow for real runs (about 10 s per step, and far slower with two processes sharing MPS).
+- Smoke test on the Mac (MPS, under a minute): `../.venv/bin/python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --batch 8 --eval-limit 12 --eval-batch 12`, then delete `runs/_smoke`. On 2026-12-07 a chain of Mac smoke tests that included this training froze an 8 GB Mac, so don't run it on such a machine. The Mac is too slow for real runs (about 10 s per step, and far slower with two processes sharing MPS).
 - Kaggle: `../.venv/bin/kaggle competitions submit nyu-dl-f26-project-2 -f runs/<run>/submission.csv -m "<id>: <what>"`, and `... submissions nyu-dl-f26-project-2`, `... leaderboard nyu-dl-f26-project-2 -s`. Submit only after a validation check and with the user's go-ahead, and record every submission in `strategies.md`.
 
 ## Compute: NYU HPC only

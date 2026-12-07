@@ -2,7 +2,7 @@
 
 Every approach planned or tried, with its expected gain and reject line set **before** it runs, and its validation and public results afterwards.
 
-**How to read the scores.** "Val" is strict exact-match accuracy on the 300 validation questions with `src/evaluate.py` (greedy, 128 tokens). Since session 2 the parser is the strictest reading of the rules: the response's last non-empty line must be `FINAL: <int>`. `python src/compare.py` re-parses saved completions with the current parser, so every number below uses it, even for older runs; the standard error is about 2.5 points overall and about 4 points per difficulty, so a gain needs a bar of about +3 overall and a clear fixes-minus-breaks margin. "Lenient" is the same completions scored with the lenient parser, as a diagnostic of formatting loss. "Public" is the Kaggle public board (180 test questions, standard error about 3 points). Scores are in percent.
+**How to read the scores.** "Val" is strict exact-match accuracy on the 300 validation questions with `src/evaluate.py` (greedy, 128 tokens). Since session 8 the parser is the official one (`starter/reward.py`): exactly one line starts with `FINAL:`, and the last non-empty line is `FINAL: <int>`. This changes only B01 (validation 55.7 to 0.3), B01s1 (56.7 to 2.3) and L01 (91.0 to 0.0), which write two `FINAL` lines; their rows below keep the scores seen at the time. `python src/compare.py` re-parses saved completions with the current parser, so every number below uses it, even for older runs; the standard error is about 2.5 points overall and about 4 points per difficulty, so a gain needs a bar of about +3 overall and a clear fixes-minus-breaks margin. "Lenient" is the same completions scored with the lenient parser, as a diagnostic of formatting loss. "Public" is the Kaggle public board (180 test questions, standard error about 3 points). Scores are in percent.
 
 **Leaderboard on 2026-12-03 22:10 UTC**: 2 teams, top public 0.878 (then 0.550).
 
@@ -17,6 +17,7 @@ Every approach planned or tried, with its expected gain and reject line set **be
 | ID | Change (one at a time) | Expected | Reject if below | Val (E / M / H) | Lenient | Public | Decision |
 |----|------------------------|----------|-----------------|-----------------|---------|--------|----------|
 | B00 | Frozen base, prompt `v1`, no adapter (Mac MPS, 122 s) | reference | — | **41.3** (54 / 41 / 29) | 82.0 | | reference. Format, not arithmetic, is most of the loss: per template strict / lenient is `N + N` 92 / 98, `N - N` 16 / 98, `(N - N) * N` 54 / 98, `N * N` 58 / 82, `N + N * N` 24 / 48, `N * N - N` 4 / 68. 20 of 300 completions hit the 128-token limit. Rerun on the A100 in bf16 is queued (`B00_base_v1`) so all report numbers share one setup |
+| B00m_starter | Frozen base, supplied prompt `starter`, no adapter (Mac MPS, fp16, session 8) | reference | — | **46.3** (95 / 41 / 3) | | | the base answers with a bare `FINAL:` line in 299 of 300. A100 rerun queued (`SB00_base_starter`) |
 | P00a | Frozen base, worked example inside the user message (first `v2`), first 60 validation questions, Mac | +5 to +15 | +3 | 5.0 | 5.0 | | **rejected**: the model copies the example's `FINAL: 156` for almost every question |
 | P00 | Frozen base, `v2`: the same example as an earlier user/assistant turn, first 60 validation questions, Mac | +5 to +15 | +3 over B00 | **83.3** on 60 (E 100 / M 73 / H 83) | 83.3 | | **adopted as a candidate prompt**: format 100%, completions are 1 to 2 short lines, no truncation. Remaining errors: `N + N * N` 36% and `N * N - N` 63% (the model writes `66 * 78 - 26 = 5064` in one line, skipping the intermediate product). Full validation queued as `P00_base_v2` |
 | B00g | B00 on the A100 in bf16 (`B00_base_v1`, HPC job 55375) | reference | — | **42.0** (49 / 35 / 42) | 79.3 | | the report's base-model number |
@@ -67,15 +68,17 @@ Every approach planned or tried, with its expected gain and reject line set **be
 
 | Item | Status |
 |------|--------|
-| Base model vs supplied GRPO baseline vs final | have B00 (42.0), B01 (55.7 strict; 93.3 with a last-`FINAL` parser) and E03/E02 (99.7/99.3); official starter parser still missing, so state ours |
+| Base model vs supplied GRPO baseline vs final | run `SB00_base_starter` and `SB01_supplied` (queued; Mac base 46.3); final E02/D01 (99.3/99.7). B01 is our own earlier setting, not the supplied baseline |
 | Controlled variations | have many: prompt (P01→P02), epochs (P02→E02), group size (E03), reward (R01), LoRA layout (A01/A02), temperature (T01), loss type (D01/D02, D61/D62), seeds |
 | Overall and per-difficulty validation accuracy | in every `summary.json` |
 | LoRA config and parameter count | r=8, alpha 16, dropout 0.05 on q_proj/v_proj, 540,672 |
 | GPU type and training time | A100 40 GB; recorded times are with 3 to 4 lanes sharing the GPU (E02 38 min with 3 lanes): say so, or time E02 alone in one short session |
 | Training-reward plot | to make from `runs/E02_v3_2ep/log.jsonl` (and B01 for contrast) |
 | Successes and failures | to pick from `validation_completions.jsonl`; include a collapsed run (T01) as a failure mode |
+| Notebook | the handout asks for notebooks with plots that print validation accuracy (overall and by difficulty) and the trainable parameter count: not started |
+| Citations | external code and coding LLMs, including Claude Code |
 | Disclosures | the `v3` worked example `47 * 86 - 39` is made up and in no split; the `steps` reward checks lines with a restricted evaluator during training only (R01, not in the final model) |
-| Repository | public GitHub repo with code, commands, configs, seeds, the final adapter, `submission.csv` and `src/evaluate.py`; branch `project2` is local only so far |
+| Repository | public GitHub repo with code, commands, configs, seeds, the final adapter, `submission.csv` and `src/evaluate.py`; branch `project2` is pushed; making the repository public is still to check |
 
 **Ideas from published work (research on 2026-12-04).** No write-up of this Kaggle competition is public. The closest published results and what they suggest for us:
 

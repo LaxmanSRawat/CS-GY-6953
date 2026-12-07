@@ -4,8 +4,8 @@ reward functions and the LoRA parameter budget.
 `python src/common.py` prints the trainable-parameter count of common LoRA layouts.
 
 The prompt and the parser are part of the submission: once a run is submitted, its
-prompt name is recorded in its config and must not change. If the course's official
-parser differs from `parse_answer`, replace it here and re-score with src/evaluate.py.
+prompt name is recorded in its config and must not change. `parse_answer` is the official
+parser from starter/reward.py.
 """
 import re
 from pathlib import Path
@@ -49,6 +49,11 @@ TEMPLATE_KEYS = {"add": "N + N", "sub": "N - N", "mul": "N * N", "addmul": "N + 
 # ---------------------------------------------------------------- prompts
 # A prompt is a list of chat messages built only from the expression (never the id or difficulty).
 PROMPTS = {
+    # The supplied baseline's prompt, copied from starter/reward.py (no system message, as there).
+    "starter": {
+        "user": ("Calculate {expression}. Use standard order of operations. Show brief working if helpful. "
+                 "End with a separate line FINAL: followed by the integer answer. For example: FINAL: 42"),
+    },
     "v1": {
         "system": "You are a careful assistant that solves arithmetic problems.",
         "user": (
@@ -156,18 +161,19 @@ def build_messages(expression, prompt=DEFAULT_PROMPT):
 
 
 # ---------------------------------------------------------------- parser
-# The strictest reading of the rules ("the response must end with a separate line containing FINAL: followed by
-# the integer"): the last non-empty line must be exactly "FINAL: <int>". Any official parser that accepts the
-# rules' format accepts these answers too, so our validation numbers are a floor, not a hope. (Session 2 found
-# that the starter runs write a guessed "FINAL: n" FIRST and work after it: 93% under a last-FINAL-anywhere parser,
-# 56% under this one, 51% under a first-FINAL parser.)
-_FINAL_LINE = re.compile(r"^[ \t]*FINAL:[ \t]*(-?\d+)[ \t]*$")
+# The official parser, from starter/reward.py: exactly one line may start with "FINAL:", and the last non-empty line
+# must be "FINAL: <integer of at most 6 digits>". Do not change it. It is stricter than the parser used for the runs
+# of sessions 2 to 7 in one way: a response with two FINAL lines is now invalid.
+_FINAL_MARKER = re.compile(r"(?im)^\s*FINAL\s*:")
+_FINAL_LINE = re.compile(r"FINAL:\s*([+-]?[0-9]{1,6})", re.I)
 
 
 def parse_answer(text):
-    """Integer on the response's last non-empty line if that line is 'FINAL: <int>', else None."""
-    lines = [l for l in (text or "").splitlines() if l.strip()]
-    m = _FINAL_LINE.match(lines[-1]) if lines else None
+    """The integer the official parser extracts, or None where it returns its invalid sentinel."""
+    text = text or ""
+    if len(_FINAL_MARKER.findall(text)) != 1:
+        return None
+    m = _FINAL_LINE.fullmatch(text.strip().splitlines()[-1].strip())
     return int(m.group(1)) if m else None
 
 

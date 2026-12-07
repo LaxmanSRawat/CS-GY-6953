@@ -91,6 +91,8 @@ def main():
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--max-steps", type=int, default=-1)
     ap.add_argument("--warmup-steps", type=int, default=10)
+    ap.add_argument("--schedule", default="cosine", choices=["cosine", "linear"],
+                    help="linear is what the supplied baseline (starter/baseline.py) uses")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--save-steps", type=int, default=50)
     ap.add_argument("--limit", type=int, default=0, help="first N training questions only (smoke tests)")
@@ -154,7 +156,7 @@ def main():
         num_train_epochs=args.epochs,
         max_steps=args.max_steps,
         warmup_steps=args.warmup_steps,
-        lr_scheduler_type="cosine",
+        lr_scheduler_type=args.schedule,
         logging_steps=1,
         save_steps=args.save_steps,
         save_total_limit=1,

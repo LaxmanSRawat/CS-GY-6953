@@ -61,3 +61,9 @@ D61_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --eval-train
 D62_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --seed 1 --eval-train
 D01_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --eval-train
 D02_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --seed 1 --eval-train
+
+# Session 8 (planned 2026-12-07): the official starter kit arrived, so measure what the report has to compare with.
+# SB00 is the frozen base with the supplied prompt, SB01 the supplied GRPO baseline's settings (starter/baseline.py):
+# its prompt, reward, beta, lr, temperature, no LoRA dropout, 8 completions per step, 150 steps, linear schedule.
+SB01_supplied      train --prompt starter --beta 0.02 --lr 2e-5 --temperature 0.9 --dropout 0 --batch 8 --max-steps 150 --warmup-steps 0 --schedule linear --seed 42
+SB00_base_starter  eval  --split validation --prompt starter
