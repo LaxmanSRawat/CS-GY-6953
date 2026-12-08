@@ -122,6 +122,43 @@ PROMPTS = {
             ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 - 39 = 3721\n3721 + 282 = 4003\nFINAL: 4003"),
         ],
     },
+    # v7 / v7r (session 8 probes, not yet trained): v3 plus a check of a final subtraction by adding the
+    # subtracted number back. Three quarters of E02's remaining errors start in that subtraction (off by 10 or
+    # 100), and additions fail far less often. v7's example shows a check that passes; v7r's example also shows
+    # one that fails and the redone subtraction (the deliberate slip, 4013, is in the example only).
+    "v7": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "If the last operation is a subtraction, check it on the next line by adding the subtracted number "
+            "back to the result. If the check does not give the number you subtracted from, redo the subtraction. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 + 282 = 4042\n4042 - 39 = 4003\n"
+                             "Check: 4003 + 39 = 4042\nFINAL: 4003"),
+        ],
+    },
+    "v7r": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "If the last operation is a subtraction, check it on the next line by adding the subtracted number "
+            "back to the result. If the check does not give the number you subtracted from, redo the subtraction. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 + 282 = 4042\n4042 - 39 = 4013\n"
+                             "Check: 4013 + 39 = 4052, not 4042\n4042 - 39 = 4003\n"
+                             "Check: 4003 + 39 = 4042\nFINAL: 4003"),
+        ],
+    },
     # v3 on the base model (Mac, 2026-12-03): 68.3, below v2's 80.3. It split additions too and often dropped
     # the units product. v3b limits the split to products of two two-digit numbers and spells out both parts.
     "v3b": {

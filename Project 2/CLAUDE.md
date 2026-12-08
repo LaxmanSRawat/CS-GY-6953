@@ -17,6 +17,7 @@
   - E03: 0.978 (ref 59365640)
   - D01: 0.983 (ref 59380729)
   - D02: 0.983 (ref 59380732)
+  - P03: 0.978 (ref 59511446, 2026-12-07; a rejected run, submitted only to see its public score)
 
   On 2026-12-04 at 21:59 UTC we were eighth on the public board, three questions behind the top score of 1.000, which is within noise.
 - **What doesn't work:** see `strategies.md`. Prompts that lengthen the working make GRPO collapse into one-line products (`v6` collapsed in 5 of 5 runs, with either loss), so check `split%` in `compare.py` (98 to 99 for healthy runs, 6 to 9 for collapsed ones) before trusting any run.
