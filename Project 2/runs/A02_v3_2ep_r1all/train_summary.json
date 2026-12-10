@@ -1,0 +1,26 @@
+{
+ "split": "train",
+ "prompt": "v3",
+ "device": "cuda",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "batch": 64,
+ "max_new_tokens": 128,
+ "seconds": 122.3,
+ "truncated": 0,
+ "mean_completion_chars": 34.4,
+ "n": 1800,
+ "accuracy": 0.9894,
+ "format_ok": 1.0,
+ "acc_easy": 0.9983,
+ "acc_medium": 0.9983,
+ "acc_hard": 0.9717,
+ "acc_lenient_parser": 0.9894,
+ "acc_by_template": {
+  "(N - N) * N": 1.0,
+  "N * N": 0.9967,
+  "N * N - N": 0.9433,
+  "N + N": 1.0,
+  "N + N * N": 1.0,
+  "N - N": 0.9967
+ }
+}

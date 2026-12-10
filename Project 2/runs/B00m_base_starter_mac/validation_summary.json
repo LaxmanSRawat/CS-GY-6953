@@ -1,0 +1,25 @@
+{
+ "split": "validation",
+ "adapter": null,
+ "prompt": "starter",
+ "device": "mps",
+ "dtype": "float16",
+ "transformers": "4.52.4",
+ "max_new_tokens": 128,
+ "mean_completion_chars": 10.1,
+ "n": 300,
+ "accuracy": 0.4633,
+ "format_ok": 0.9933,
+ "acc_easy": 0.95,
+ "acc_medium": 0.41,
+ "acc_hard": 0.03,
+ "acc_lenient_parser": 0.4667,
+ "acc_by_template": {
+  "(N - N) * N": 0.04,
+  "N * N": 0.78,
+  "N * N - N": 0.02,
+  "N + N": 0.98,
+  "N + N * N": 0.04,
+  "N - N": 0.92
+ }
+}

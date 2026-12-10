@@ -1,0 +1,4 @@
+=== 2026-12-04T05:07:32Z job 56158, 5 lanes
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6109.88it/s]
+train: acc 0.9367 | easy 0.997 medium 0.998 hard 0.815 | format 0.999 | lenient-parser acc 0.937 | truncated 0 | 52s
+by template: {'(N - N) * N': 0.9967, 'N * N': 1.0, 'N * N - N': 0.6333, 'N + N': 1.0, 'N + N * N': 0.9967, 'N - N': 0.9933}

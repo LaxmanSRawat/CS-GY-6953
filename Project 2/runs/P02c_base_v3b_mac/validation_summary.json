@@ -1,0 +1,27 @@
+{
+ "split": "validation",
+ "adapter": null,
+ "prompt": "v3b",
+ "device": "mps",
+ "gpu": "mps",
+ "batch": 100,
+ "max_new_tokens": 128,
+ "seconds": 197.4,
+ "truncated": 0,
+ "mean_completion_chars": 32.2,
+ "n": 300,
+ "accuracy": 0.62,
+ "format_ok": 0.9967,
+ "acc_easy": 0.34,
+ "acc_medium": 0.97,
+ "acc_hard": 0.55,
+ "acc_lenient_parser": 0.62,
+ "acc_by_template": {
+  "(N - N) * N": 1.0,
+  "N * N": 0.96,
+  "N * N - N": 0.1,
+  "N + N": 0.06,
+  "N + N * N": 0.98,
+  "N - N": 0.62
+ }
+}

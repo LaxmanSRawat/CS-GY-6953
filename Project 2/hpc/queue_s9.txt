@@ -1,0 +1,9 @@
+# Session 9: the supplied-baseline runs, plus the SFT warm start run despite its failed gate (strategies.md).
+# Start with:  P2_QUEUE=hpc/queue_s9.txt P2_LANES=3 bash hpc/submit.sh run
+# A separate file, so that finished runs of queue.txt are not repeated on a scratch that lacks their DONE markers.
+# Order matters: SG01 and SG02 wait for S01's adapter and hold a lane while waiting, so they go last.
+S01_sft            sft   --skip-format-gate
+SB01_supplied      train --prompt starter --beta 0.02 --lr 2e-5 --temperature 0.9 --dropout 0 --batch 8 --max-steps 150 --warmup-steps 0 --schedule linear --seed 42
+SB00_base_starter  eval  --split validation --prompt starter
+SG01_sft_grpo      train --prompt v7 --init-adapter runs/S01_sft/adapter --epochs 2 --loss-type dapo --max-completion 128 --eval-train
+SG02_sft_grpo      train --prompt v7 --init-adapter runs/S01_sft/adapter --epochs 2 --loss-type dapo --max-completion 128 --eval-train --seed 1
