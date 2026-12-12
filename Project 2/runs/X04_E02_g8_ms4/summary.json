@@ -1,0 +1,36 @@
+{
+ "run": "X04_E02_g8_ms4",
+ "lora_params": 540672,
+ "gpu": "NVIDIA L4",
+ "parallel_lanes": 1,
+ "train_minutes": 49.6,
+ "steps": 675,
+ "reward_first10pct": 0.9693,
+ "reward_last10pct": 0.979,
+ "val_n": 300,
+ "val_accuracy": 0.9933,
+ "val_acc_easy": 1.0,
+ "val_acc_medium": 1.0,
+ "val_acc_hard": 0.98,
+ "val_format_ok": 1.0,
+ "val_acc_lenient_parser": 0.9933,
+ "val_truncated": 0,
+ "train_accuracy": 0.9972,
+ "train_acc_easy": 1.0,
+ "train_acc_medium": 1.0,
+ "train_acc_hard": 0.9917,
+ "fresh": {
+  "F01_s1": {
+   "n": 4400,
+   "accuracy": 0.9361,
+   "acc_by_template": {
+    "(N - N) * N": 1.0,
+    "N * N": 0.995,
+    "N * N - N": 0.9067,
+    "N + N": 1.0,
+    "N + N * N": 1.0,
+    "N - N": 1.0
+   }
+  }
+ }
+}

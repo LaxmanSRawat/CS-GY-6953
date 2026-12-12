@@ -10,6 +10,7 @@ GRPO no signal). --errors N prints N wrong validation completions per run.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -51,9 +52,10 @@ def main():
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--ref", default=None, help="reference run (default: the first)")
     ap.add_argument("--errors", type=int, default=0)
-    ap.add_argument("--split", default="validation", choices=["validation", "train", "holdout"],
+    ap.add_argument("--split", default="validation",
                     help="train: the training questions (biased; only to rank runs that tie on validation); "
-                         "holdout: the training questions a --holdout run kept out of training")
+                         "holdout: the training questions a --holdout run kept out of training; any other name: "
+                         "a fresh set scored with evaluate.py --questions, e.g. F01_s1 for runs/_fresh/<run>")
     args = ap.parse_args()
     ref = args.ref or args.runs[0]
     rv, rt = load(ref, args.split), load(ref, "test")
@@ -97,6 +99,17 @@ def main():
         [c for c in ("split%", "fix", "break", "test_agree") if c in df.columns]
     print(f"\n{args.split} split; reference for fix/break/test_agree: {Path(ref).name}")
     print(df[order].round(1).to_string())
+    # Questions per column and the standard error at the reference's accuracy, so a gap can be read against noise
+    # (large fresh sets such as F01 exist to make the "N * N - N" column precise).
+    if rv is not None:
+        rv["ok"] = (rv.pred == rv.answer).fillna(False).astype(bool)
+        rv["template"] = rv.expression.map(C.template_of)
+        groups = {"acc": rv, **{d[0].upper(): rv[rv.difficulty == d] for d in C.DIFFICULTIES},
+                  **dict(tuple(rv.groupby("template")))}
+        se = {c: f"{len(g)}/{100 * math.sqrt(max(g.ok.mean() * (1 - g.ok.mean()), 1 / len(g)) / len(g)):.1f}"
+              for c, g in groups.items() if c in order}
+        print("questions / standard error (points, at the reference's accuracy): "
+              + ", ".join(f"{c} {se[c]}" for c in order if c in se))
 
 
 if __name__ == "__main__":

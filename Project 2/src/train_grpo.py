@@ -6,6 +6,12 @@ q_proj and v_proj in all 24 layers (540,672 parameters), the starter reward (1 /
 
     python src/train_grpo.py --out runs/B01_starter
     python src/train_grpo.py --out runs/_smoke --limit 8 --max-steps 2 --eval-limit 12   # Mac smoke test
+    python src/train_grpo.py --out runs/W81_v8_from_E02 --init-adapter runs/E02_v3_2ep/adapter --prompt v8
+
+--init-adapter continues GRPO from a trained adapter instead of a fresh one (session 8, W61 to W82). The LoRA
+layout (rank, alpha, dropout, targets) is read from that adapter, so the parameter count stays the same. TRL then
+keeps a frozen copy of the starting adapter (named "ref") and measures the KL penalty against it, i.e. against the
+starting model, not the base model; that copy is not trainable and is not saved with the new adapter.
 
 A run directory gets config.json, log.jsonl (one line per logged step: reward, KL, length,
 ...), adapter/ (the LoRA weights), validation_* and test_* completions and summaries,
@@ -76,6 +82,9 @@ def main():
     ap.add_argument("--alpha", type=int, default=16)
     ap.add_argument("--dropout", type=float, default=0.05)
     ap.add_argument("--targets", default="q_proj,v_proj")
+    ap.add_argument("--init-adapter", default=None,
+                    help="start from this trained LoRA adapter directory (e.g. runs/E02_v3_2ep/adapter); its rank, "
+                         "alpha, dropout and targets replace --rank/--alpha/--dropout/--targets")
     # GRPO
     ap.add_argument("--reward", default="starter", choices=list(C.REWARDS))
     ap.add_argument("--prompt", default=C.DEFAULT_PROMPT, choices=list(C.PROMPTS))
@@ -106,10 +115,18 @@ def main():
     ap.add_argument("--eval-train", action="store_true",
                     help="also score the 1,800 training questions (biased, since the model trained on them, but six "
                          "times the hard questions of validation; used to rank runs that tie on validation)")
+    ap.add_argument("--eval-questions", action="append", default=[], metavar="CSV",
+                    help="also score a fresh labelled set after training (evaluation only, e.g. fresh/F01_s1.csv); "
+                         "writes <stem>_completions.jsonl into the run folder; may be given more than once")
     args = ap.parse_args()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.init_adapter:   # the starting adapter fixes the layout
+        acfg = json.loads((Path(args.init_adapter) / "adapter_config.json").read_text())
+        args.rank, args.alpha, args.dropout = acfg["r"], acfg["lora_alpha"], acfg["lora_dropout"]
+        args.targets = ",".join(sorted(acfg["target_modules"]))
+        assert not acfg.get("rank_pattern") and not acfg.get("alpha_pattern"), "per-layer ranks are not counted"
     targets = args.targets.split(",")
     n_lora = C.lora_param_count(args.rank, targets)
     if n_lora > C.PARAM_LIMIT:
@@ -117,7 +134,8 @@ def main():
 
     device = E.pick_device("auto")
     cuda = device == "cuda"
-    cfg = {**vars(args), "base_model": C.BASE_MODEL, "lora_params": n_lora, "device": device,
+    dtype = E.model_dtype(device)   # bf16 on A100/L4, fp32 on a T4 (no bf16) and on the Mac
+    cfg = {**vars(args), "base_model": C.BASE_MODEL, "lora_params": n_lora, "device": device, "dtype": str(dtype).split(".")[-1],
            "gpu": torch.cuda.get_device_name(0) if cuda else platform.processor() or device,
            "torch": torch.__version__,
            "parallel_lanes": int(os.environ.get("P2_LANES", 1))}  # runs sharing the GPU (inflates train time)
@@ -136,9 +154,13 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(C.BASE_MODEL)
     model = AutoModelForCausalLM.from_pretrained(
-        C.BASE_MODEL, dtype=torch.bfloat16 if cuda else torch.float32)
+        C.BASE_MODEL, dtype=dtype)
     lora = LoraConfig(r=args.rank, lora_alpha=args.alpha, lora_dropout=args.dropout,
                       target_modules=targets, task_type="CAUSAL_LM")
+    if args.init_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+        lora = None   # TRL takes the PeftModel as it is and adds the frozen "ref" copy for the KL term
 
     gcfg = GRPOConfig(
         output_dir=str(out / "trainer"),
@@ -158,7 +180,7 @@ def main():
         logging_steps=1,
         save_steps=args.save_steps,
         save_total_limit=1,
-        bf16=cuda,
+        bf16=dtype == torch.bfloat16,
         gradient_checkpointing=False,
         seed=args.seed,
         report_to=[],
@@ -168,6 +190,10 @@ def main():
                           train_dataset=ds, processing_class=tok, peft_config=lora,
                           callbacks=[JsonlLogger(out / "log.jsonl")])
 
+    if args.init_adapter:   # only the "default" adapter learns; the KL reference copy stays frozen
+        for name, prm in trainer.model.named_parameters():
+            if ".ref." in name:
+                prm.requires_grad_(False)
     n_train = sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)
     assert n_train == n_lora, f"trainable {n_train:,} != expected LoRA {n_lora:,}"
     print(f"trainable parameters: {n_train:,} (limit {C.PARAM_LIMIT:,})")
@@ -176,7 +202,7 @@ def main():
     t0 = time.time()
     trainer.train(resume_from_checkpoint=resume or None)
     train_secs = time.time() - t0
-    trainer.model.save_pretrained(out / "adapter")
+    trainer.model.save_pretrained(out / "adapter", selected_adapters=["default"])
 
     # Score the final adapter with the exact submission inference settings.
     model = trainer.model.eval()
@@ -190,6 +216,12 @@ def main():
     hs = None
     if len(held):
         hs = E.evaluate_split(vtok, model, "holdout", args.prompt, out, device, args.eval_batch, df=held)
+    fresh = {}
+    for qpath in args.eval_questions:   # fresh sets: evaluation only, never training or tuning on them
+        stem = Path(qpath).stem
+        fs = E.evaluate_split(vtok, model, stem, args.prompt, out, device, args.eval_batch, args.limit,
+                              extra={"questions": qpath}, df=pd.read_csv(qpath))
+        fresh[stem] = {"n": fs["n"], "accuracy": fs["accuracy"], "acc_by_template": fs["acc_by_template"]}
 
     logs = [json.loads(l) for l in open(out / "log.jsonl")]
     rewards = [l["reward"] for l in logs if "reward" in l]
@@ -202,7 +234,8 @@ def main():
                **{f"val_{key}": vs[key] for key in ("n", "accuracy", "acc_easy", "acc_medium", "acc_hard",
                                                      "format_ok", "acc_lenient_parser", "truncated") if key in vs},
                **({f"train_{key}": ts[key] for key in ("accuracy", "acc_easy", "acc_medium", "acc_hard")} if ts else {}),
-               **({f"holdout_{key}": hs[key] for key in ("n", "accuracy", "acc_easy", "acc_medium", "acc_hard")} if hs else {})}
+               **({f"holdout_{key}": hs[key] for key in ("n", "accuracy", "acc_easy", "acc_medium", "acc_hard")} if hs else {}),
+               **({"fresh": fresh} if fresh else {})}
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 

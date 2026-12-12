@@ -159,6 +159,43 @@ PROMPTS = {
                              "Check: 4003 + 39 = 4042\nFINAL: 4003"),
         ],
     },
+    # v8 / v8l (session 8, W00 then W81/W82): v3, but a two-digit number c is subtracted from the (at least
+    # three-digit) sum S by the complement, S - c = (S - 100) + (100 - c). F01 found that 60% of E02's errors start
+    # in the final "4-digit - 2-digit" subtraction, off by 10 or 100 (a borrow), while its additions fail far less
+    # often. v8 writes it on one line, as planned (4042 - 39 = 3942 + 61 = 4003); v8l writes one operation per line,
+    # as the prompt's own rule asks. Meant to be trained from E02's adapter (--init-adapter), not from the base model.
+    "v8": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "Subtract a two-digit number from a number with three or more digits by taking 100 off that number "
+            "and adding what the two-digit number lacks to make 100. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 + 282 = 4042\n4042 - 39 = 3942 + 61 = 4003\n"
+                             "FINAL: 4003"),
+        ],
+    },
+    "v8l": {
+        "system": "You are a careful assistant that solves arithmetic problems.",
+        "user": (
+            "Compute {expression}.\n"
+            "Write one operation per line, following the order of operations, and nothing else. "
+            "Multiply two-digit numbers by splitting the second one into tens and units. "
+            "Subtract a two-digit number from a number with three or more digits by taking 100 off that number, "
+            "then adding what the two-digit number lacks to make 100. "
+            "The last line must be FINAL: <integer>, with no other text on it."
+        ),
+        "shots": [
+            ("(43 - 17) * 6", "43 - 17 = 26\n26 * 6 = 156\nFINAL: 156"),
+            ("47 * 86 - 39", "47 * 80 = 3760\n47 * 6 = 282\n3760 + 282 = 4042\n4042 - 100 = 3942\n100 - 39 = 61\n"
+                             "3942 + 61 = 4003\nFINAL: 4003"),
+        ],
+    },
     # v3 on the base model (Mac, 2026-12-03): 68.3, below v2's 80.3. It split additions too and often dropped
     # the units product. v3b limits the split to products of two two-digit numbers and spells out both parts.
     "v3b": {

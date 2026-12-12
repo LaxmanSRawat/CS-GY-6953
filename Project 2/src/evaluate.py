@@ -40,10 +40,18 @@ def pick_device(name):
     return "cpu"
 
 
+def model_dtype(device):
+    """bf16 on GPUs with native support (compute capability 8+: A100, L4, RTX 30xx), else fp32. A T4 (7.5) has no
+    bf16 and the trainer refuses it, and fp16 risks overflow with Qwen2.5, so T4 runs train and score in fp32."""
+    if device == "cuda" and torch.cuda.get_device_capability(0)[0] >= 8:
+        return torch.bfloat16
+    return torch.float32
+
+
 def load_model(adapter, device, dtype=None):
     tok = AutoTokenizer.from_pretrained(C.BASE_MODEL, padding_side="left")
     if dtype is None:
-        dtype = torch.bfloat16 if device == "cuda" else torch.float32
+        dtype = model_dtype(device)
     model = AutoModelForCausalLM.from_pretrained(C.BASE_MODEL, dtype=dtype).to(device)
     if adapter:
         from peft import PeftModel

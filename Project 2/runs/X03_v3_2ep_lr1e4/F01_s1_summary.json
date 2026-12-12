@@ -1,0 +1,27 @@
+{
+ "split": "F01_s1",
+ "questions": "fresh/F01_s1.csv",
+ "prompt": "v3",
+ "device": "cuda",
+ "gpu": "NVIDIA L4",
+ "batch": 64,
+ "max_new_tokens": 128,
+ "seconds": 250.3,
+ "truncated": 0,
+ "mean_completion_chars": 57.0,
+ "n": 4400,
+ "accuracy": 0.9259,
+ "format_ok": 0.9973,
+ "acc_easy": 1.0,
+ "acc_medium": 1.0,
+ "acc_hard": 0.9012,
+ "acc_lenient_parser": 0.9259,
+ "acc_by_template": {
+  "(N - N) * N": 1.0,
+  "N * N": 1.0,
+  "N * N - N": 0.8913,
+  "N + N": 1.0,
+  "N + N * N": 1.0,
+  "N - N": 1.0
+ }
+}
