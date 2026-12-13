@@ -1,0 +1,645 @@
+\documentclass[a4paper,11pt]{article}
+%\documentclass[a4paper,11pt,twocolumn]{article}%twocolumn layout; not sure if this works correctly. Feel free to experiment.
+\usepackage[pdftex]{color,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath} %must be loaded before pxfonts, otherwise \iint is defined twice
+\usepackage{pxfonts}
+\usepackage{subfigure}
+\usepackage{xcolor}
+
+%color links to figs, etc.
+%\usepackage[pdftex,colorlinks,urlcolor=blue,breaklinks]{hyperref}
+\usepackage[pdftex,colorlinks]{hyperref}
+\hypersetup{colorlinks,%
+		    citecolor=black,%
+		    filecolor=black,%
+		    linkcolor=black,%
+		    urlcolor=black,%
+		    breaklinks=true,%
+		    pdftex}
+		    
+%easily manipulate margins
+\usepackage{geometry}
+\makeatletter
+\if@twocolumn%
+	\geometry{twoside,
+		paperwidth=210mm,
+  		paperheight=297mm,
+  		textheight=682pt,
+  		textwidth=516pt,
+  		centering,
+  		headheight=50pt,
+  		headsep=12pt,
+  		footskip=18pt,
+  		footnotesep=24pt plus 2pt minus 12pt,
+ 		columnsep=14pt}	
+\else%if using twocolumns, I still need to modify the textwidth to accomodate the watermark
+	\geometry{twoside,
+		  paperwidth=210mm,
+		  paperheight=297mm,
+		  textheight=750pt,
+		  textwidth=500pt,
+		  centering,
+		  headheight=50pt,
+		  headsep=12pt,
+		  footskip=18pt,
+		  footnotesep=24pt plus 2pt minus 12pt}
+\fi%
+
+%change the font
+\usepackage{charter}
+
+%CC logos to add in the footer
+% \usepackage{ccicons}
+
+%easily manipulate color
+\usepackage{color}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{algorithmicx}
+\usepackage{algorithm, algpseudocode}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{mathrsfs}
+
+%nicely print bioRxiv
+\newcommand{\biorxiv}{\emph{bio{\color{red}R}$\chi$iv}}
+
+%add biorxiv type of article using the package background
+\usepackage{tikz}
+\usepackage[firstpage=True]{background}
+
+
+\newcommand{\newresults}{
+\makeatletter
+\if@twocolumn%
+	\backgroundsetup{
+		position={0.572\paperwidth,-0.025\paperheight} ,
+		angle=270,
+		color=black,
+		opacity=0.60,
+		scale=1.5,
+		contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=2.3cm,minimum height=0.6cm,inner sep=0]{New Results};}}
+\else
+	\backgroundsetup{
+		position={0.338\paperwidth,-0.06\paperheight} ,
+		angle=270,
+		color=black,
+		opacity=0.60,
+		scale=2.5,
+		contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=2.3cm,minimum height=0.6cm,inner sep=0]{New Results};}}
+\fi%
+}
+
+\newcommand{\confirmatoryresults}{
+\makeatletter
+\if@twocolumn%
+\backgroundsetup{
+	position={0.572\paperwidth,-0.03\paperheight} ,
+	angle=270,
+	color=black,
+	opacity=0.60,
+	scale=1.5,
+	contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=3.9cm,minimum height=0.6cm,inner sep=0]{Confirmatory Results};}}
+\else
+	\backgroundsetup{
+	position={0.338\paperwidth,-0.07\paperheight} ,
+	angle=270,
+	color=black,
+	opacity=0.60,
+	scale=2.5,
+	contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=3.9cm,minimum height=0.6cm,inner sep=0]{Confirmatory Results};}}
+\fi%
+}
+
+\newcommand{\contradictoryresults}{
+\makeatletter
+\if@twocolumn%
+	\backgroundsetup{
+	position={0.572\paperwidth,-0.03\paperheight} ,
+	angle=270,
+	color=black,
+	opacity=0.0,
+	scale=1.5,
+	contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=4.0cm,minimum height=0.6cm,inner sep=0]{};}}
+\else
+	\backgroundsetup{
+	position={0.338\paperwidth,-0.07\paperheight} ,
+	angle=270,
+	color=black,
+	opacity=0.0,
+	scale=2.5,
+	contents={\tikz\node[text=black,fill=gray!40,align=left, minimum width=4.0cm,minimum height=0.6cm,inner sep=0]{};}}
+\fi%
+}
+
+%enhanced floats
+\usepackage{float}
+
+%rotate floats if necessary
+\usepackage{rotating}
+
+%nicer, clever tables, uncomment if necessary
+\usepackage{supertabular}
+
+%tables with notes, etc., uncomment if necessary
+%\usepackage{threeparttable}
+
+%improved captions, uncomment if necessary
+\usepackage{caption}
+
+%add an author block
+\usepackage{authblk}
+%redefine authorblock font size and affiliation font size
+\renewcommand\Authfont{\small}
+\renewcommand\Affilfont{\scriptsize}
+
+%add nice headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\lhead{{\footnotesize }}
+\chead{}
+\rhead{{\footnotesize }}
+% \lfoot{}
+\cfoot{\thepage}
+% \rfoot{\biorxiv}
+
+
+\usepackage{draftwatermark}
+\makeatletter
+\if@twocolumn
+	\SetWatermarkText{}
+	\SetWatermarkScale{0.20}
+	\SetWatermarkAngle{270}
+	%note: I defined this commands in the draftwatermark.sty file. For some reason they are in teh manual but not in the sty file...
+	\SetWatermarkHorCenter{0.97\paperwidth}
+	\SetWatermarkVerCenter{-.88\paperheight}
+\else
+	\SetWatermarkText{}
+	\SetWatermarkScale{0.25}
+	\SetWatermarkAngle{270}
+	%note: I defined this commands in the draftwatermark.sty file. For some reason they are in teh manual but not in the sty file...
+	\SetWatermarkHorCenter{0.95\paperwidth}
+	\SetWatermarkVerCenter{-.82\paperheight}
+\fi
+
+%uncomment the type of bioRxiv preprint below to added to the first page
+%\newresults{}
+%\confirmatoryresults{}
+\contradictoryresults{}
+
+%flushleft the title, authorblock and Abstract
+%modified from http://tex.stackexchange.com/questions/85343/left-align-abstract-title-and-authors
+\makeatletter
+\renewcommand{\maketitle}{\bgroup\setlength{\parindent}{0pt}
+\begin{flushleft}
+  \thispagestyle{plain}
+  \textbf{\@title}
+
+  \@author
+\end{flushleft}\egroup
+}
+\makeatother
+
+%redefine the abstract
+\renewenvironment{abstract}
+ {\small
+  \begin{flushleft}
+  \textbf{\abstractname}\vspace{-0.40em}\vspace{0pt}
+  \end{flushleft}
+  \list{}{
+    \setlength{\leftmargin}{0cm}%
+    \setlength{\rightmargin}{\leftmargin}%
+  }%
+  \item\relax}
+ {\endlist}
+
+\hyphenation{}
+
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+
+%if to do notes need to be added: need to configure this!
+\usepackage[colorinlistoftodos]{todonotes}
+
+%feel free to change the reference style to suit your needs
+\usepackage[firstinits=true, backref=false, maxcitenames=1,  hyperref=auto, style=authoryear, defernumbers=true, backend=bibtex]{biblatex}[2010/11-19]
+
+%change the name of this file to point to your bib file.
+%A minimal bib file is generated below so that this template compiles as-is.
+%Replace it with your own .bib file and update the \bibliography line.
+\usepackage{filecontents}
+\begin{filecontents*}{P2Report.bib}
+@misc{shao2024deepseekmath,
+  title={{DeepSeekMath}: Pushing the limits of mathematical reasoning in open language models},
+  author={Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
+  howpublished={arXiv:2402.03300}, year={2024}
+}
+@inproceedings{hu2022lora,
+  title={{LoRA}: Low-rank adaptation of large language models},
+  author={Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle={International Conference on Learning Representations (ICLR)}, year={2022}
+}
+@misc{qwen2024qwen25,
+  title={{Qwen2.5} technical report},
+  author={{Qwen Team}},
+  howpublished={arXiv:2412.15115}, year={2024}
+}
+@misc{vonwerra2020trl,
+  title={{TRL}: Transformer reinforcement learning},
+  author={{von Werra}, Leandro and Belkada, Younes and Tunstall, Lewis and Beeching, Edward and Thrush, Tristan and Lambert, Nathan and Huang, Shengyi and Rasul, Kashif and Gallou{\'e}dec, Quentin},
+  howpublished={\url{https://github.com/huggingface/trl}}, year={2020}
+}
+@misc{yu2025dapo,
+  title={{DAPO}: An open-source {LLM} reinforcement learning system at scale},
+  author={Yu, Qiying and others},
+  howpublished={arXiv:2503.14476}, year={2025}
+}
+@misc{liu2025understanding,
+  title={Understanding {R1-Zero}-like training: A critical perspective},
+  author={Liu, Zichen and Chen, Changyu and Li, Wenjun and Qi, Penghui and Pang, Tianyu and Du, Chao and Lee, Wee Sun and Lin, Min},
+  howpublished={arXiv:2503.20783}, year={2025}
+}
+@misc{liu2023goat,
+  title={Goat: Fine-tuned {LLaMA} outperforms {GPT-4} on arithmetic tasks},
+  author={Liu, Tiedong and Low, Bryan Kian Hsiang},
+  howpublished={arXiv:2305.14201}, year={2023}
+}
+@misc{nye2021show,
+  title={Show your work: Scratchpads for intermediate computation with language models},
+  author={Nye, Maxwell and Andreassen, Anders Johan and Gur-Ari, Guy and Michalewski, Henryk and Austin, Jacob and Bieber, David and Dohan, David and Lewkowycz, Aitor and Bosma, Maarten and Luan, David and Sutton, Charles and Odena, Augustus},
+  howpublished={arXiv:2112.00114}, year={2021}
+}
+@inproceedings{wei2022chain,
+  title={Chain-of-thought prompting elicits reasoning in large language models},
+  author={Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Ichter, Brian and Xia, Fei and Chi, Ed and Le, Quoc and Zhou, Denny},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)}, volume={35}, year={2022}
+}
+@inproceedings{brown2020language,
+  title={Language models are few-shot learners},
+  author={Brown, Tom B. and others},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)}, volume={33}, year={2020}
+}
+@misc{schulman2025lora,
+  title={{LoRA} without regret},
+  author={Schulman, John and {Thinking Machines Lab}},
+  howpublished={Thinking Machines Lab: Connectionism}, year={2025}
+}
+@inproceedings{loshchilov2019decoupled,
+  title={Decoupled weight decay regularization},
+  author={Loshchilov, Ilya and Hutter, Frank},
+  booktitle={International Conference on Learning Representations (ICLR)}, year={2019}
+}
+\end{filecontents*}
+\bibliography{P2Report}
+
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% chart colours (first slots of a colour-blind-checked categorical palette, as in the Project 1 report)
+\definecolor{seriesA}{HTML}{2A78D6}
+\definecolor{seriesB}{HTML}{EB6834}
+\definecolor{seriesC}{HTML}{1BAF7A}
+\definecolor{seriesD}{HTML}{EDA100}
+\definecolor{inkmuted}{HTML}{6B6A66}
+
+% Code repository. The link works once the repository is public and Project 2 is merged into main.
+\newcommand{\repolink}{\href{https://github.com/LaxmanSRawat/CS-GY-6953/tree/main/Project\%202}{github.com/LaxmanSRawat/CS-GY-6953 (folder \texttt{Project 2})}}
+% Private-board results, known only after Kaggle closes on 2026-12-13 23:59 ET: replace the red text.
+\newcommand{\privEtwo}{\textcolor{red}{[E02 private]}}
+\newcommand{\privXfour}{\textcolor{red}{[X04 private]}}
+\newcommand{\finalrank}{\textcolor{red}{[final rank] of [teams]}}
+
+\newcommand{\cl}[1]{\texttt{#1}}
+
+\begin{document}
+
+%always keep the \newline command at the end of the title to add space between the title and the authors
+\title{\Large CS-GY 6953 Deep Learning, Project 2: Arithmetic Reasoning with LoRA and GRPO on a Frozen Qwen2.5-0.5B-Instruct
+\newline}
+\author{Laxman Singh Rawat, lr3531@nyu.edu, Yathin Reddy Duvuru, yd3288@nyu.edu, Roshi Bhati, rb6161@nyu.edu}
+
+\date{}
+
+\maketitle
+
+\noindent\textbf{Kaggle team name:} \texttt{a-team}\\
+\textbf{Code, configurations, final adapter and submission files:} \repolink
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\section{Introduction and background}
+
+The competition asks us to adapt a frozen Qwen2.5-0.5B-Instruct \parencite{qwen2024qwen25} so that it solves short integer arithmetic problems such as \cl{66 * 78 - 26}. Only a LoRA adapter \parencite{hu2022lora} with at most 1,000,000 trainable parameters may be trained, the training must use Group Relative Policy Optimization (GRPO) \parencite{shao2024deepseekmath}, and the only labelled data are the 1,800 provided training questions. At inference the model gets one greedy completion of at most 128 new tokens under a fixed prompt, with no sampling, tools or external solvers, and the response must end with a line \cl{FINAL: <integer>}. Kaggle scores exact-match accuracy on 600 test questions, of which 30\% (180) set the public leaderboard and 70\% (420) the private one.
+
+GRPO samples a group of completions for each question and pushes up the likelihood of those that score above the group's mean reward, so it needs no value network, which suits a 0.5B model on one GPU. It can only reinforce behaviour the model already produces some of the time, which is why the prompt mattered more in our experiments than any training setting. Writing out intermediate steps helps language models with multi-step arithmetic \parencite{nye2021show,wei2022chain}, and splitting a multiplication into small, learnable pieces is what made Goat accurate at arithmetic \parencite{liu2023goat}. Our method combines the two ideas: a few-shot prompt \parencite{brown2020language} shows one way of splitting a two-digit product, and GRPO turns that from something the base model does occasionally into something it does every time.
+
+The final model, which we call E02, adds 540,672 trainable parameters, scores 99.33\% on the 300 validation questions (easy 100, medium 100, hard 98) against 42.0\% for the frozen model and 55.7\% for our reproduction of the supplied GRPO baseline, and scored 0.983 on the public leaderboard (177 of 180) and \privEtwo{} on the private one. A larger fresh evaluation set, described in Section~\ref{sec:data}, puts its expected private accuracy at about 98.2\%. All accuracies below are percentages.
+
+\section{Datasets}
+\label{sec:data}
+
+\subsection{Preprocessing}
+
+Every question follows one of six templates with operands of one or two digits, and each split is balanced across them (Table~\ref{tab:data}). Answers range from 0 to 9,644 and are never negative. We checked that every training and validation label equals the value of its expression, and that no expression repeats within or across the three splits. The validation set has 100 questions per difficulty, so a per-difficulty accuracy near 99\% has a standard error of about 1 point and the overall accuracy one of about 0.6 points.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llllcc}
+\hline
+Template & Difficulty & Digits of the operands & Example & Train / val. / test & F01 \\
+\hline
+\cl{N + N} & easy & 2, 2 & \cl{31 + 89} & 300 / 50 / 100 & 300 \\
+\cl{N - N} & easy & 2, 2 & \cl{69 - 41} & 300 / 50 / 100 & 300 \\
+\cl{N * N} & medium & 2, 1 & \cl{17 * 9} & 300 / 50 / 100 & 200 \\
+\cl{N + N * N} & medium & 2, 1, 1 & \cl{50 + 8 * 9} & 300 / 50 / 100 & 300 \\
+\cl{(N - N) * N} & hard & 2, 2, 1 & \cl{(75 - 23) * 7} & 300 / 50 / 100 & 300 \\
+\cl{N * N - N} & hard & 2, 2, 2 & \cl{66 * 78 - 26} & 300 / 50 / 100 & 3,000 \\
+\hline
+\end{tabular}
+\caption{The six question templates. F01 is our fresh evaluation set (Section~\ref{sec:aux}), weighted towards the only template the final model still gets wrong.}
+\label{tab:data}
+\end{table}
+
+There is no other preprocessing: each question becomes a chat in Qwen's template, made only from the expression (never the row id or the difficulty). Figure~\ref{fig:prompt} shows the prompt of the final model, \cl{v3}, whose two worked examples come as earlier chat turns. When we put a worked example inside the user message instead, the base model copied its \cl{FINAL: 156} into almost every answer (5\% on 60 validation questions). The first example comes from the competition page, and the second, \cl{47 * 86 - 39}, is made up and appears in no split. We parse answers strictly: the last non-empty line must be exactly \cl{FINAL: <integer>}, which is the strictest reading of the rules, so any official parser that accepts the required format accepts our answers too.
+
+\begin{figure}[h]
+\centering
+\small
+\fbox{\begin{minipage}{0.96\linewidth}
+\textbf{System:} You are a careful assistant that solves arithmetic problems.\\[2pt]
+\textbf{User:} Compute (43 - 17) * 6. Write one operation per line, following the order of operations, and nothing else. Multiply two-digit numbers by splitting the second one into tens and units. The last line must be FINAL: <integer>, with no other text on it.\\[2pt]
+\textbf{Assistant:} \cl{43 - 17 = 26 $\mid$ 26 * 6 = 156 $\mid$ FINAL: 156}\\[2pt]
+\textbf{User:} Compute 47 * 86 - 39. \textit{(same instructions)}\\[2pt]
+\textbf{Assistant:} \cl{47 * 80 = 3760 $\mid$ 47 * 6 = 282 $\mid$ 3760 + 282 = 4042 $\mid$ 4042 - 39 = 4003 $\mid$ FINAL: 4003}\\[2pt]
+\textbf{User:} Compute \textit{<expression>}. \textit{(same instructions)}
+\end{minipage}}
+\caption{Prompt \cl{v3}, used both in training and at inference. Here $\mid$ stands for a line break. Prompt \cl{v2} is the same without the second example and without the sentence on splitting, and \cl{v1} is the instructions alone.}
+\label{fig:prompt}
+\end{figure}
+
+\subsection{External and Auxiliary Datasets}
+\label{sec:aux}
+
+We used no external data, no other pretrained model and no adapter other than our own. Training used only \cl{train.csv}, validation was used only for evaluation and model selection, and the test questions were used only to write submissions.
+
+By the end of the project, validation could no longer separate our best runs, which differ by one or two of its 300 questions. We therefore built fresh evaluation sets with the generator that the provided data appears to come from (two-digit operands uniform on 10 to 99, one-digit factors from 2 to 9), excluding every expression in the three provided splits. The rules forbid training on generated labelled problems, so these sets were used for evaluation only and never for training or tuning. The larger one, F01, holds 4,400 questions including 3,000 of \cl{N * N - N} (Table~\ref{tab:data}), so it measures that template's accuracy to within about 0.5 points. A smaller set of 420 questions, the size of the private board, served the same purpose earlier on. We never computed the values of test expressions to score or compare runs.
+
+\section{Methods}
+
+For a question $q$ with answer $a$, GRPO samples $G$ completions $o_1,\dots,o_G$ from the current policy at temperature 1, scores each with a reward $r_i$, and gives every token of completion $i$ the group-relative advantage $\hat A_i = (r_i - \mathrm{mean}_j r_j)/(\mathrm{std}_j r_j + \epsilon)$. The adapter's parameters $\theta$ minimise
+\[
+\mathcal{L}(\theta) = -\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\Bigl[\rho_{i,t}(\theta)\,\hat A_i - \beta\,D_{i,t}(\theta)\Bigr],
+\qquad
+D_{i,t} = \frac{\pi_{\mathrm{ref}}(o_{i,t})}{\pi_\theta(o_{i,t})} - \log\frac{\pi_{\mathrm{ref}}(o_{i,t})}{\pi_\theta(o_{i,t})} - 1,
+\]
+where $\rho_{i,t}$ is the ratio of the token's probability under $\pi_\theta$ to that under the sampling policy, and $\pi_{\mathrm{ref}}$ is the frozen base model (the adapter switched off), with every probability conditioned on $q$ and the preceding tokens \parencite{shao2024deepseekmath}. We take one gradient step per batch of samples, so $\rho=1$ at the step and PPO-style clipping never takes effect. A group in which all completions score alike has zero advantage and gives no gradient. The reward is the one described for the supplied baseline: $r=1$ for a correct parsed answer, $0.1$ for a well-formed but wrong one, and $0$ when there is no valid final line.
+
+\subsection{Proposed Method}
+
+Our method is the supplied GRPO recipe with one change, the prompt \cl{v3} of Figure~\ref{fig:prompt}, trained for two epochs (Figure~\ref{fig:pipeline}). The adapter is LoRA \parencite{hu2022lora}, $W = W_0 + \tfrac{\alpha}{r}BA$ with rank $r=8$, $\alpha=16$ and dropout 0.05, on the query and value projections of all 24 layers. The query projection is $896\times896$ and the value projection $896\times128$ (two key-value heads of size 64), so the adapter has $24\times8\times(896+896+896+128) = 540{,}672$ trainable parameters, 54\% of the limit, and the training script asserts this count.
+
+\begin{figure}[h]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>=stealth, every node/.style={draw,rounded corners,align=center,
+  minimum width=2.3cm,minimum height=1.0cm,font=\scriptsize}]
+\node (q) at (0,0) {Training question\\\cl{66 * 78 - 26}\\(1,800, 2 epochs)};
+\node (p) at (3.2,0) {Prompt \cl{v3}:\\two worked\\examples};
+\node (pol) at (6.6,0) {Qwen2.5-0.5B-Instruct\\(frozen) + LoRA\\r=8 on q, v (540,672)};
+\node (g) at (10.2,0) {4 completions,\\temperature 1,\\$\le$ 64 tokens};
+\node (r) at (13.4,0) {Strict parser,\\reward 1 / 0.1 / 0};
+\node (adv) at (16.5,0) {Group-relative\\advantage $\hat A_i$};
+\node (ref) at (10.2,-1.9) {Frozen base model\\(adapter off)};
+\node (loss) at (16.5,-1.9) {GRPO loss,\\KL penalty $\beta=0.04$};
+\draw[->] (q) -- (p); \draw[->] (p) -- (pol); \draw[->] (pol) -- (g); \draw[->] (g) -- (r); \draw[->] (r) -- (adv);
+\draw[->] (adv) -- (loss); \draw[->] (ref) -- (loss);
+\draw[->, dashed] (loss.south) -- ++(0,-0.6) -| (pol.south);
+\node[draw=none,minimum height=0pt,inner sep=2pt,font=\scriptsize] at (13.3,-3.3) {AdamW step on the adapter only};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Training of the final model, E02. At inference the same prompt and adapter produce one greedy completion of at most 128 tokens, and the strict parser reads the last line.}
+\label{fig:pipeline}
+\end{figure}
+
+The reasoning behind the prompt comes from where the earlier models failed. With the one-example prompt \cl{v2}, GRPO solved five templates perfectly but only 62\% of \cl{N * N - N}, because the model multiplied two two-digit numbers in one line (\cl{66 * 78 = 5268}) and that line was often wrong. The model is, however, reliable at multiplying a two-digit number by a one-digit number or by a multiple of ten. \cl{v3} therefore shows the split $47\cdot86 = 47\cdot80 + 47\cdot6$. On its own, the frozen model followed this prompt badly: it split additions as well or dropped the units product, and its validation accuracy fell from 80.3 with \cl{v2} to 68.3. Under GRPO, though, the completions that did the full split were the ones that earned the reward, and after one epoch the model split 98\% of these products, which raised \cl{N * N - N} from 62 to 94 (P02 in Table~\ref{tab:milestones}). A second epoch (E02) gave a further small gain.
+
+Our second final submission, X04, continues E02's adapter for one more epoch with groups of 8 and the \cl{N * N - N} questions repeated four times, with the KL penalty measured against E02 itself. It keeps the same LoRA layout and parameter count. Section~\ref{sec:results} explains why we chose it over the alternatives.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Training Details}
+
+Table~\ref{tab:settings} lists the settings. We used TRL's \cl{GRPOTrainer} \parencite{vonwerra2020trl} (TRL 1.19.0, transformers 5.25.1, PEFT 0.22.0). Each experiment changed one setting where possible, and its expected gain and rejection bar were written down before it ran. Because all runs answer the same validation questions, we also counted fixes (questions a run gets right and its reference gets wrong) and breaks (the reverse), and, as in Project 1, we treat a difference as real only when fixes minus breaks exceeds $2\sqrt{\text{fixes}+\text{breaks}}$. Once validation saturated, we also compared runs on the 1,800 training questions, which is biased towards runs that saw them more often but separates runs that tie on validation, and finally on F01.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\linewidth}p{0.74\linewidth}}
+\hline
+Component & Setting of the final model (run E02) \\
+\hline
+Base model & Qwen2.5-0.5B-Instruct, frozen, bfloat16 \\
+Adapter & LoRA $r=8$, $\alpha=16$, dropout 0.05, on \cl{q\_proj} and \cl{v\_proj} in all 24 layers; 540,672 trainable parameters \\
+Prompt and reward & \cl{v3} (Figure~\ref{fig:prompt}); reward 1 / 0.1 / 0 under the strict parser \\
+GRPO & 4 completions per question, temperature 1.0 (top-$p$ 1, no top-$k$), at most 64 completion tokens, KL coefficient $\beta=0.04$, loss averaged over each completion's tokens (TRL's \cl{grpo} loss) \\
+Optimiser & AdamW \parencite{loshchilov2019decoupled}, learning rate $5\times10^{-5}$, 10 warm-up steps, then cosine decay; 16 completions (4 questions) per step \\
+Length & 2 epochs of 1,800 questions, 900 steps, seed 0 \\
+Hardware and time & one NVIDIA A100-SXM4 40 GB on NYU HPC; 37.7 minutes of training while two other runs shared the GPU \\
+Inference & greedy decoding, at most 128 new tokens, repetition penalty 1.0; no validation or test completion reached the limit \\
+Second submission & X04: E02's adapter, 1 more epoch, 8 completions per question, 32 per step, \cl{N * N - N} repeated 4 times (675 steps); NVIDIA L4, 49.6 minutes alone \\
+\hline
+\end{tabular}
+\caption{Settings of the final model. Runs shared one A100 three to five at a time to save GPU hours, so the recorded training times are longer than a run on its own would take.}
+\label{tab:settings}
+\end{table}
+
+\subsection{Results}
+
+Table~\ref{tab:milestones} compares the frozen model, the supplied baseline and the final method, with the steps between them. Both the prompt and GRPO matter, and they add up. The frozen model loses most of its accuracy to formatting: under a lenient parser that accepts \cl{FINAL: <integer>} anywhere it scores 79.3 instead of 42.0, because it writes lines such as \cl{So, the final answer is FINAL: 5122.} The supplied baseline (B01) learned to put a guessed \cl{FINAL} line first and its working after it, since 64 tokens cut long answers short and the reward does not ask where the line is. This raised the hard questions but lost the easy ones, whose answers no longer end with the final line. The few-shot prompt alone took the frozen model to 80.3 (P00), GRPO on top of it to 93.7 (P01), and the split prompt with GRPO to 99.0 (P02).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.3\linewidth}ccccccc}
+\hline
+Run & Change & Val. & E / M / H & \cl{N*N-N} & Split \% & Fixes / breaks & Public \\
+\hline
+B00 & frozen base model, prompt \cl{v1} & 42.00 & 49 / 35 / 42 & 18 & 0 & & \\
+P00 & frozen, few-shot prompt \cl{v2} & 80.33 & 98 / 68 / 75 & 50 & 4 & 126 / 11 (B00) & \\
+B01 & supplied GRPO baseline, prompt \cl{v1} & 55.67 & 18 / 64 / 85 & 70 & 0 & 100 / 59 (B00) & \\
+P01 & GRPO with prompt \cl{v2} & 93.67 & 100 / 100 / 81 & 62 & 6 & 121 / 7 (B01) & 0.933 \\
+P02 & GRPO with prompt \cl{v3} & 99.00 & 100 / 100 / 97 & 94 & 98 & 18 / 2 (P01) & 0.983 \\
+\textbf{E02} & \textbf{P02 for 2 epochs (final)} & \textbf{99.33} & \textbf{100 / 100 / 98} & \textbf{96} & 98 & 1 / 0 (P02) & \textbf{0.983} \\
+X04 & E02 continued (second submission) & 99.33 & 100 / 100 / 98 & 96 & 98 & 0 / 0 (E02) & 0.978 \\
+\hline
+\end{tabular}
+\caption{From the frozen model to the final method, on the 300 validation questions. E / M / H is accuracy by difficulty and \cl{N*N-N} on that template's 50 questions. Split \% is the share of \cl{N * N - N} answers whose first line multiplies by a multiple of ten, the split that \cl{v3} teaches. Fixes and breaks are counted against the run in brackets. Public is the Kaggle public score (180 questions). E02 and X04 are our two final submissions; their private scores are \privEtwo{} and \privXfour.}
+\label{tab:milestones}
+\end{table}
+
+\textbf{Training reward.} Figure~\ref{fig:reward} shows the reward during training. B01 rises slowly from 0.45 to 0.76 while its completions grow from 19 to 40 tokens. E02 rises from about 0.55 to 0.98 over its first epoch and stays there, and by its last tenth 97\% of its groups give all four completions the same reward, so the second epoch has little left to learn from. This is why more of the same training (E01, G01, C01 in Table~\ref{tab:negative}) did not help P01, whose groups had saturated at 94\% in the same way.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\linewidth, height=5.4cm, xmin=0, xmax=900, ymin=0.3, ymax=1.02, ytick={0.4,0.6,0.8,1.0},
+  xlabel={Training step}, ylabel={Mean reward}, axis lines=left, ymajorgrids, grid style={gray!20},
+  legend style={at={(0.5,-0.3)}, anchor=north, draw=none, font=\scriptsize, fill=none, legend columns=2},
+  tick label style={font=\scriptsize}, label style={font=\small}, legend cell align=left]
+\addplot[color=seriesA, line width=1.2pt, mark=none] table[x=step, y=value] {figs/reward_E02.dat};
+\addplot[color=seriesC, line width=1.0pt, mark=none] table[x=step, y=value] {figs/reward_P01.dat};
+\addplot[color=seriesB, line width=1.0pt, mark=none] table[x=step, y=value] {figs/reward_B01.dat};
+\addplot[color=seriesD, line width=1.0pt, mark=none, dashed] table[x=step, y=value] {figs/reward_T01.dat};
+\legend{E02 (final), P01 (\cl{v2}), B01 (baseline), T01 (collapsed)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\linewidth, height=5.4cm, xmin=0, xmax=900, ymin=22, ymax=31,
+  xlabel={Training step}, ylabel={Mean completion length (tokens)}, axis lines=left, ymajorgrids, grid style={gray!20},
+  legend style={at={(0.5,-0.3)}, anchor=north, draw=none, font=\scriptsize, fill=none, legend columns=2},
+  tick label style={font=\scriptsize}, label style={font=\small}, legend cell align=left]
+\addplot[color=seriesA, line width=1.2pt, mark=none] table[x=step, y=value] {figs/length_E02.dat};
+\addplot[color=seriesD, line width=1.0pt, mark=none, dashed] table[x=step, y=value] {figs/length_T01.dat};
+\addplot[color=inkmuted, line width=1.0pt, mark=none, dotted] table[x=step, y=value] {figs/length_V601.dat};
+\legend{E02 (final), T01 (temp. 1.2), V601 (prompt \cl{v6})}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: mean training reward over consecutive blocks of 25 steps (B01 and P01 trained for one epoch, 450 steps). Right: mean completion length for E02 and for two runs that collapsed into one-line products; from about step 100 their completions stay about 3 tokens shorter than E02's, and their reward levels off near 0.94 instead of 0.98.}
+\label{fig:reward}
+\end{figure}
+
+\textbf{Controlled variations.} Table~\ref{tab:negative} lists the variations we tested around the recipe, each against its reference. None beat E02 by a margin that clears our rule, so E02 stayed the final model. Three seeds of E02's recipe scored 99.33, 98.67 and 99.33 on validation and 99.1, 99.0 and 98.7 on the training set, which puts the recipe's level at about 99.0 and shows that E02 is a typical seed. Neither larger groups, a reward with partial credit for correct lines of working, more adapter capacity nor TRL's token-level \cl{dapo} loss \parencite{yu2025dapo} changed accuracy beyond seed noise. That agrees with the finding that LoRA of low rank is enough for reinforcement learning \parencite{schulman2025lora}: rank 1 on every linear layer (A02) matched rank 8 on two.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\hline
+Variation (reference in brackets) & Validation; fixes / breaks & Verdict \\
+\hline
+Baseline B01 with 128 completion tokens (P01) & 91.00; 8 / 16 & far above B01 but below P01; still writes \cl{FINAL} first \\
+2 epochs; groups of 8; \cl{N * N - N} repeated 3 times (P01) & 93.33; 94.33; 94.33 & no gain: groups saturated, and no method to reinforce \\
+Seeds 1 and 2 (E02) & 98.67, 99.33; train 99.0, 98.7 & seed spread about 0.5 points \\
+Groups of 8, 2 epochs (E02) & 99.67; 1 / 0; train 6 / 9 & tie; differs from E02 on 1 test answer \\
+Partial-credit reward for correct lines (E02) & 99.33; 0 / 0; train 3 / 6 & no gain \\
+Rank 7 on q, k, v, o, 946,176 parameters (E02) & 95.33; 0 / 12; split 6\% & collapsed \\
+Rank 1 on all linear layers, 549,888 parameters (E02) & 99.33; 0 / 0; train 5 / 8 & no gain \\
+Sampling temperature 1.2 (E02) & 94.67; 0 / 14; split 6\% & collapsed \\
+KL coefficient $\beta=0$ (E02) & 95.33; 0 / 12; split 6\% & collapsed \\
+Learning rate $10^{-4}$ (E02) & 99.33; 0 / 0; F01 \cl{N*N-N} 89.1 & worse on F01 \\
+\cl{dapo} loss, seeds 0 and 1 (E02) & 99.67, 99.33; train 5 / 4 each & tie \\
+Prompt \cl{v4}: subtract tens, then units (P02) & 98.00; train 3 / 18 vs E02 & worse \\
+Prompt \cl{v6}: subtract from the tens product first; 3 seeds, and 2 more with \cl{dapo} (E02) & 94.33 to 95.00; split 6\% & all 5 collapsed \\
+3 epochs, groups of 8, \cl{N * N - N} twice (E02) & 99.00; F01 \cl{N*N-N} 90.5 & below the bar of 91.2 \\
+E02 continued: groups of 8, \cl{N * N - N} 4 times (E02) & 99.33; F01 \cl{N*N-N} 90.7 & below the bar; kept as second submission \\
+\hline
+\end{tabular}
+\caption{Controlled variations. Each row changes one setting of its reference, and fixes and breaks are on validation unless marked ``train'' (the 1,800 training questions). ``Collapsed'' means the run stopped splitting products (split \% of 6 against 98 for healthy runs).}
+\label{tab:negative}
+\end{table}
+
+\textbf{Collapse into one-line products.} Nine runs abandoned the split and returned to one-line products, which they got right only 61\% of the time (T01 on the training questions) against 95\% for E02's split on the same questions. This happened when sampling became noisier (temperature 1.2), when the KL penalty that holds the model near its prompted behaviour was removed, in the single run with a rank-7 adapter on all four attention projections, in one run trained on 1,500 of the questions, and in every run with prompt \cl{v6}, whose four-step route the base model got right less often at the start (mean reward 0.41 to 0.47 over the first 20 steps, against 0.51 to 0.57 for E02's seeds). The per-completion averaging of TRL's \cl{grpo} loss favours short correct answers \parencite{liu2025understanding}, which could explain the drift, but \cl{v6} collapsed under the token-level \cl{dapo} loss as well, so the prompt's low starting success, not the loss, decided it. Because a collapsed run can still score about 95, we checked the split rate of every candidate as well as its accuracy.
+
+\textbf{Fresh questions and the second submission.} On F01, E02 gets every template right 99 to 100\% of the time except \cl{N * N - N}, where it scores 90.2 (Table~\ref{tab:fresh}). Validation's 96 on that template came from only 50 questions and was optimistic. Weighting the six templates equally, as the test set does, gives an expected accuracy of 98.2, which matches the public 0.983. Continuing training on \cl{N * N - N} (X01, X04) raised that template on the training questions from 95 to about 98, but on F01 by only 0.3 to 0.5 points, so the extra steps mostly memorised the 300 training questions. Kaggle keeps the better private score of a team's two chosen submissions, so for the second slot we wanted a model that is at least as good as E02 and answers some test questions differently. X04 has the best F01 score, beats our earlier second choice D01 there beyond our noise rule (111 fixes against 80 breaks), and differs from E02 on 3 of the 600 test answers.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\hline
+Run & F01 & \cl{N * N - N} (3,000) & Split \% & Equal-weight & Fixes / breaks vs E02 \\
+\hline
+E02 (final) & 93.25 & 90.17 $\pm$ 0.54 & 99.0 & 98.22 & \\
+D01 (\cl{dapo} loss) & 92.91 & 89.67 $\pm$ 0.56 & 99.2 & 98.11 & 60 / 75 \\
+X01 (3 epochs, groups of 8) & 93.48 & 90.53 $\pm$ 0.53 & 98.8 & 98.23 & 82 / 72 \\
+X02 ($\beta=0$) & 75.64 & 64.30 $\pm$ 0.87 & 8.5 & 93.97 & 78 / 853 \\
+X03 (learning rate $10^{-4}$) & 92.59 & 89.13 $\pm$ 0.57 & 100.0 & 98.19 & 61 / 90 \\
+X04 (second submission) & 93.61 & 90.67 $\pm$ 0.53 & 98.8 & 98.36 & 78 / 62 \\
+\hline
+\end{tabular}
+\caption{Accuracy on F01 (4,400 fresh questions, evaluation only), with one standard error for \cl{N * N - N}. The equal-weight estimate averages the six template accuracies, as the balanced test set would. Only X02 and X03 differ from E02 beyond our noise rule, both for the worse; X04 beats D01 beyond it (111 / 80).}
+\label{tab:fresh}
+\end{table}
+
+\textbf{Successes and failures.} Table~\ref{tab:examples} shows typical completions. E02 writes the split for every two-digit product and gets the products, the addition and the subtraction right in most cases. Of its 295 wrong \cl{N * N - N} answers on F01, 178 first go wrong in the final subtraction, 158 of them off by exactly 10 or 100, while 65 go wrong in the addition, 42 in a product and 10 elsewhere. The final step is always a four-digit number plus or minus a two-digit one, and the model slips on it about 4\% of the time. These slips are largely fixed blind spots rather than random noise: D01 shares 237 and X04 219 of E02's 295 errors. A prompt that adds the subtracted number back as a check did not help either, in an inference-only test, because redoing the subtraction repeated the same slip and the check's own addition failed about as often.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash\ttfamily}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\hline
+Model and set & Question & \normalfont Completion ($\mid$ is a line break) & Outcome \\
+\hline
+E02, validation & \cl{66 * 78 - 26} & 66 * 70 = 4620 $\mid$ 66 * 8 = 528 $\mid$ 4620 + 528 = 5148 $\mid$ 5148 - 26 = 5122 $\mid$ FINAL: 5122 & correct \\
+E02, validation & \cl{50 + 8 * 9} & 50 + 8 * 9 = 50 + 72 = 122 $\mid$ FINAL: 122 & correct \\
+B00, validation & \cl{66 * 78 - 26} & \ldots 66 * 78 = 5148 \ldots 5148 - 26 = 5122 $\mid$ So, the final answer is FINAL: 5122. & right number, rejected: not a separate final line \\
+B01, validation & \cl{63 * 73 - 16} & FINAL: 4539 $\mid$ Step-by-step solution: \ldots 4539 - 16 = 4523 $\mid$ FINAL: 4523 & guess first, then wrong product (true 4583) \\
+T01, validation & \cl{66 * 78 - 26} & 66 * 78 = 5268 $\mid$ 5268 - 26 = 5242 $\mid$ FINAL: 5242 & collapsed: one-line product wrong \\
+E02, validation & \cl{78 * 97 - 68} & \ldots 7020 + 546 = 7566 $\mid$ 7566 - 68 = 7508 $\mid$ FINAL: 7508 & final subtraction off by 10 (7498) \\
+E02, validation & \cl{57 * 79 - 22} & 57 * 70 = 4090 $\mid$ 57 * 9 = 513 \ldots FINAL: 4581 & tens product off by 100 (3990) \\
+E02, F01 & \cl{43 * 71 - 57} & \ldots 3010 + 43 = 3053 $\mid$ 3053 - 57 = 3096 $\mid$ FINAL: 3096 & final subtraction off by 100 (2996) \\
+E02, F01 & \cl{32 * 63 - 86} & 32 * 60 = 1920 $\mid$ 32 * 3 = 96 $\mid$ 1920 + 96 = 1916 \ldots & addition wrong (2016) \\
+\hline
+\end{tabular}
+\caption{Representative completions, from validation and F01 only. The two E02 validation errors are its only ones on that set.}
+\label{tab:examples}
+\end{table}
+
+\subsection{Remaining limitations}
+
+\textbf{The last addition or subtraction.} Every remaining error is in \cl{N * N - N}, about 10\% of that template on unseen questions, and mostly in one step that the model gets wrong consistently. Rerouting that step through other operations, checking it, rewarding correct lines and adding capacity all failed to fix it, and reaching the leaders' public scores would need \cl{N * N - N} near 97\%.
+
+\textbf{Measurement.} Validation's 50 questions per template cannot see differences of a few points, which is why we built F01, and the public board's 180 questions have a standard error of about 0.75 points near 99\%. Most runs were trained once, and the recorded training times were measured while several runs shared a GPU.
+
+\textbf{One slip in procedure.} Once, a script that listed the test questions on which two candidates disagreed also printed each expression's true value. We noticed it, did not use it for any decision, and from then on selected models on validation, the training questions and the fresh sets only.
+
+\section{Use of AI}
+
+\textbf{Tool.} We used Anthropic's Claude Code, with Claude models, in its command-line tool and VS Code extension.
+
+\textbf{Kinds of prompts.} We asked Claude to write and test the training, evaluation and comparison scripts, to set up the queue that ran several runs on one GPU, to compare finished runs question by question, to find where the remaining errors start, to propose the next experiment with the bar it had to clear, and to summarise the literature on GRPO's length bias. We also asked it to draft this report from our results and to generate its tables and figures from our saved runs.
+
+\textbf{Why we used it.} Each idea needed a run, an evaluation and a careful comparison, and with five submissions a day and GPU sessions of two to three hours, Claude let us test many controlled variations in the time available.
+
+\textbf{How the output was incorporated.} Claude wrote most of the code under our direction, and its proposals entered the experiment plan after we reviewed them. The numbers in this report come from running that code or from Kaggle. The authors chose which ideas to pursue, reviewed the code and the claims, and are responsible for the method and this report. Claude was not always right. Its check of the \cl{v6} prompt measured a model that had already been trained, which could not show what GRPO would reinforce from the base model, and all three \cl{v6} runs collapsed. Its notes also used for a while a public-board standard error of 3 points, which holds only near 50\% accuracy, before we corrected it to 0.75 points near 99\%.
+
+\section{Conclusions}
+
+Our final model, E02, is a LoRA adapter of 540,672 parameters on the frozen Qwen2.5-0.5B-Instruct, trained with GRPO under a few-shot prompt that shows how to split a two-digit product. It scores 99.33\% on validation, against 42.0\% for the frozen model and 55.7\% for the supplied baseline, and it scored 0.983 on the public board, with \privEtwo{} on the private board (final position \finalrank). The prompt supplied a method that the base model could not yet use reliably on its own, and the reward made it reliable. No setting of GRPO itself helped as much, and settings that lengthened the working or loosened the policy made it collapse into the shorter, less accurate route.
+
+We also learned that a 300-question validation set stops being useful near 99\%, and that the training questions overstate a model that has seen them twice or more, so a large fresh evaluation set was what showed where the errors were and that continued training mostly memorised. With more time we would try to teach the final four-digit step in smaller pieces that the model already gets right, starting from a prompt that the base model follows often enough that GRPO does not collapse, and we would train several seeds of each candidate.
+
+\section{Author contributions}
+
+The three of us contributed equally to this project. We planned each round of experiments together, agreed on its reject bar before it ran and read the results together, so the ideas, the decisions and the choice of the two final submissions are shared. Within that joint work, each of us led one part.
+
+Laxman Singh Rawat led the evaluation and the experiment tooling: the strict scoring script, the fix-and-break comparison with its noise rule, the fresh evaluation set F01, and the queue that ran several training runs on one GPU. Laxman also led the writing of this report.
+
+Yathin Reddy Duvuru led the work on prompts and rewards: the reproduction of the supplied baseline, the prompt versions from v1 to the few-shot split prompt v3 used by the final model, the reward variants, and the analysis of the step at which wrong answers first go wrong.
+
+Roshi Bhati led the work on the GRPO training settings: the LoRA capacity runs, the number of epochs and the seeds, the DAPO variant, the continued-training runs X01 to X04 that gave our second submission, and the analysis of the runs that collapsed into one-line products.
+
+\sloppy
+\printbibliography
+
+\end{document}
