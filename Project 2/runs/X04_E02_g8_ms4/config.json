@@ -1,0 +1,42 @@
+{
+ "out": "runs/X04_E02_g8_ms4",
+ "rank": 8,
+ "alpha": 16,
+ "dropout": 0.05,
+ "targets": "q_proj,v_proj",
+ "init_adapter": "runs/E02_v3_2ep/adapter",
+ "reward": "starter",
+ "prompt": "v3",
+ "num_gen": 8,
+ "max_completion": 64,
+ "beta": 0.04,
+ "temperature": 1.0,
+ "loss_type": "grpo",
+ "lr": 5e-05,
+ "batch": 32,
+ "grad_accum": 1,
+ "epochs": 1.0,
+ "max_steps": -1,
+ "warmup_steps": 10,
+ "seed": 0,
+ "save_steps": 50,
+ "limit": 0,
+ "holdout": 0,
+ "oversample": [
+  "mulsub=4"
+ ],
+ "eval_limit": 0,
+ "eval_batch": 64,
+ "no_test": false,
+ "eval_train": true,
+ "eval_questions": [
+  "fresh/F01_s1.csv"
+ ],
+ "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "lora_params": 540672,
+ "device": "cuda",
+ "dtype": "bfloat16",
+ "gpu": "NVIDIA L4",
+ "torch": "2.14.1+cu130",
+ "parallel_lanes": 1
+}

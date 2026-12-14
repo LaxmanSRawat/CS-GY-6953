@@ -1,0 +1,300 @@
+{"id": "train_0002", "expression": "66 - 41", "difficulty": "easy", "answer": 25, "template": "N - N", "completion": "66 - 41 = 25\nFINAL: 25", "pred": 25, "pred_lenient": 25}
+{"id": "train_0003", "expression": "69 + 92", "difficulty": "easy", "answer": 161, "template": "N + N", "completion": "69 + 92 = 161\nFINAL: 161", "pred": 161, "pred_lenient": 161}
+{"id": "train_0006", "expression": "81 - 80", "difficulty": "easy", "answer": 1, "template": "N - N", "completion": "81 - 80 = 1\nFINAL: 1", "pred": 1, "pred_lenient": 1}
+{"id": "train_0010", "expression": "85 - 22", "difficulty": "easy", "answer": 63, "template": "N - N", "completion": "85 - 22 = 63\nFINAL: 63", "pred": 63, "pred_lenient": 63}
+{"id": "train_0011", "expression": "50 * 2", "difficulty": "medium", "answer": 100, "template": "N * N", "completion": "50 * 2 = 100\nFINAL: 100", "pred": 100, "pred_lenient": 100}
+{"id": "train_0012", "expression": "19 * 7", "difficulty": "medium", "answer": 133, "template": "N * N", "completion": "19 * 7 = 133\nFINAL: 133", "pred": 133, "pred_lenient": 133}
+{"id": "train_0021", "expression": "43 + 76", "difficulty": "easy", "answer": 119, "template": "N + N", "completion": "43 + 76 = 119\nFINAL: 119", "pred": 119, "pred_lenient": 119}
+{"id": "train_0027", "expression": "56 - 33", "difficulty": "easy", "answer": 23, "template": "N - N", "completion": "56 - 33 = 23\nFINAL: 23", "pred": 23, "pred_lenient": 23}
+{"id": "train_0029", "expression": "(64 - 36) * 3", "difficulty": "hard", "answer": 84, "template": "(N - N) * N", "completion": "64 - 36 = 28\n28 * 3 = 84\nFINAL: 84", "pred": 84, "pred_lenient": 84}
+{"id": "train_0034", "expression": "84 + 3 * 3", "difficulty": "medium", "answer": 93, "template": "N + N * N", "completion": "84 + 3 * 3 = 84 + 9 = 93\nFINAL: 93", "pred": 93, "pred_lenient": 93}
+{"id": "train_0035", "expression": "72 + 80", "difficulty": "easy", "answer": 152, "template": "N + N", "completion": "72 + 80 = 152\nFINAL: 152", "pred": 152, "pred_lenient": 152}
+{"id": "train_0037", "expression": "65 + 5 * 6", "difficulty": "medium", "answer": 95, "template": "N + N * N", "completion": "65 + 5 * 6 = 65 + 30 = 95\nFINAL: 95", "pred": 95, "pred_lenient": 95}
+{"id": "train_0039", "expression": "34 + 76", "difficulty": "easy", "answer": 110, "template": "N + N", "completion": "34 + 76 = 110\nFINAL: 110", "pred": 110, "pred_lenient": 110}
+{"id": "train_0040", "expression": "(50 - 46) * 8", "difficulty": "hard", "answer": 32, "template": "(N - N) * N", "completion": "50 - 46 = 4\n4 * 8 = 32\nFINAL: 32", "pred": 32, "pred_lenient": 32}
+{"id": "train_0041", "expression": "96 - 80", "difficulty": "easy", "answer": 16, "template": "N - N", "completion": "96 - 80 = 16\nFINAL: 16", "pred": 16, "pred_lenient": 16}
+{"id": "train_0043", "expression": "(63 - 13) * 7", "difficulty": "hard", "answer": 350, "template": "(N - N) * N", "completion": "63 - 13 = 50\n50 * 7 = 350\nFINAL: 350", "pred": 350, "pred_lenient": 350}
+{"id": "train_0051", "expression": "47 + 59", "difficulty": "easy", "answer": 106, "template": "N + N", "completion": "47 + 59 = 106\nFINAL: 106", "pred": 106, "pred_lenient": 106}
+{"id": "train_0059", "expression": "95 + 97", "difficulty": "easy", "answer": 192, "template": "N + N", "completion": "95 + 97 = 192\nFINAL: 192", "pred": 192, "pred_lenient": 192}
+{"id": "train_0063", "expression": "97 + 5 * 6", "difficulty": "medium", "answer": 127, "template": "N + N * N", "completion": "97 + 5 * 6 = 97 + 30 = 127\nFINAL: 127", "pred": 127, "pred_lenient": 127}
+{"id": "train_0072", "expression": "(90 - 58) * 8", "difficulty": "hard", "answer": 256, "template": "(N - N) * N", "completion": "90 - 58 = 32\n32 * 8 = 256\nFINAL: 256", "pred": 256, "pred_lenient": 256}
+{"id": "train_0083", "expression": "11 + 81", "difficulty": "easy", "answer": 92, "template": "N + N", "completion": "11 + 81 = 92\nFINAL: 92", "pred": 92, "pred_lenient": 92}
+{"id": "train_0084", "expression": "24 * 60 - 91", "difficulty": "hard", "answer": 1349, "template": "N * N - N", "completion": "24 * 60 = 1440\n1440 - 91 = 1349\nFINAL: 1349", "pred": 1349, "pred_lenient": 1349}
+{"id": "train_0085", "expression": "(28 - 22) * 2", "difficulty": "hard", "answer": 12, "template": "(N - N) * N", "completion": "28 - 22 = 6\n6 * 2 = 12\nFINAL: 12", "pred": 12, "pred_lenient": 12}
+{"id": "train_0087", "expression": "68 - 17", "difficulty": "easy", "answer": 51, "template": "N - N", "completion": "68 - 17 = 51\nFINAL: 51", "pred": 51, "pred_lenient": 51}
+{"id": "train_0091", "expression": "32 * 6", "difficulty": "medium", "answer": 192, "template": "N * N", "completion": "32 * 6 = 192\nFINAL: 192", "pred": 192, "pred_lenient": 192}
+{"id": "train_0098", "expression": "85 * 5", "difficulty": "medium", "answer": 425, "template": "N * N", "completion": "85 * 5 = 425\nFINAL: 425", "pred": 425, "pred_lenient": 425}
+{"id": "train_0110", "expression": "56 - 17", "difficulty": "easy", "answer": 39, "template": "N - N", "completion": "56 - 17 = 39\nFINAL: 39", "pred": 39, "pred_lenient": 39}
+{"id": "train_0114", "expression": "21 * 27 - 73", "difficulty": "hard", "answer": 494, "template": "N * N - N", "completion": "21 * 20 = 420\n21 * 7 = 147\n420 + 147 = 567\n567 - 73 = 494\nFINAL: 494", "pred": 494, "pred_lenient": 494}
+{"id": "train_0121", "expression": "18 + 61", "difficulty": "easy", "answer": 79, "template": "N + N", "completion": "18 + 61 = 79\nFINAL: 79", "pred": 79, "pred_lenient": 79}
+{"id": "train_0125", "expression": "25 * 7", "difficulty": "medium", "answer": 175, "template": "N * N", "completion": "25 * 7 = 175\nFINAL: 175", "pred": 175, "pred_lenient": 175}
+{"id": "train_0135", "expression": "66 * 6", "difficulty": "medium", "answer": 396, "template": "N * N", "completion": "66 * 6 = 396\nFINAL: 396", "pred": 396, "pred_lenient": 396}
+{"id": "train_0141", "expression": "(51 - 38) * 9", "difficulty": "hard", "answer": 117, "template": "(N - N) * N", "completion": "51 - 38 = 13\n13 * 9 = 117\nFINAL: 117", "pred": 117, "pred_lenient": 117}
+{"id": "train_0151", "expression": "84 * 8", "difficulty": "medium", "answer": 672, "template": "N * N", "completion": "84 * 8 = 672\nFINAL: 672", "pred": 672, "pred_lenient": 672}
+{"id": "train_0158", "expression": "60 * 9", "difficulty": "medium", "answer": 540, "template": "N * N", "completion": "60 * 9 = 540\nFINAL: 540", "pred": 540, "pred_lenient": 540}
+{"id": "train_0165", "expression": "64 - 34", "difficulty": "easy", "answer": 30, "template": "N - N", "completion": "64 - 34 = 30\nFINAL: 30", "pred": 30, "pred_lenient": 30}
+{"id": "train_0174", "expression": "36 + 98", "difficulty": "easy", "answer": 134, "template": "N + N", "completion": "36 + 98 = 134\nFINAL: 134", "pred": 134, "pred_lenient": 134}
+{"id": "train_0178", "expression": "22 * 6", "difficulty": "medium", "answer": 132, "template": "N * N", "completion": "22 * 6 = 132\nFINAL: 132", "pred": 132, "pred_lenient": 132}
+{"id": "train_0182", "expression": "17 + 66", "difficulty": "easy", "answer": 83, "template": "N + N", "completion": "17 + 66 = 83\nFINAL: 83", "pred": 83, "pred_lenient": 83}
+{"id": "train_0186", "expression": "41 - 36", "difficulty": "easy", "answer": 5, "template": "N - N", "completion": "41 - 36 = 5\nFINAL: 5", "pred": 5, "pred_lenient": 5}
+{"id": "train_0189", "expression": "94 - 51", "difficulty": "easy", "answer": 43, "template": "N - N", "completion": "94 - 51 = 43\nFINAL: 43", "pred": 43, "pred_lenient": 43}
+{"id": "train_0190", "expression": "29 + 59", "difficulty": "easy", "answer": 88, "template": "N + N", "completion": "29 + 59 = 88\nFINAL: 88", "pred": 88, "pred_lenient": 88}
+{"id": "train_0195", "expression": "66 + 4 * 9", "difficulty": "medium", "answer": 102, "template": "N + N * N", "completion": "66 + 4 * 9 = 66 + 36 = 102\nFINAL: 102", "pred": 102, "pred_lenient": 102}
+{"id": "train_0197", "expression": "15 * 72 - 74", "difficulty": "hard", "answer": 1006, "template": "N * N - N", "completion": "15 * 70 = 1050\n15 * 2 = 30\n1050 + 30 = 1080\n1080 - 74 = 1006\nFINAL: 1006", "pred": 1006, "pred_lenient": 1006}
+{"id": "train_0200", "expression": "32 * 95 - 53", "difficulty": "hard", "answer": 2987, "template": "N * N - N", "completion": "32 * 90 = 2880\n32 * 5 = 160\n2880 + 160 = 2040\n2040 - 53 = 2087\nFINAL: 2087", "pred": 2087, "pred_lenient": 2087}
+{"id": "train_0216", "expression": "49 + 3 * 8", "difficulty": "medium", "answer": 73, "template": "N + N * N", "completion": "49 + 3 * 8 = 49 + 24 = 73\nFINAL: 73", "pred": 73, "pred_lenient": 73}
+{"id": "train_0223", "expression": "56 * 5", "difficulty": "medium", "answer": 280, "template": "N * N", "completion": "56 * 5 = 280\nFINAL: 280", "pred": 280, "pred_lenient": 280}
+{"id": "train_0224", "expression": "68 * 78 - 82", "difficulty": "hard", "answer": 5222, "template": "N * N - N", "completion": "68 * 70 = 4760\n68 * 8 = 544\n4760 + 544 = 5304\n5304 - 82 = 5222\nFINAL: 5222", "pred": 5222, "pred_lenient": 5222}
+{"id": "train_0228", "expression": "(34 - 11) * 2", "difficulty": "hard", "answer": 46, "template": "(N - N) * N", "completion": "34 - 11 = 23\n23 * 2 = 46\nFINAL: 46", "pred": 46, "pred_lenient": 46}
+{"id": "train_0246", "expression": "68 - 40", "difficulty": "easy", "answer": 28, "template": "N - N", "completion": "68 - 40 = 28\nFINAL: 28", "pred": 28, "pred_lenient": 28}
+{"id": "train_0247", "expression": "46 + 66", "difficulty": "easy", "answer": 112, "template": "N + N", "completion": "46 + 66 = 112\nFINAL: 112", "pred": 112, "pred_lenient": 112}
+{"id": "train_0255", "expression": "74 + 4 * 6", "difficulty": "medium", "answer": 98, "template": "N + N * N", "completion": "74 + 4 * 6 = 74 + 24 = 98\nFINAL: 98", "pred": 98, "pred_lenient": 98}
+{"id": "train_0267", "expression": "25 * 2", "difficulty": "medium", "answer": 50, "template": "N * N", "completion": "25 * 2 = 50\nFINAL: 50", "pred": 50, "pred_lenient": 50}
+{"id": "train_0269", "expression": "21 + 95", "difficulty": "easy", "answer": 116, "template": "N + N", "completion": "21 + 95 = 116\nFINAL: 116", "pred": 116, "pred_lenient": 116}
+{"id": "train_0270", "expression": "59 * 62 - 12", "difficulty": "hard", "answer": 3646, "template": "N * N - N", "completion": "59 * 60 = 3540\n59 * 2 = 118\n3540 + 118 = 3658\n3658 - 12 = 3646\nFINAL: 3646", "pred": 3646, "pred_lenient": 3646}
+{"id": "train_0271", "expression": "47 + 55", "difficulty": "easy", "answer": 102, "template": "N + N", "completion": "47 + 55 = 102\nFINAL: 102", "pred": 102, "pred_lenient": 102}
+{"id": "train_0282", "expression": "69 + 2 * 8", "difficulty": "medium", "answer": 85, "template": "N + N * N", "completion": "69 + 2 * 8 = 69 + 16 = 85\nFINAL: 85", "pred": 85, "pred_lenient": 85}
+{"id": "train_0293", "expression": "15 + 96", "difficulty": "easy", "answer": 111, "template": "N + N", "completion": "15 + 96 = 111\nFINAL: 111", "pred": 111, "pred_lenient": 111}
+{"id": "train_0295", "expression": "38 + 43", "difficulty": "easy", "answer": 81, "template": "N + N", "completion": "38 + 43 = 81\nFINAL: 81", "pred": 81, "pred_lenient": 81}
+{"id": "train_0298", "expression": "84 - 52", "difficulty": "easy", "answer": 32, "template": "N - N", "completion": "84 - 52 = 32\nFINAL: 32", "pred": 32, "pred_lenient": 32}
+{"id": "train_0329", "expression": "64 + 2 * 9", "difficulty": "medium", "answer": 82, "template": "N + N * N", "completion": "64 + 2 * 9 = 64 + 18 = 82\nFINAL: 82", "pred": 82, "pred_lenient": 82}
+{"id": "train_0334", "expression": "(54 - 44) * 3", "difficulty": "hard", "answer": 30, "template": "(N - N) * N", "completion": "54 - 44 = 10\n10 * 3 = 30\nFINAL: 30", "pred": 30, "pred_lenient": 30}
+{"id": "train_0338", "expression": "57 + 7 * 9", "difficulty": "medium", "answer": 120, "template": "N + N * N", "completion": "57 + 7 * 9 = 57 + 63 = 110\nFINAL: 110", "pred": 110, "pred_lenient": 110}
+{"id": "train_0346", "expression": "54 + 55", "difficulty": "easy", "answer": 109, "template": "N + N", "completion": "54 + 55 = 109\nFINAL: 109", "pred": 109, "pred_lenient": 109}
+{"id": "train_0348", "expression": "21 + 30", "difficulty": "easy", "answer": 51, "template": "N + N", "completion": "21 + 30 = 51\nFINAL: 51", "pred": 51, "pred_lenient": 51}
+{"id": "train_0353", "expression": "10 * 74 - 46", "difficulty": "hard", "answer": 694, "template": "N * N - N", "completion": "10 * 70 = 700\n10 * 4 = 40\n700 + 40 = 740\n740 - 46 = 694\nFINAL: 694", "pred": 694, "pred_lenient": 694}
+{"id": "train_0358", "expression": "12 + 2 * 3", "difficulty": "medium", "answer": 18, "template": "N + N * N", "completion": "12 + 2 * 3 = 12 + 6 = 18\nFINAL: 18", "pred": 18, "pred_lenient": 18}
+{"id": "train_0367", "expression": "68 + 99", "difficulty": "easy", "answer": 167, "template": "N + N", "completion": "68 + 99 = 167\nFINAL: 167", "pred": 167, "pred_lenient": 167}
+{"id": "train_0374", "expression": "50 - 30", "difficulty": "easy", "answer": 20, "template": "N - N", "completion": "50 - 30 = 20\nFINAL: 20", "pred": 20, "pred_lenient": 20}
+{"id": "train_0376", "expression": "33 + 56", "difficulty": "easy", "answer": 89, "template": "N + N", "completion": "33 + 56 = 89\nFINAL: 89", "pred": 89, "pred_lenient": 89}
+{"id": "train_0380", "expression": "83 - 34", "difficulty": "easy", "answer": 49, "template": "N - N", "completion": "83 - 34 = 49\nFINAL: 49", "pred": 49, "pred_lenient": 49}
+{"id": "train_0383", "expression": "(59 - 59) * 6", "difficulty": "hard", "answer": 0, "template": "(N - N) * N", "completion": "59 - 59 = 0\n0 * 6 = 0\nFINAL: 0", "pred": 0, "pred_lenient": 0}
+{"id": "train_0384", "expression": "52 * 59 - 93", "difficulty": "hard", "answer": 2975, "template": "N * N - N", "completion": "52 * 50 = 2600\n52 * 9 = 468\n2600 + 468 = 3068\n3068 - 93 = 3075\nFINAL: 3075", "pred": 3075, "pred_lenient": 3075}
+{"id": "train_0403", "expression": "34 * 96 - 70", "difficulty": "hard", "answer": 3194, "template": "N * N - N", "completion": "34 * 90 = 3060\n34 * 6 = 204\n3060 + 204 = 3264\n3264 - 70 = 3194\nFINAL: 3194", "pred": 3194, "pred_lenient": 3194}
+{"id": "train_0424", "expression": "(96 - 89) * 7", "difficulty": "hard", "answer": 49, "template": "(N - N) * N", "completion": "96 - 89 = 7\n7 * 7 = 49\nFINAL: 49", "pred": 49, "pred_lenient": 49}
+{"id": "train_0447", "expression": "25 * 8", "difficulty": "medium", "answer": 200, "template": "N * N", "completion": "25 * 8 = 200\nFINAL: 200", "pred": 200, "pred_lenient": 200}
+{"id": "train_0456", "expression": "66 - 11", "difficulty": "easy", "answer": 55, "template": "N - N", "completion": "66 - 11 = 55\nFINAL: 55", "pred": 55, "pred_lenient": 55}
+{"id": "train_0457", "expression": "23 + 3 * 3", "difficulty": "medium", "answer": 32, "template": "N + N * N", "completion": "23 + 3 * 3 = 23 + 9 = 32\nFINAL: 32", "pred": 32, "pred_lenient": 32}
+{"id": "train_0458", "expression": "(58 - 37) * 4", "difficulty": "hard", "answer": 84, "template": "(N - N) * N", "completion": "58 - 37 = 21\n21 * 4 = 84\nFINAL: 84", "pred": 84, "pred_lenient": 84}
+{"id": "train_0464", "expression": "87 + 6 * 7", "difficulty": "medium", "answer": 129, "template": "N + N * N", "completion": "87 + 6 * 7 = 87 + 42 = 129\nFINAL: 129", "pred": 129, "pred_lenient": 129}
+{"id": "train_0468", "expression": "22 * 98 - 32", "difficulty": "hard", "answer": 2124, "template": "N * N - N", "completion": "22 * 90 = 1980\n22 * 8 = 176\n1980 + 176 = 2156\n2156 - 32 = 2124\nFINAL: 2124", "pred": 2124, "pred_lenient": 2124}
+{"id": "train_0474", "expression": "(72 - 72) * 3", "difficulty": "hard", "answer": 0, "template": "(N - N) * N", "completion": "72 - 72 = 0\n0 * 3 = 0\nFINAL: 0", "pred": 0, "pred_lenient": 0}
+{"id": "train_0490", "expression": "12 * 29 - 73", "difficulty": "hard", "answer": 275, "template": "N * N - N", "completion": "12 * 20 = 240\n12 * 9 = 108\n240 + 108 = 348\n348 - 73 = 275\nFINAL: 275", "pred": 275, "pred_lenient": 275}
+{"id": "train_0493", "expression": "90 * 6", "difficulty": "medium", "answer": 540, "template": "N * N", "completion": "90 * 6 = 540\nFINAL: 540", "pred": 540, "pred_lenient": 540}
+{"id": "train_0496", "expression": "99 - 33", "difficulty": "easy", "answer": 66, "template": "N - N", "completion": "99 - 33 = 66\nFINAL: 66", "pred": 66, "pred_lenient": 66}
+{"id": "train_0501", "expression": "61 + 4 * 7", "difficulty": "medium", "answer": 89, "template": "N + N * N", "completion": "61 + 4 * 7 = 61 + 28 = 89\nFINAL: 89", "pred": 89, "pred_lenient": 89}
+{"id": "train_0505", "expression": "67 * 4", "difficulty": "medium", "answer": 268, "template": "N * N", "completion": "67 * 4 = 268\nFINAL: 268", "pred": 268, "pred_lenient": 268}
+{"id": "train_0509", "expression": "38 - 14", "difficulty": "easy", "answer": 24, "template": "N - N", "completion": "38 - 14 = 24\nFINAL: 24", "pred": 24, "pred_lenient": 24}
+{"id": "train_0512", "expression": "(39 - 23) * 6", "difficulty": "hard", "answer": 96, "template": "(N - N) * N", "completion": "39 - 23 = 16\n16 * 6 = 96\nFINAL: 96", "pred": 96, "pred_lenient": 96}
+{"id": "train_0530", "expression": "73 * 78 - 70", "difficulty": "hard", "answer": 5624, "template": "N * N - N", "completion": "73 * 70 = 5110\n73 * 8 = 584\n5110 + 584 = 5694\n5694 - 70 = 5624\nFINAL: 5624", "pred": 5624, "pred_lenient": 5624}
+{"id": "train_0540", "expression": "27 - 22", "difficulty": "easy", "answer": 5, "template": "N - N", "completion": "27 - 22 = 5\nFINAL: 5", "pred": 5, "pred_lenient": 5}
+{"id": "train_0546", "expression": "(23 - 21) * 6", "difficulty": "hard", "answer": 12, "template": "(N - N) * N", "completion": "23 - 21 = 2\n2 * 6 = 12\nFINAL: 12", "pred": 12, "pred_lenient": 12}
+{"id": "train_0548", "expression": "95 * 9", "difficulty": "medium", "answer": 855, "template": "N * N", "completion": "95 * 9 = 855\nFINAL: 855", "pred": 855, "pred_lenient": 855}
+{"id": "train_0569", "expression": "73 * 90 - 92", "difficulty": "hard", "answer": 6478, "template": "N * N - N", "completion": "73 * 90 = 6570\n6570 - 92 = 6478\nFINAL: 6478", "pred": 6478, "pred_lenient": 6478}
+{"id": "train_0571", "expression": "82 + 2 * 8", "difficulty": "medium", "answer": 98, "template": "N + N * N", "completion": "82 + 2 * 8 = 82 + 16 = 98\nFINAL: 98", "pred": 98, "pred_lenient": 98}
+{"id": "train_0576", "expression": "(61 - 58) * 8", "difficulty": "hard", "answer": 24, "template": "(N - N) * N", "completion": "61 - 58 = 3\n3 * 8 = 24\nFINAL: 24", "pred": 24, "pred_lenient": 24}
+{"id": "train_0578", "expression": "(56 - 44) * 7", "difficulty": "hard", "answer": 84, "template": "(N - N) * N", "completion": "56 - 44 = 12\n12 * 7 = 84\nFINAL: 84", "pred": 84, "pred_lenient": 84}
+{"id": "train_0581", "expression": "47 + 5 * 7", "difficulty": "medium", "answer": 82, "template": "N + N * N", "completion": "47 + 5 * 7 = 47 + 35 = 82\nFINAL: 82", "pred": 82, "pred_lenient": 82}
+{"id": "train_0586", "expression": "84 * 88 - 52", "difficulty": "hard", "answer": 7340, "template": "N * N - N", "completion": "84 * 80 = 6720\n84 * 8 = 672\n6720 + 672 = 7392\n7392 - 52 = 7340\nFINAL: 7340", "pred": 7340, "pred_lenient": 7340}
+{"id": "train_0587", "expression": "(33 - 21) * 8", "difficulty": "hard", "answer": 96, "template": "(N - N) * N", "completion": "33 - 21 = 12\n12 * 8 = 96\nFINAL: 96", "pred": 96, "pred_lenient": 96}
+{"id": "train_0588", "expression": "24 + 4 * 6", "difficulty": "medium", "answer": 48, "template": "N + N * N", "completion": "24 + 4 * 6 = 24 + 24 = 48\nFINAL: 48", "pred": 48, "pred_lenient": 48}
+{"id": "train_0591", "expression": "28 * 91 - 25", "difficulty": "hard", "answer": 2523, "template": "N * N - N", "completion": "28 * 90 = 2520\n28 * 1 = 28\n2520 + 28 = 2548\n2548 - 25 = 2523\nFINAL: 2523", "pred": 2523, "pred_lenient": 2523}
+{"id": "train_0595", "expression": "38 + 2 * 8", "difficulty": "medium", "answer": 54, "template": "N + N * N", "completion": "38 + 2 * 8 = 38 + 16 = 54\nFINAL: 54", "pred": 54, "pred_lenient": 54}
+{"id": "train_0612", "expression": "55 * 98 - 31", "difficulty": "hard", "answer": 5359, "template": "N * N - N", "completion": "55 * 90 = 4950\n55 * 8 = 440\n4950 + 440 = 5390\n5390 - 31 = 5359\nFINAL: 5359", "pred": 5359, "pred_lenient": 5359}
+{"id": "train_0626", "expression": "31 + 74", "difficulty": "easy", "answer": 105, "template": "N + N", "completion": "31 + 74 = 105\nFINAL: 105", "pred": 105, "pred_lenient": 105}
+{"id": "train_0633", "expression": "(25 - 13) * 9", "difficulty": "hard", "answer": 108, "template": "(N - N) * N", "completion": "25 - 13 = 12\n12 * 9 = 108\nFINAL: 108", "pred": 108, "pred_lenient": 108}
+{"id": "train_0638", "expression": "13 * 54 - 38", "difficulty": "hard", "answer": 664, "template": "N * N - N", "completion": "13 * 50 = 650\n13 * 4 = 52\n650 + 52 = 702\n702 - 38 = 664\nFINAL: 664", "pred": 664, "pred_lenient": 664}
+{"id": "train_0642", "expression": "75 - 36", "difficulty": "easy", "answer": 39, "template": "N - N", "completion": "75 - 36 = 39\nFINAL: 39", "pred": 39, "pred_lenient": 39}
+{"id": "train_0645", "expression": "23 + 41", "difficulty": "easy", "answer": 64, "template": "N + N", "completion": "23 + 41 = 64\nFINAL: 64", "pred": 64, "pred_lenient": 64}
+{"id": "train_0656", "expression": "(84 - 23) * 6", "difficulty": "hard", "answer": 366, "template": "(N - N) * N", "completion": "84 - 23 = 61\n61 * 6 = 366\nFINAL: 366", "pred": 366, "pred_lenient": 366}
+{"id": "train_0657", "expression": "25 * 4", "difficulty": "medium", "answer": 100, "template": "N * N", "completion": "25 * 4 = 100\nFINAL: 100", "pred": 100, "pred_lenient": 100}
+{"id": "train_0661", "expression": "60 - 12", "difficulty": "easy", "answer": 48, "template": "N - N", "completion": "60 - 12 = 48\nFINAL: 48", "pred": 48, "pred_lenient": 48}
+{"id": "train_0664", "expression": "49 + 3 * 7", "difficulty": "medium", "answer": 70, "template": "N + N * N", "completion": "49 + 3 * 7 = 49 + 21 = 70\nFINAL: 70", "pred": 70, "pred_lenient": 70}
+{"id": "train_0671", "expression": "28 * 65 - 11", "difficulty": "hard", "answer": 1809, "template": "N * N - N", "completion": "28 * 60 = 1680\n28 * 5 = 140\n1680 + 140 = 1820\n1820 - 11 = 1809\nFINAL: 1809", "pred": 1809, "pred_lenient": 1809}
+{"id": "train_0672", "expression": "58 * 64 - 30", "difficulty": "hard", "answer": 3682, "template": "N * N - N", "completion": "58 * 60 = 3480\n58 * 4 = 232\n3480 + 232 = 3712\n3712 - 30 = 3682\nFINAL: 3682", "pred": 3682, "pred_lenient": 3682}
+{"id": "train_0687", "expression": "(72 - 42) * 5", "difficulty": "hard", "answer": 150, "template": "(N - N) * N", "completion": "72 - 42 = 30\n30 * 5 = 150\nFINAL: 150", "pred": 150, "pred_lenient": 150}
+{"id": "train_0705", "expression": "26 - 23", "difficulty": "easy", "answer": 3, "template": "N - N", "completion": "26 - 23 = 3\nFINAL: 3", "pred": 3, "pred_lenient": 3}
+{"id": "train_0710", "expression": "(56 - 24) * 5", "difficulty": "hard", "answer": 160, "template": "(N - N) * N", "completion": "56 - 24 = 32\n32 * 5 = 160\nFINAL: 160", "pred": 160, "pred_lenient": 160}
+{"id": "train_0722", "expression": "(79 - 47) * 6", "difficulty": "hard", "answer": 192, "template": "(N - N) * N", "completion": "79 - 47 = 32\n32 * 6 = 192\nFINAL: 192", "pred": 192, "pred_lenient": 192}
+{"id": "train_0730", "expression": "37 * 45 - 91", "difficulty": "hard", "answer": 1574, "template": "N * N - N", "completion": "37 * 40 = 1480\n37 * 5 = 185\n1480 + 185 = 1665\n1665 - 91 = 1574\nFINAL: 1574", "pred": 1574, "pred_lenient": 1574}
+{"id": "train_0733", "expression": "78 - 28", "difficulty": "easy", "answer": 50, "template": "N - N", "completion": "78 - 28 = 50\nFINAL: 50", "pred": 50, "pred_lenient": 50}
+{"id": "train_0737", "expression": "11 * 61 - 53", "difficulty": "hard", "answer": 618, "template": "N * N - N", "completion": "11 * 60 = 660\n11 * 1 = 11\n660 + 11 = 671\n671 - 53 = 618\nFINAL: 618", "pred": 618, "pred_lenient": 618}
+{"id": "train_0746", "expression": "77 * 9", "difficulty": "medium", "answer": 693, "template": "N * N", "completion": "77 * 9 = 693\nFINAL: 693", "pred": 693, "pred_lenient": 693}
+{"id": "train_0750", "expression": "20 * 2", "difficulty": "medium", "answer": 40, "template": "N * N", "completion": "20 * 2 = 40\nFINAL: 40", "pred": 40, "pred_lenient": 40}
+{"id": "train_0760", "expression": "(27 - 22) * 8", "difficulty": "hard", "answer": 40, "template": "(N - N) * N", "completion": "27 - 22 = 5\n5 * 8 = 40\nFINAL: 40", "pred": 40, "pred_lenient": 40}
+{"id": "train_0762", "expression": "89 * 5", "difficulty": "medium", "answer": 445, "template": "N * N", "completion": "89 * 5 = 445\nFINAL: 445", "pred": 445, "pred_lenient": 445}
+{"id": "train_0763", "expression": "89 - 18", "difficulty": "easy", "answer": 71, "template": "N - N", "completion": "89 - 18 = 71\nFINAL: 71", "pred": 71, "pred_lenient": 71}
+{"id": "train_0764", "expression": "39 + 45", "difficulty": "easy", "answer": 84, "template": "N + N", "completion": "39 + 45 = 84\nFINAL: 84", "pred": 84, "pred_lenient": 84}
+{"id": "train_0767", "expression": "89 + 4 * 5", "difficulty": "medium", "answer": 109, "template": "N + N * N", "completion": "89 + 4 * 5 = 89 + 20 = 109\nFINAL: 109", "pred": 109, "pred_lenient": 109}
+{"id": "train_0772", "expression": "62 * 4", "difficulty": "medium", "answer": 248, "template": "N * N", "completion": "62 * 4 = 248\nFINAL: 248", "pred": 248, "pred_lenient": 248}
+{"id": "train_0778", "expression": "45 + 66", "difficulty": "easy", "answer": 111, "template": "N + N", "completion": "45 + 66 = 111\nFINAL: 111", "pred": 111, "pred_lenient": 111}
+{"id": "train_0783", "expression": "25 + 91", "difficulty": "easy", "answer": 116, "template": "N + N", "completion": "25 + 91 = 116\nFINAL: 116", "pred": 116, "pred_lenient": 116}
+{"id": "train_0785", "expression": "(96 - 40) * 5", "difficulty": "hard", "answer": 280, "template": "(N - N) * N", "completion": "96 - 40 = 56\n56 * 5 = 280\nFINAL: 280", "pred": 280, "pred_lenient": 280}
+{"id": "train_0811", "expression": "(35 - 16) * 6", "difficulty": "hard", "answer": 114, "template": "(N - N) * N", "completion": "35 - 16 = 19\n19 * 6 = 114\nFINAL: 114", "pred": 114, "pred_lenient": 114}
+{"id": "train_0812", "expression": "80 * 92 - 34", "difficulty": "hard", "answer": 7326, "template": "N * N - N", "completion": "80 * 90 = 7200\n80 * 2 = 160\n7200 + 160 = 7360\n7360 - 34 = 7326\nFINAL: 7326", "pred": 7326, "pred_lenient": 7326}
+{"id": "train_0813", "expression": "16 * 51 - 21", "difficulty": "hard", "answer": 795, "template": "N * N - N", "completion": "16 * 50 = 800\n16 * 1 = 16\n800 + 16 = 816\n816 - 21 = 795\nFINAL: 795", "pred": 795, "pred_lenient": 795}
+{"id": "train_0822", "expression": "18 + 67", "difficulty": "easy", "answer": 85, "template": "N + N", "completion": "18 + 67 = 85\nFINAL: 85", "pred": 85, "pred_lenient": 85}
+{"id": "train_0834", "expression": "14 + 41", "difficulty": "easy", "answer": 55, "template": "N + N", "completion": "14 + 41 = 55\nFINAL: 55", "pred": 55, "pred_lenient": 55}
+{"id": "train_0836", "expression": "33 - 30", "difficulty": "easy", "answer": 3, "template": "N - N", "completion": "33 - 30 = 3\nFINAL: 3", "pred": 3, "pred_lenient": 3}
+{"id": "train_0837", "expression": "79 + 4 * 8", "difficulty": "medium", "answer": 111, "template": "N + N * N", "completion": "79 + 4 * 8 = 79 + 32 = 111\nFINAL: 111", "pred": 111, "pred_lenient": 111}
+{"id": "train_0839", "expression": "78 - 14", "difficulty": "easy", "answer": 64, "template": "N - N", "completion": "78 - 14 = 64\nFINAL: 64", "pred": 64, "pred_lenient": 64}
+{"id": "train_0854", "expression": "62 - 22", "difficulty": "easy", "answer": 40, "template": "N - N", "completion": "62 - 22 = 40\nFINAL: 40", "pred": 40, "pred_lenient": 40}
+{"id": "train_0858", "expression": "30 * 3", "difficulty": "medium", "answer": 90, "template": "N * N", "completion": "30 * 3 = 90\nFINAL: 90", "pred": 90, "pred_lenient": 90}
+{"id": "train_0860", "expression": "46 * 5", "difficulty": "medium", "answer": 230, "template": "N * N", "completion": "46 * 5 = 230\nFINAL: 230", "pred": 230, "pred_lenient": 230}
+{"id": "train_0861", "expression": "27 * 59 - 23", "difficulty": "hard", "answer": 1570, "template": "N * N - N", "completion": "27 * 50 = 1350\n27 * 9 = 243\n1350 + 243 = 1593\n1593 - 23 = 1570\nFINAL: 1570", "pred": 1570, "pred_lenient": 1570}
+{"id": "train_0870", "expression": "64 - 20", "difficulty": "easy", "answer": 44, "template": "N - N", "completion": "64 - 20 = 44\nFINAL: 44", "pred": 44, "pred_lenient": 44}
+{"id": "train_0884", "expression": "82 * 8", "difficulty": "medium", "answer": 656, "template": "N * N", "completion": "82 * 8 = 656\nFINAL: 656", "pred": 656, "pred_lenient": 656}
+{"id": "train_0885", "expression": "(62 - 28) * 7", "difficulty": "hard", "answer": 238, "template": "(N - N) * N", "completion": "62 - 28 = 34\n34 * 7 = 238\nFINAL: 238", "pred": 238, "pred_lenient": 238}
+{"id": "train_0886", "expression": "28 + 47", "difficulty": "easy", "answer": 75, "template": "N + N", "completion": "28 + 47 = 75\nFINAL: 75", "pred": 75, "pred_lenient": 75}
+{"id": "train_0911", "expression": "26 + 3 * 7", "difficulty": "medium", "answer": 47, "template": "N + N * N", "completion": "26 + 3 * 7 = 26 + 21 = 47\nFINAL: 47", "pred": 47, "pred_lenient": 47}
+{"id": "train_0923", "expression": "33 + 78", "difficulty": "easy", "answer": 111, "template": "N + N", "completion": "33 + 78 = 111\nFINAL: 111", "pred": 111, "pred_lenient": 111}
+{"id": "train_0932", "expression": "27 * 83 - 47", "difficulty": "hard", "answer": 2194, "template": "N * N - N", "completion": "27 * 80 = 2160\n27 * 3 = 81\n2160 + 81 = 2241\n2241 - 47 = 2194\nFINAL: 2194", "pred": 2194, "pred_lenient": 2194}
+{"id": "train_0935", "expression": "38 - 38", "difficulty": "easy", "answer": 0, "template": "N - N", "completion": "38 - 38 = 0\nFINAL: 0", "pred": 0, "pred_lenient": 0}
+{"id": "train_0945", "expression": "28 * 2", "difficulty": "medium", "answer": 56, "template": "N * N", "completion": "28 * 2 = 56\nFINAL: 56", "pred": 56, "pred_lenient": 56}
+{"id": "train_0953", "expression": "61 * 94 - 87", "difficulty": "hard", "answer": 5647, "template": "N * N - N", "completion": "61 * 90 = 5490\n61 * 4 = 244\n5490 + 244 = 5734\n5734 - 87 = 5647\nFINAL: 5647", "pred": 5647, "pred_lenient": 5647}
+{"id": "train_0954", "expression": "35 + 71", "difficulty": "easy", "answer": 106, "template": "N + N", "completion": "35 + 71 = 106\nFINAL: 106", "pred": 106, "pred_lenient": 106}
+{"id": "train_0956", "expression": "99 + 6 * 8", "difficulty": "medium", "answer": 147, "template": "N + N * N", "completion": "99 + 6 * 8 = 99 + 48 = 147\nFINAL: 147", "pred": 147, "pred_lenient": 147}
+{"id": "train_0961", "expression": "(95 - 45) * 3", "difficulty": "hard", "answer": 150, "template": "(N - N) * N", "completion": "95 - 45 = 50\n50 * 3 = 150\nFINAL: 150", "pred": 150, "pred_lenient": 150}
+{"id": "train_0963", "expression": "95 + 2 * 8", "difficulty": "medium", "answer": 111, "template": "N + N * N", "completion": "95 + 2 * 8 = 95 + 16 = 111\nFINAL: 111", "pred": 111, "pred_lenient": 111}
+{"id": "train_0970", "expression": "52 * 96 - 72", "difficulty": "hard", "answer": 4920, "template": "N * N - N", "completion": "52 * 90 = 4680\n52 * 6 = 312\n4680 + 312 = 4992\n4992 - 72 = 4920\nFINAL: 4920", "pred": 4920, "pred_lenient": 4920}
+{"id": "train_0974", "expression": "80 * 88 - 65", "difficulty": "hard", "answer": 6975, "template": "N * N - N", "completion": "80 * 80 = 6400\n80 * 8 = 640\n6400 + 640 = 7040\n7040 - 65 = 6975\nFINAL: 6975", "pred": 6975, "pred_lenient": 6975}
+{"id": "train_0980", "expression": "75 * 8", "difficulty": "medium", "answer": 600, "template": "N * N", "completion": "75 * 8 = 600\nFINAL: 600", "pred": 600, "pred_lenient": 600}
+{"id": "train_0992", "expression": "82 - 55", "difficulty": "easy", "answer": 27, "template": "N - N", "completion": "82 - 55 = 27\nFINAL: 27", "pred": 27, "pred_lenient": 27}
+{"id": "train_0995", "expression": "89 - 48", "difficulty": "easy", "answer": 41, "template": "N - N", "completion": "89 - 48 = 41\nFINAL: 41", "pred": 41, "pred_lenient": 41}
+{"id": "train_1011", "expression": "29 * 3", "difficulty": "medium", "answer": 87, "template": "N * N", "completion": "29 * 3 = 87\nFINAL: 87", "pred": 87, "pred_lenient": 87}
+{"id": "train_1014", "expression": "56 + 5 * 6", "difficulty": "medium", "answer": 86, "template": "N + N * N", "completion": "56 + 5 * 6 = 56 + 30 = 86\nFINAL: 86", "pred": 86, "pred_lenient": 86}
+{"id": "train_1015", "expression": "21 * 26 - 10", "difficulty": "hard", "answer": 536, "template": "N * N - N", "completion": "21 * 20 = 420\n21 * 6 = 126\n420 + 126 = 546\n546 - 10 = 536\nFINAL: 536", "pred": 536, "pred_lenient": 536}
+{"id": "train_1021", "expression": "22 + 31", "difficulty": "easy", "answer": 53, "template": "N + N", "completion": "22 + 31 = 53\nFINAL: 53", "pred": 53, "pred_lenient": 53}
+{"id": "train_1034", "expression": "38 + 67", "difficulty": "easy", "answer": 105, "template": "N + N", "completion": "38 + 67 = 105\nFINAL: 105", "pred": 105, "pred_lenient": 105}
+{"id": "train_1040", "expression": "56 * 7", "difficulty": "medium", "answer": 392, "template": "N * N", "completion": "56 * 7 = 392\nFINAL: 392", "pred": 392, "pred_lenient": 392}
+{"id": "train_1046", "expression": "28 + 64", "difficulty": "easy", "answer": 92, "template": "N + N", "completion": "28 + 64 = 92\nFINAL: 92", "pred": 92, "pred_lenient": 92}
+{"id": "train_1050", "expression": "(90 - 51) * 2", "difficulty": "hard", "answer": 78, "template": "(N - N) * N", "completion": "90 - 51 = 39\n39 * 2 = 78\nFINAL: 78", "pred": 78, "pred_lenient": 78}
+{"id": "train_1054", "expression": "87 - 76", "difficulty": "easy", "answer": 11, "template": "N - N", "completion": "87 - 76 = 11\nFINAL: 11", "pred": 11, "pred_lenient": 11}
+{"id": "train_1076", "expression": "(87 - 67) * 7", "difficulty": "hard", "answer": 140, "template": "(N - N) * N", "completion": "87 - 67 = 20\n20 * 7 = 140\nFINAL: 140", "pred": 140, "pred_lenient": 140}
+{"id": "train_1078", "expression": "35 * 8", "difficulty": "medium", "answer": 280, "template": "N * N", "completion": "35 * 8 = 280\nFINAL: 280", "pred": 280, "pred_lenient": 280}
+{"id": "train_1083", "expression": "15 + 98", "difficulty": "easy", "answer": 113, "template": "N + N", "completion": "15 + 98 = 113\nFINAL: 113", "pred": 113, "pred_lenient": 113}
+{"id": "train_1086", "expression": "69 + 2 * 3", "difficulty": "medium", "answer": 75, "template": "N + N * N", "completion": "69 + 2 * 3 = 69 + 6 = 75\nFINAL: 75", "pred": 75, "pred_lenient": 75}
+{"id": "train_1095", "expression": "66 + 2 * 7", "difficulty": "medium", "answer": 80, "template": "N + N * N", "completion": "66 + 2 * 7 = 66 + 14 = 78\nFINAL: 78", "pred": 78, "pred_lenient": 78}
+{"id": "train_1098", "expression": "81 * 2", "difficulty": "medium", "answer": 162, "template": "N * N", "completion": "81 * 2 = 162\nFINAL: 162", "pred": 162, "pred_lenient": 162}
+{"id": "train_1100", "expression": "63 + 4 * 6", "difficulty": "medium", "answer": 87, "template": "N + N * N", "completion": "63 + 4 * 6 = 63 + 24 = 87\nFINAL: 87", "pred": 87, "pred_lenient": 87}
+{"id": "train_1102", "expression": "98 * 5", "difficulty": "medium", "answer": 490, "template": "N * N", "completion": "98 * 5 = 490\nFINAL: 490", "pred": 490, "pred_lenient": 490}
+{"id": "train_1105", "expression": "(59 - 15) * 2", "difficulty": "hard", "answer": 88, "template": "(N - N) * N", "completion": "59 - 15 = 44\n44 * 2 = 88\nFINAL: 88", "pred": 88, "pred_lenient": 88}
+{"id": "train_1108", "expression": "88 * 6", "difficulty": "medium", "answer": 528, "template": "N * N", "completion": "88 * 6 = 528\nFINAL: 528", "pred": 528, "pred_lenient": 528}
+{"id": "train_1113", "expression": "36 * 45 - 83", "difficulty": "hard", "answer": 1537, "template": "N * N - N", "completion": "36 * 40 = 1440\n36 * 5 = 180\n1440 + 180 = 1620\n1620 - 83 = 1537\nFINAL: 1537", "pred": 1537, "pred_lenient": 1537}
+{"id": "train_1124", "expression": "39 + 74", "difficulty": "easy", "answer": 113, "template": "N + N", "completion": "39 + 74 = 113\nFINAL: 113", "pred": 113, "pred_lenient": 113}
+{"id": "train_1128", "expression": "82 - 24", "difficulty": "easy", "answer": 58, "template": "N - N", "completion": "82 - 24 = 58\nFINAL: 58", "pred": 58, "pred_lenient": 58}
+{"id": "train_1134", "expression": "71 * 2", "difficulty": "medium", "answer": 142, "template": "N * N", "completion": "71 * 2 = 142\nFINAL: 142", "pred": 142, "pred_lenient": 142}
+{"id": "train_1139", "expression": "62 * 8", "difficulty": "medium", "answer": 496, "template": "N * N", "completion": "62 * 8 = 496\nFINAL: 496", "pred": 496, "pred_lenient": 496}
+{"id": "train_1144", "expression": "43 * 98 - 45", "difficulty": "hard", "answer": 4169, "template": "N * N - N", "completion": "43 * 90 = 3870\n43 * 8 = 344\n3870 + 344 = 4214\n4214 - 45 = 4169\nFINAL: 4169", "pred": 4169, "pred_lenient": 4169}
+{"id": "train_1148", "expression": "(78 - 36) * 5", "difficulty": "hard", "answer": 210, "template": "(N - N) * N", "completion": "78 - 36 = 42\n42 * 5 = 210\nFINAL: 210", "pred": 210, "pred_lenient": 210}
+{"id": "train_1149", "expression": "58 * 83 - 94", "difficulty": "hard", "answer": 4720, "template": "N * N - N", "completion": "58 * 80 = 4640\n58 * 3 = 174\n4640 + 174 = 4814\n4814 - 94 = 4710\nFINAL: 4710", "pred": 4710, "pred_lenient": 4710}
+{"id": "train_1157", "expression": "91 + 2 * 4", "difficulty": "medium", "answer": 99, "template": "N + N * N", "completion": "91 + 2 * 4 = 91 + 8 = 99\nFINAL: 99", "pred": 99, "pred_lenient": 99}
+{"id": "train_1158", "expression": "13 * 28 - 94", "difficulty": "hard", "answer": 270, "template": "N * N - N", "completion": "13 * 20 = 260\n13 * 8 = 104\n260 + 104 = 364\n364 - 94 = 270\nFINAL: 270", "pred": 270, "pred_lenient": 270}
+{"id": "train_1165", "expression": "(87 - 32) * 3", "difficulty": "hard", "answer": 165, "template": "(N - N) * N", "completion": "87 - 32 = 55\n55 * 3 = 165\nFINAL: 165", "pred": 165, "pred_lenient": 165}
+{"id": "train_1182", "expression": "(38 - 37) * 4", "difficulty": "hard", "answer": 4, "template": "(N - N) * N", "completion": "38 - 37 = 1\n1 * 4 = 4\nFINAL: 4", "pred": 4, "pred_lenient": 4}
+{"id": "train_1185", "expression": "78 + 2 * 4", "difficulty": "medium", "answer": 86, "template": "N + N * N", "completion": "78 + 2 * 4 = 78 + 8 = 86\nFINAL: 86", "pred": 86, "pred_lenient": 86}
+{"id": "train_1193", "expression": "62 - 19", "difficulty": "easy", "answer": 43, "template": "N - N", "completion": "62 - 19 = 43\nFINAL: 43", "pred": 43, "pred_lenient": 43}
+{"id": "train_1194", "expression": "37 + 4 * 6", "difficulty": "medium", "answer": 61, "template": "N + N * N", "completion": "37 + 4 * 6 = 37 + 24 = 61\nFINAL: 61", "pred": 61, "pred_lenient": 61}
+{"id": "train_1199", "expression": "55 * 70 - 85", "difficulty": "hard", "answer": 3765, "template": "N * N - N", "completion": "55 * 70 = 3850\n3850 - 85 = 3765\nFINAL: 3765", "pred": 3765, "pred_lenient": 3765}
+{"id": "train_1206", "expression": "56 - 24", "difficulty": "easy", "answer": 32, "template": "N - N", "completion": "56 - 24 = 32\nFINAL: 32", "pred": 32, "pred_lenient": 32}
+{"id": "train_1221", "expression": "40 + 88", "difficulty": "easy", "answer": 128, "template": "N + N", "completion": "40 + 88 = 128\nFINAL: 128", "pred": 128, "pred_lenient": 128}
+{"id": "train_1223", "expression": "91 + 6 * 9", "difficulty": "medium", "answer": 145, "template": "N + N * N", "completion": "91 + 6 * 9 = 91 + 54 = 145\nFINAL: 145", "pred": 145, "pred_lenient": 145}
+{"id": "train_1226", "expression": "70 * 7", "difficulty": "medium", "answer": 490, "template": "N * N", "completion": "70 * 7 = 490\nFINAL: 490", "pred": 490, "pred_lenient": 490}
+{"id": "train_1230", "expression": "63 + 5 * 6", "difficulty": "medium", "answer": 93, "template": "N + N * N", "completion": "63 + 5 * 6 = 63 + 30 = 93\nFINAL: 93", "pred": 93, "pred_lenient": 93}
+{"id": "train_1232", "expression": "81 - 46", "difficulty": "easy", "answer": 35, "template": "N - N", "completion": "81 - 46 = 35\nFINAL: 35", "pred": 35, "pred_lenient": 35}
+{"id": "train_1237", "expression": "16 + 5 * 6", "difficulty": "medium", "answer": 46, "template": "N + N * N", "completion": "16 + 5 * 6 = 16 + 30 = 46\nFINAL: 46", "pred": 46, "pred_lenient": 46}
+{"id": "train_1239", "expression": "99 * 5", "difficulty": "medium", "answer": 495, "template": "N * N", "completion": "99 * 5 = 495\nFINAL: 495", "pred": 495, "pred_lenient": 495}
+{"id": "train_1247", "expression": "63 * 7", "difficulty": "medium", "answer": 441, "template": "N * N", "completion": "63 * 7 = 441\nFINAL: 441", "pred": 441, "pred_lenient": 441}
+{"id": "train_1251", "expression": "79 + 4 * 5", "difficulty": "medium", "answer": 99, "template": "N + N * N", "completion": "79 + 4 * 5 = 79 + 20 = 99\nFINAL: 99", "pred": 99, "pred_lenient": 99}
+{"id": "train_1258", "expression": "91 - 50", "difficulty": "easy", "answer": 41, "template": "N - N", "completion": "91 - 50 = 41\nFINAL: 41", "pred": 41, "pred_lenient": 41}
+{"id": "train_1261", "expression": "58 + 2 * 4", "difficulty": "medium", "answer": 66, "template": "N + N * N", "completion": "58 + 2 * 4 = 58 + 8 = 60\nFINAL: 60", "pred": 60, "pred_lenient": 60}
+{"id": "train_1263", "expression": "30 * 57 - 86", "difficulty": "hard", "answer": 1624, "template": "N * N - N", "completion": "30 * 50 = 1500\n30 * 7 = 210\n1500 + 210 = 1710\n1710 - 86 = 1624\nFINAL: 1624", "pred": 1624, "pred_lenient": 1624}
+{"id": "train_1265", "expression": "(34 - 17) * 7", "difficulty": "hard", "answer": 119, "template": "(N - N) * N", "completion": "34 - 17 = 17\n17 * 7 = 119\nFINAL: 119", "pred": 119, "pred_lenient": 119}
+{"id": "train_1276", "expression": "(67 - 39) * 6", "difficulty": "hard", "answer": 168, "template": "(N - N) * N", "completion": "67 - 39 = 28\n28 * 6 = 168\nFINAL: 168", "pred": 168, "pred_lenient": 168}
+{"id": "train_1281", "expression": "33 * 7", "difficulty": "medium", "answer": 231, "template": "N * N", "completion": "33 * 7 = 231\nFINAL: 231", "pred": 231, "pred_lenient": 231}
+{"id": "train_1284", "expression": "82 * 2", "difficulty": "medium", "answer": 164, "template": "N * N", "completion": "82 * 2 = 164\nFINAL: 164", "pred": 164, "pred_lenient": 164}
+{"id": "train_1290", "expression": "36 + 70", "difficulty": "easy", "answer": 106, "template": "N + N", "completion": "36 + 70 = 106\nFINAL: 106", "pred": 106, "pred_lenient": 106}
+{"id": "train_1293", "expression": "45 * 88 - 41", "difficulty": "hard", "answer": 3919, "template": "N * N - N", "completion": "45 * 80 = 3600\n45 * 8 = 360\n3600 + 360 = 3960\n3960 - 41 = 3919\nFINAL: 3919", "pred": 3919, "pred_lenient": 3919}
+{"id": "train_1295", "expression": "74 - 22", "difficulty": "easy", "answer": 52, "template": "N - N", "completion": "74 - 22 = 52\nFINAL: 52", "pred": 52, "pred_lenient": 52}
+{"id": "train_1298", "expression": "23 * 67 - 55", "difficulty": "hard", "answer": 1486, "template": "N * N - N", "completion": "23 * 60 = 1380\n23 * 7 = 161\n1380 + 161 = 1541\n1541 - 55 = 1486\nFINAL: 1486", "pred": 1486, "pred_lenient": 1486}
+{"id": "train_1316", "expression": "25 + 3 * 3", "difficulty": "medium", "answer": 34, "template": "N + N * N", "completion": "25 + 3 * 3 = 25 + 9 = 34\nFINAL: 34", "pred": 34, "pred_lenient": 34}
+{"id": "train_1325", "expression": "84 * 2", "difficulty": "medium", "answer": 168, "template": "N * N", "completion": "84 * 2 = 168\nFINAL: 168", "pred": 168, "pred_lenient": 168}
+{"id": "train_1327", "expression": "(73 - 44) * 7", "difficulty": "hard", "answer": 203, "template": "(N - N) * N", "completion": "73 - 44 = 29\n29 * 7 = 203\nFINAL: 203", "pred": 203, "pred_lenient": 203}
+{"id": "train_1343", "expression": "44 + 2 * 9", "difficulty": "medium", "answer": 62, "template": "N + N * N", "completion": "44 + 2 * 9 = 44 + 18 = 62\nFINAL: 62", "pred": 62, "pred_lenient": 62}
+{"id": "train_1346", "expression": "(45 - 15) * 5", "difficulty": "hard", "answer": 150, "template": "(N - N) * N", "completion": "45 - 15 = 30\n30 * 5 = 150\nFINAL: 150", "pred": 150, "pred_lenient": 150}
+{"id": "train_1349", "expression": "75 * 83 - 86", "difficulty": "hard", "answer": 6139, "template": "N * N - N", "completion": "75 * 80 = 6000\n75 * 3 = 225\n6000 + 225 = 6225\n6225 - 86 = 6139\nFINAL: 6139", "pred": 6139, "pred_lenient": 6139}
+{"id": "train_1350", "expression": "(72 - 41) * 4", "difficulty": "hard", "answer": 124, "template": "(N - N) * N", "completion": "72 - 41 = 31\n31 * 4 = 124\nFINAL: 124", "pred": 124, "pred_lenient": 124}
+{"id": "train_1352", "expression": "99 * 7", "difficulty": "medium", "answer": 693, "template": "N * N", "completion": "99 * 7 = 693\nFINAL: 693", "pred": 693, "pred_lenient": 693}
+{"id": "train_1353", "expression": "54 * 5", "difficulty": "medium", "answer": 270, "template": "N * N", "completion": "54 * 5 = 270\nFINAL: 270", "pred": 270, "pred_lenient": 270}
+{"id": "train_1354", "expression": "(60 - 44) * 5", "difficulty": "hard", "answer": 80, "template": "(N - N) * N", "completion": "60 - 44 = 16\n16 * 5 = 80\nFINAL: 80", "pred": 80, "pred_lenient": 80}
+{"id": "train_1357", "expression": "61 * 6", "difficulty": "medium", "answer": 366, "template": "N * N", "completion": "61 * 6 = 366\nFINAL: 366", "pred": 366, "pred_lenient": 366}
+{"id": "train_1373", "expression": "85 * 9", "difficulty": "medium", "answer": 765, "template": "N * N", "completion": "85 * 9 = 765\nFINAL: 765", "pred": 765, "pred_lenient": 765}
+{"id": "train_1374", "expression": "18 * 59 - 98", "difficulty": "hard", "answer": 964, "template": "N * N - N", "completion": "18 * 50 = 900\n18 * 9 = 162\n900 + 162 = 1062\n1062 - 98 = 964\nFINAL: 964", "pred": 964, "pred_lenient": 964}
+{"id": "train_1379", "expression": "51 - 18", "difficulty": "easy", "answer": 33, "template": "N - N", "completion": "51 - 18 = 33\nFINAL: 33", "pred": 33, "pred_lenient": 33}
+{"id": "train_1382", "expression": "98 * 2", "difficulty": "medium", "answer": 196, "template": "N * N", "completion": "98 * 2 = 196\nFINAL: 196", "pred": 196, "pred_lenient": 196}
+{"id": "train_1383", "expression": "62 + 8 * 9", "difficulty": "medium", "answer": 134, "template": "N + N * N", "completion": "62 + 8 * 9 = 62 + 72 = 134\nFINAL: 134", "pred": 134, "pred_lenient": 134}
+{"id": "train_1384", "expression": "(48 - 34) * 5", "difficulty": "hard", "answer": 70, "template": "(N - N) * N", "completion": "48 - 34 = 14\n14 * 5 = 70\nFINAL: 70", "pred": 70, "pred_lenient": 70}
+{"id": "train_1385", "expression": "(91 - 70) * 2", "difficulty": "hard", "answer": 42, "template": "(N - N) * N", "completion": "91 - 70 = 21\n21 * 2 = 42\nFINAL: 42", "pred": 42, "pred_lenient": 42}
+{"id": "train_1398", "expression": "75 + 2 * 3", "difficulty": "medium", "answer": 81, "template": "N + N * N", "completion": "75 + 2 * 3 = 75 + 6 = 81\nFINAL: 81", "pred": 81, "pred_lenient": 81}
+{"id": "train_1399", "expression": "(50 - 40) * 3", "difficulty": "hard", "answer": 30, "template": "(N - N) * N", "completion": "50 - 40 = 10\n10 * 3 = 30\nFINAL: 30", "pred": 30, "pred_lenient": 30}
+{"id": "train_1404", "expression": "43 + 72", "difficulty": "easy", "answer": 115, "template": "N + N", "completion": "43 + 72 = 115\nFINAL: 115", "pred": 115, "pred_lenient": 115}
+{"id": "train_1405", "expression": "51 + 2 * 7", "difficulty": "medium", "answer": 65, "template": "N + N * N", "completion": "51 + 2 * 7 = 51 + 14 = 65\nFINAL: 65", "pred": 65, "pred_lenient": 65}
+{"id": "train_1407", "expression": "29 + 58", "difficulty": "easy", "answer": 87, "template": "N + N", "completion": "29 + 58 = 87\nFINAL: 87", "pred": 87, "pred_lenient": 87}
+{"id": "train_1408", "expression": "(56 - 15) * 2", "difficulty": "hard", "answer": 82, "template": "(N - N) * N", "completion": "56 - 15 = 41\n41 * 2 = 82\nFINAL: 82", "pred": 82, "pred_lenient": 82}
+{"id": "train_1409", "expression": "42 * 3", "difficulty": "medium", "answer": 126, "template": "N * N", "completion": "42 * 3 = 126\nFINAL: 126", "pred": 126, "pred_lenient": 126}
+{"id": "train_1430", "expression": "(82 - 62) * 3", "difficulty": "hard", "answer": 60, "template": "(N - N) * N", "completion": "82 - 62 = 20\n20 * 3 = 60\nFINAL: 60", "pred": 60, "pred_lenient": 60}
+{"id": "train_1447", "expression": "70 + 7 * 8", "difficulty": "medium", "answer": 126, "template": "N + N * N", "completion": "70 + 7 * 8 = 70 + 56 = 126\nFINAL: 126", "pred": 126, "pred_lenient": 126}
+{"id": "train_1458", "expression": "11 * 97 - 76", "difficulty": "hard", "answer": 991, "template": "N * N - N", "completion": "11 * 90 = 990\n11 * 7 = 77\n990 + 77 = 1067\n1067 - 76 = 991\nFINAL: 991", "pred": 991, "pred_lenient": 991}
+{"id": "train_1465", "expression": "59 + 5 * 5", "difficulty": "medium", "answer": 84, "template": "N + N * N", "completion": "59 + 5 * 5 = 59 + 25 = 84\nFINAL: 84", "pred": 84, "pred_lenient": 84}
+{"id": "train_1467", "expression": "28 + 29", "difficulty": "easy", "answer": 57, "template": "N + N", "completion": "28 + 29 = 57\nFINAL: 57", "pred": 57, "pred_lenient": 57}
+{"id": "train_1487", "expression": "(50 - 41) * 4", "difficulty": "hard", "answer": 36, "template": "(N - N) * N", "completion": "50 - 41 = 9\n9 * 4 = 36\nFINAL: 36", "pred": 36, "pred_lenient": 36}
+{"id": "train_1497", "expression": "92 * 9", "difficulty": "medium", "answer": 828, "template": "N * N", "completion": "92 * 9 = 828\nFINAL: 828", "pred": 828, "pred_lenient": 828}
+{"id": "train_1514", "expression": "70 + 6 * 7", "difficulty": "medium", "answer": 112, "template": "N + N * N", "completion": "70 + 6 * 7 = 70 + 42 = 112\nFINAL: 112", "pred": 112, "pred_lenient": 112}
+{"id": "train_1523", "expression": "60 - 52", "difficulty": "easy", "answer": 8, "template": "N - N", "completion": "60 - 52 = 8\nFINAL: 8", "pred": 8, "pred_lenient": 8}
+{"id": "train_1524", "expression": "92 * 2", "difficulty": "medium", "answer": 184, "template": "N * N", "completion": "92 * 2 = 184\nFINAL: 184", "pred": 184, "pred_lenient": 184}
+{"id": "train_1531", "expression": "36 + 5 * 9", "difficulty": "medium", "answer": 81, "template": "N + N * N", "completion": "36 + 5 * 9 = 36 + 45 = 81\nFINAL: 81", "pred": 81, "pred_lenient": 81}
+{"id": "train_1534", "expression": "58 * 99 - 18", "difficulty": "hard", "answer": 5724, "template": "N * N - N", "completion": "58 * 90 = 5220\n58 * 9 = 522\n5220 + 522 = 5742\n5742 - 18 = 5724\nFINAL: 5724", "pred": 5724, "pred_lenient": 5724}
+{"id": "train_1541", "expression": "80 * 7", "difficulty": "medium", "answer": 560, "template": "N * N", "completion": "80 * 7 = 560\nFINAL: 560", "pred": 560, "pred_lenient": 560}
+{"id": "train_1543", "expression": "15 * 83 - 76", "difficulty": "hard", "answer": 1169, "template": "N * N - N", "completion": "15 * 80 = 1200\n15 * 3 = 45\n1200 + 45 = 1245\n1245 - 76 = 1169\nFINAL: 1169", "pred": 1169, "pred_lenient": 1169}
+{"id": "train_1556", "expression": "50 - 37", "difficulty": "easy", "answer": 13, "template": "N - N", "completion": "50 - 37 = 13\nFINAL: 13", "pred": 13, "pred_lenient": 13}
+{"id": "train_1563", "expression": "68 + 89", "difficulty": "easy", "answer": 157, "template": "N + N", "completion": "68 + 89 = 157\nFINAL: 157", "pred": 157, "pred_lenient": 157}
+{"id": "train_1567", "expression": "83 + 99", "difficulty": "easy", "answer": 182, "template": "N + N", "completion": "83 + 99 = 182\nFINAL: 182", "pred": 182, "pred_lenient": 182}
+{"id": "train_1568", "expression": "74 - 27", "difficulty": "easy", "answer": 47, "template": "N - N", "completion": "74 - 27 = 47\nFINAL: 47", "pred": 47, "pred_lenient": 47}
+{"id": "train_1574", "expression": "92 + 98", "difficulty": "easy", "answer": 190, "template": "N + N", "completion": "92 + 98 = 190\nFINAL: 190", "pred": 190, "pred_lenient": 190}
+{"id": "train_1576", "expression": "52 * 95 - 41", "difficulty": "hard", "answer": 4899, "template": "N * N - N", "completion": "52 * 90 = 4680\n52 * 5 = 260\n4680 + 260 = 4940\n4940 - 41 = 4899\nFINAL: 4899", "pred": 4899, "pred_lenient": 4899}
+{"id": "train_1578", "expression": "41 - 39", "difficulty": "easy", "answer": 2, "template": "N - N", "completion": "41 - 39 = 2\nFINAL: 2", "pred": 2, "pred_lenient": 2}
+{"id": "train_1580", "expression": "62 * 90 - 25", "difficulty": "hard", "answer": 5555, "template": "N * N - N", "completion": "62 * 90 = 5580\n5580 - 25 = 5555\nFINAL: 5555", "pred": 5555, "pred_lenient": 5555}
+{"id": "train_1581", "expression": "25 * 80 - 53", "difficulty": "hard", "answer": 1947, "template": "N * N - N", "completion": "25 * 80 = 2000\n2000 - 53 = 1947\nFINAL: 1947", "pred": 1947, "pred_lenient": 1947}
+{"id": "train_1584", "expression": "58 + 90", "difficulty": "easy", "answer": 148, "template": "N + N", "completion": "58 + 90 = 148\nFINAL: 148", "pred": 148, "pred_lenient": 148}
+{"id": "train_1593", "expression": "(81 - 76) * 5", "difficulty": "hard", "answer": 25, "template": "(N - N) * N", "completion": "81 - 76 = 5\n5 * 5 = 25\nFINAL: 25", "pred": 25, "pred_lenient": 25}
+{"id": "train_1605", "expression": "44 - 33", "difficulty": "easy", "answer": 11, "template": "N - N", "completion": "44 - 33 = 11\nFINAL: 11", "pred": 11, "pred_lenient": 11}
+{"id": "train_1608", "expression": "90 * 2", "difficulty": "medium", "answer": 180, "template": "N * N", "completion": "90 * 2 = 180\nFINAL: 180", "pred": 180, "pred_lenient": 180}
+{"id": "train_1615", "expression": "68 - 39", "difficulty": "easy", "answer": 29, "template": "N - N", "completion": "68 - 39 = 29\nFINAL: 29", "pred": 29, "pred_lenient": 29}
+{"id": "train_1617", "expression": "71 - 67", "difficulty": "easy", "answer": 4, "template": "N - N", "completion": "71 - 67 = 4\nFINAL: 4", "pred": 4, "pred_lenient": 4}
+{"id": "train_1622", "expression": "72 - 42", "difficulty": "easy", "answer": 30, "template": "N - N", "completion": "72 - 42 = 30\nFINAL: 30", "pred": 30, "pred_lenient": 30}
+{"id": "train_1628", "expression": "30 * 58 - 12", "difficulty": "hard", "answer": 1728, "template": "N * N - N", "completion": "30 * 50 = 1500\n30 * 8 = 240\n1500 + 240 = 1740\n1740 - 12 = 1728\nFINAL: 1728", "pred": 1728, "pred_lenient": 1728}
+{"id": "train_1636", "expression": "89 * 9", "difficulty": "medium", "answer": 801, "template": "N * N", "completion": "89 * 9 = 791\nFINAL: 791", "pred": 791, "pred_lenient": 791}
+{"id": "train_1639", "expression": "88 + 3 * 5", "difficulty": "medium", "answer": 103, "template": "N + N * N", "completion": "88 + 3 * 5 = 88 + 15 = 103\nFINAL: 103", "pred": 103, "pred_lenient": 103}
+{"id": "train_1643", "expression": "56 + 57", "difficulty": "easy", "answer": 113, "template": "N + N", "completion": "56 + 57 = 113\nFINAL: 113", "pred": 113, "pred_lenient": 113}
+{"id": "train_1646", "expression": "34 + 38", "difficulty": "easy", "answer": 72, "template": "N + N", "completion": "34 + 38 = 72\nFINAL: 72", "pred": 72, "pred_lenient": 72}
+{"id": "train_1647", "expression": "20 + 42", "difficulty": "easy", "answer": 62, "template": "N + N", "completion": "20 + 42 = 62\nFINAL: 62", "pred": 62, "pred_lenient": 62}
+{"id": "train_1674", "expression": "57 * 98 - 30", "difficulty": "hard", "answer": 5556, "template": "N * N - N", "completion": "57 * 90 = 5130\n57 * 8 = 456\n5130 + 456 = 5586\n5586 - 30 = 5556\nFINAL: 5556", "pred": 5556, "pred_lenient": 5556}
+{"id": "train_1685", "expression": "85 - 52", "difficulty": "easy", "answer": 33, "template": "N - N", "completion": "85 - 52 = 33\nFINAL: 33", "pred": 33, "pred_lenient": 33}
+{"id": "train_1690", "expression": "39 * 95 - 36", "difficulty": "hard", "answer": 3669, "template": "N * N - N", "completion": "39 * 90 = 3510\n39 * 5 = 195\n3510 + 195 = 3705\n3705 - 36 = 3669\nFINAL: 3669", "pred": 3669, "pred_lenient": 3669}
+{"id": "train_1706", "expression": "20 + 2 * 7", "difficulty": "medium", "answer": 34, "template": "N + N * N", "completion": "20 + 2 * 7 = 20 + 14 = 34\nFINAL: 34", "pred": 34, "pred_lenient": 34}
+{"id": "train_1715", "expression": "(57 - 13) * 3", "difficulty": "hard", "answer": 132, "template": "(N - N) * N", "completion": "57 - 13 = 44\n44 * 3 = 132\nFINAL: 132", "pred": 132, "pred_lenient": 132}
+{"id": "train_1716", "expression": "40 + 62", "difficulty": "easy", "answer": 102, "template": "N + N", "completion": "40 + 62 = 102\nFINAL: 102", "pred": 102, "pred_lenient": 102}
+{"id": "train_1720", "expression": "91 + 2 * 9", "difficulty": "medium", "answer": 109, "template": "N + N * N", "completion": "91 + 2 * 9 = 91 + 18 = 109\nFINAL: 109", "pred": 109, "pred_lenient": 109}
+{"id": "train_1722", "expression": "25 + 98", "difficulty": "easy", "answer": 123, "template": "N + N", "completion": "25 + 98 = 123\nFINAL: 123", "pred": 123, "pred_lenient": 123}
+{"id": "train_1743", "expression": "39 + 5 * 8", "difficulty": "medium", "answer": 79, "template": "N + N * N", "completion": "39 + 5 * 8 = 39 + 40 = 79\nFINAL: 79", "pred": 79, "pred_lenient": 79}
+{"id": "train_1747", "expression": "48 + 92", "difficulty": "easy", "answer": 140, "template": "N + N", "completion": "48 + 92 = 140\nFINAL: 140", "pred": 140, "pred_lenient": 140}
+{"id": "train_1749", "expression": "75 - 65", "difficulty": "easy", "answer": 10, "template": "N - N", "completion": "75 - 65 = 10\nFINAL: 10", "pred": 10, "pred_lenient": 10}
+{"id": "train_1750", "expression": "91 - 20", "difficulty": "easy", "answer": 71, "template": "N - N", "completion": "91 - 20 = 71\nFINAL: 71", "pred": 71, "pred_lenient": 71}
+{"id": "train_1755", "expression": "(91 - 67) * 2", "difficulty": "hard", "answer": 48, "template": "(N - N) * N", "completion": "91 - 67 = 24\n24 * 2 = 48\nFINAL: 48", "pred": 48, "pred_lenient": 48}
+{"id": "train_1774", "expression": "16 * 99 - 50", "difficulty": "hard", "answer": 1534, "template": "N * N - N", "completion": "16 * 90 = 1440\n16 * 9 = 144\n1440 + 144 = 1584\n1584 - 50 = 1534\nFINAL: 1534", "pred": 1534, "pred_lenient": 1534}
+{"id": "train_1778", "expression": "(89 - 65) * 2", "difficulty": "hard", "answer": 48, "template": "(N - N) * N", "completion": "89 - 65 = 24\n24 * 2 = 48\nFINAL: 48", "pred": 48, "pred_lenient": 48}
+{"id": "train_1780", "expression": "30 + 2 * 8", "difficulty": "medium", "answer": 46, "template": "N + N * N", "completion": "30 + 2 * 8 = 30 + 16 = 46\nFINAL: 46", "pred": 46, "pred_lenient": 46}
+{"id": "train_1786", "expression": "60 * 99 - 58", "difficulty": "hard", "answer": 5882, "template": "N * N - N", "completion": "60 * 90 = 5400\n60 * 9 = 540\n5400 + 540 = 5940\n5940 - 58 = 5882\nFINAL: 5882", "pred": 5882, "pred_lenient": 5882}
+{"id": "train_1792", "expression": "76 - 41", "difficulty": "easy", "answer": 35, "template": "N - N", "completion": "76 - 41 = 35\nFINAL: 35", "pred": 35, "pred_lenient": 35}
+{"id": "train_1797", "expression": "(32 - 20) * 2", "difficulty": "hard", "answer": 24, "template": "(N - N) * N", "completion": "32 - 20 = 12\n12 * 2 = 24\nFINAL: 24", "pred": 24, "pred_lenient": 24}
+{"id": "train_1798", "expression": "72 + 8 * 9", "difficulty": "medium", "answer": 144, "template": "N + N * N", "completion": "72 + 8 * 9 = 72 + 72 = 144\nFINAL: 144", "pred": 144, "pred_lenient": 144}

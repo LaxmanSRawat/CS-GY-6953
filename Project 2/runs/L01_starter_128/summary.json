@@ -1,0 +1,18 @@
+{
+ "run": "L01_starter_128",
+ "lora_params": 540672,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "parallel_lanes": 4,
+ "train_minutes": 35.8,
+ "steps": 450,
+ "reward_first10pct": 0.3699,
+ "reward_last10pct": 0.886,
+ "val_n": 300,
+ "val_accuracy": 0.9433,
+ "val_acc_easy": 0.98,
+ "val_acc_medium": 0.99,
+ "val_acc_hard": 0.86,
+ "val_format_ok": 1.0,
+ "val_acc_lenient_parser": 0.91,
+ "val_truncated": 0
+}

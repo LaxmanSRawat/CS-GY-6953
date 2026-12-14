@@ -1,0 +1,26 @@
+{
+ "split": "train",
+ "prompt": "v3",
+ "device": "cuda",
+ "gpu": "NVIDIA L4",
+ "batch": 64,
+ "max_new_tokens": 128,
+ "seconds": 102.2,
+ "truncated": 0,
+ "mean_completion_chars": 34.5,
+ "n": 1800,
+ "accuracy": 0.9972,
+ "format_ok": 1.0,
+ "acc_easy": 1.0,
+ "acc_medium": 1.0,
+ "acc_hard": 0.9917,
+ "acc_lenient_parser": 0.9972,
+ "acc_by_template": {
+  "(N - N) * N": 1.0,
+  "N * N": 1.0,
+  "N * N - N": 0.9833,
+  "N + N": 1.0,
+  "N + N * N": 1.0,
+  "N - N": 1.0
+ }
+}

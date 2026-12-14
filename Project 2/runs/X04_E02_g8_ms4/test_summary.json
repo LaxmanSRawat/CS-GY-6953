@@ -1,0 +1,12 @@
+{
+ "split": "test",
+ "prompt": "v3",
+ "device": "cuda",
+ "gpu": "NVIDIA L4",
+ "batch": 64,
+ "max_new_tokens": 128,
+ "seconds": 35.1,
+ "truncated": 0,
+ "mean_completion_chars": 34.4,
+ "missing": 0
+}

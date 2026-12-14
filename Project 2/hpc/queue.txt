@@ -1,0 +1,73 @@
+# Project 2 run queue: one run per line, "<run id> <train|eval> <arguments for train_grpo.py or evaluate.py>".
+# pack.sh runs LANES of them at once on one GPU and starts the next as soon as one finishes, in this order.
+# A run whose runs/<id>/DONE exists is skipped, and an unfinished training run resumes from its last checkpoint,
+# so the same queue can simply be started again in a new session. Lines starting with # are ignored.
+# Put the longest runs first so the short ones fill in around them. Ids match strategies.md.
+# Sessions 1 to 7 are all DONE and commented out, so a scratch clean-up cannot make the pack rerun them.
+
+# Session 1 (2026-12-03, job 55375, all DONE): the two baselines, the seed spread, and the first two one-change experiments.
+#B01_starter        train
+#B01s1_starter      train --seed 1
+#P01_starter_v2     train --prompt v2
+#L01_starter_128    train --max-completion 128
+#B00_base_v1        eval  --split validation
+#P00_base_v2        eval  --split validation --prompt v2
+
+# Session 2 (2026-12-04, job 55476, all DONE): P01 (prompt v2) as the reference.
+#E01_v2_2ep         train --prompt v2 --epochs 2
+#G01_v2_g8          train --prompt v2 --num-gen 8 --batch 32
+#C01_v2_mulsub3     train --prompt v2 --oversample mulsub=3
+#P01s1_v2           train --prompt v2 --seed 1
+#P02_v3             train --prompt v3
+
+# Session 3 (2026-12-04, job 56158, all DONE): P02 (prompt v3) as the reference.
+# Validation is nearly saturated (3 errors of 300), so every new run also scores the 1,800 training questions
+# (--eval-train), and the two evals below give P02 and P01 the same train-set numbers for comparison.
+#E02_v3_2ep         train --prompt v3 --epochs 2 --eval-train
+#G02_v3_g8          train --prompt v3 --num-gen 8 --batch 32 --eval-train
+#P03_v4_96          train --prompt v4 --max-completion 96 --eval-train
+#P02s1_v3           train --prompt v3 --seed 1 --eval-train
+#P02_v3_train       eval  --adapter runs/P02_v3/adapter --split train
+#P01_v2_train       eval  --adapter runs/P01_starter_v2/adapter --split train
+
+# Session 4 (2026-12-04, job 56756, all DONE): E02 as the reference.
+# H01/H02 are the unbiased check of "2 epochs": both train on the same 1,500 questions and are scored on the 300
+# held out (compare.py --split holdout). Run with 4 lanes (the default since session 4); out-of-memory runs retry.
+#E03_v3_2ep_g8      train --prompt v3 --epochs 2 --num-gen 8 --batch 32 --eval-train
+#R01_v3_2ep_steps   train --prompt v3 --epochs 2 --reward steps --eval-train
+#T01_v3_2ep_t12     train --prompt v3 --epochs 2 --temperature 1.2 --eval-train
+#H02_v3_2ep_ho      train --prompt v3 --epochs 2 --holdout 300
+#H01_v3_1ep_ho      train --prompt v3 --holdout 300
+
+# Session 5 (planned 2026-12-04): E02 is the reference; one change each. A01/A02 spend the parameter budget
+# differently (the starter layout uses 540,672 of 1,000,000); E02s1/E02s2 measure how often v3 runs collapse and
+# give more candidates to choose the final model from on validation.
+#A01_v3_2ep_r7attn  train --prompt v3 --epochs 2 --rank 7 --alpha 14 --targets q_proj,k_proj,v_proj,o_proj --eval-train
+#A02_v3_2ep_r1all   train --prompt v3 --epochs 2 --rank 1 --alpha 2 --targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj --eval-train
+#E02s1_v3_2ep       train --prompt v3 --epochs 2 --seed 1 --eval-train
+#E02s2_v3_2ep       train --prompt v3 --epochs 2 --seed 2 --eval-train
+
+# Session 6 (planned 2026-12-04): prompt v6 (subtract from the tens product, then add the units product) with the
+# E02 recipe, three seeds. One change from E02; the seeds tell a real gain from seed noise (E02's three seeds score
+# 93.3 to 95.3 on the training set's N * N - N) and show whether v6 collapses as often as v3.
+#V601_v6_2ep        train --prompt v6 --epochs 2 --eval-train
+#V602_v6_2ep        train --prompt v6 --epochs 2 --seed 1 --eval-train
+#V603_v6_2ep        train --prompt v6 --epochs 2 --seed 2 --eval-train
+
+# Session 7 (planned 2026-12-04): TRL's "grpo" loss averages each completion over its own length, which favours
+# short correct answers (Dr. GRPO paper) and may be why runs collapse into one-line products. "dapo" (TRL's default)
+# averages over all tokens of the batch. D01/D02 test it on the E02 recipe, D61/D62 on the v6 prompt that collapsed
+# in 3 of 3 seeds with "grpo".
+#D61_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --eval-train
+#D62_v6_2ep_dapo    train --prompt v6 --epochs 2 --loss-type dapo --seed 1 --eval-train
+#D01_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --eval-train
+#D02_v3_2ep_dapo    train --prompt v3 --epochs 2 --loss-type dapo --seed 1 --eval-train
+
+# Session 10 (planned 2026-12-10, "Session 8 plan" in strategies.md): E02 is the reference. Every run also scores
+# fresh/F01_s1.csv (4,400 unseen questions, 3,000 of them N * N - N; evaluation only), which decides: compare with
+# compare.py runs/_fresh/E02_v3_2ep runs/<run> --split F01_s1. Bar: split% >= 95, F01 N * N - N >= 91.2 (E02 + 1.0),
+# validation >= 99.0. X01 and X04 use groups of 8 (more memory; may retry on 3 lanes). X01 (1,575 steps) goes first.
+X01_v3_3ep_g8_ms2  train --prompt v3 --epochs 3 --num-gen 8 --batch 32 --oversample mulsub=2 --eval-train --eval-questions fresh/F01_s1.csv
+X02_v3_2ep_b0      train --prompt v3 --epochs 2 --beta 0 --eval-train --eval-questions fresh/F01_s1.csv
+X03_v3_2ep_lr1e4   train --prompt v3 --epochs 2 --lr 1e-4 --eval-train --eval-questions fresh/F01_s1.csv
+X04_E02_g8_ms4     train --init-adapter runs/E02_v3_2ep/adapter --prompt v3 --epochs 1 --num-gen 8 --batch 32 --oversample mulsub=4 --eval-train --eval-questions fresh/F01_s1.csv

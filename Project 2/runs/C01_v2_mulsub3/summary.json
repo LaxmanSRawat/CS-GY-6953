@@ -1,0 +1,18 @@
+{
+ "run": "C01_v2_mulsub3",
+ "lora_params": 540672,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "parallel_lanes": 5,
+ "train_minutes": 25.3,
+ "steps": 600,
+ "reward_first10pct": 0.721,
+ "reward_last10pct": 0.8347,
+ "val_n": 300,
+ "val_accuracy": 0.9433,
+ "val_acc_easy": 0.99,
+ "val_acc_medium": 1.0,
+ "val_acc_hard": 0.84,
+ "val_format_ok": 1.0,
+ "val_acc_lenient_parser": 0.9433,
+ "val_truncated": 0
+}
