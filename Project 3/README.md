@@ -1,0 +1,106 @@
+# Learned Optimizer for Liquid Crystals
+
+CS-GY 6953 Project 3. We apply the training recipe of [NeDO](https://github.com/zhojyu/nedo), a neural solver for cloth, to nematic liquid crystals, and study what makes the learned solver fast and stable. See [proposal.md](proposal.md) for the research question and experiment plan.
+
+## Setup
+
+Python 3.10 or newer and PyTorch 2.9 or newer.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q          # about 30 seconds on a laptop CPU
+```
+
+Run every command from this folder. A GPU is used automatically if there is one; add `--device cpu` to avoid it.
+
+## Quick check
+
+Trains a small version, then scores it:
+
+```bash
+python -m nedo_lc.train --config configs/base.yaml --out runs/quick/quick_s0 --set steps=1000 val_every=250
+python -m nedo_lc.evaluate --runs runs/quick/quick_s0 --out results/quick --batch 4
+```
+
+## Reproducing the experiments
+
+There are 33 training runs. Finished runs are skipped, so any command can be restarted.
+
+```bash
+python -m nedo_lc.sweep --list                     # see all runs
+python -m nedo_lc.sweep --experiment main          # 3 seeds of the base model
+python -m nedo_lc.sweep --experiment horizon       # A: training solve length
+python -m nedo_lc.sweep --experiment ablation      # B: history and step size
+python -m nedo_lc.sweep --experiment optimizer     # C: Muon against AdamW
+python -m nedo_lc.sweep --experiment energy        # control: arrow energy
+```
+
+Then evaluate and plot:
+
+```bash
+# A, B and C: compare trained variants (repeat with runs/ablation/* and runs/optimizer/*)
+python -m nedo_lc.evaluate --runs runs/main/* runs/horizon/* --out results/horizon
+python -m nedo_lc.plots convergence --results results/horizon --out results/horizon/convergence.png
+python -m nedo_lc.plots training --runs runs/main/* runs/horizon/* --out results/horizon/training.png
+
+# D: stability fixes.  E: outside the training range
+python -m nedo_lc.evaluate --runs runs/main/* --out results/fixes --fixes
+python -m nedo_lc.evaluate --runs runs/main/* --out results/limits --settings main soft stiff_x10 order_x10 grid64 grid128
+
+# Microscope-style pictures, learned solver against L-BFGS
+python -m nedo_lc.plots texture --run runs/main/base_s0 --out results/texture.png
+```
+
+**Colab:** open `notebooks/colab.ipynb`. **NYU Torch:** edit the account in `slurm/sweep.sbatch`, then submit it.
+
+### Optional: start from NeDO's cloth weights
+
+```bash
+git clone --depth 1 https://github.com/zhojyu/nedo external/nedo
+python -m nedo_lc.train --config configs/base.yaml --out runs/transfer/cloth_s0 \
+    --set init_from=external/nedo/checkpoints/2026-12-05.pt
+```
+
+## Pilot results
+
+`results/pilot` and `runs/pilot` hold three single-seed models trained while writing the proposal: AdamW for 4,000 steps, and Muon for 4,000 and 12,000. Regenerate the scores with:
+
+```bash
+python -m nedo_lc.evaluate --runs runs/pilot/* --out results/pilot --fixes
+```
+
+## What is where
+
+| File | Contents |
+|---|---|
+| `nedo_lc/problem.py` | The liquid crystal energy and problem generator |
+| `nedo_lc/model.py` | The network |
+| `nedo_lc/solvers.py` | Gradient descent, L-BFGS, learned solver, cap, safeguard, hybrid |
+| `nedo_lc/train.py` | Self-supervised training |
+| `nedo_lc/evaluate.py` | Test-set scoring and baseline tuning |
+| `nedo_lc/sweep.py`, `configs/experiments.yaml` | The planned runs |
+| `nedo_lc/plots.py` | Figures |
+| `tests/` | Checks of the physics, solvers and training |
+
+Each run folder holds `config.yaml`, `log.jsonl` (validation during training) and `model.pt`. Each results folder holds `results.csv` and `curves.pt`.
+
+## Method in brief
+
+- **Data:** generated on the fly from random orientations. No dataset is needed. Training, validation and test use separate random seeds.
+- **Training:** 8 problems are solved in parallel. After each network update, the loss is the new energy, and gradients flow through that one update only. Each problem is replaced after 10 to `horizon_max` iterations.
+- **Model kept:** always the final one, never the best on validation.
+- **Cost unit:** one iteration is one energy-and-gradient evaluation, for every solver.
+- **Two quality measures:** relative gradient norm (did it converge?) and energy gap against L-BFGS (did it find a good minimum?). Different solvers can settle into different defect patterns.
+- **Baselines:** gradient descent is re-tuned on validation problems for every setting and budget. The learned solver gets no such tuning.
+
+Hyperparameters are in `configs/base.yaml`.
+
+## Compute
+
+Training runs at about 72 ms per step on a 2-core CPU, or roughly 10 minutes for one 8,000-step run. _Add GPU model and timings here once measured._
+
+## Credits
+
+- The network is adapted from NeDO by Zhou et al. (Apache License 2.0, copy in `LICENSE-NeDO`, [source](https://github.com/zhojyu/nedo)). `nedo_lc/model.py` was rewritten for regular grids, with options for history length and step-size mode. The energy, solvers, training loop and experiments are new.
+- An AI assistant (Claude) helped write the initial code and proposal. The team reviewed and is responsible for it.

@@ -1,0 +1,33 @@
+# Each variant lists only what differs from base.yaml. Run with: python -m nedo_lc.sweep
+# "main" (horizon 60, history 1, global scale, Muon) is the shared reference for every experiment.
+
+main:
+  seeds: [0, 1, 2]
+  variants:
+    base: {}
+
+horizon:                   # Experiment A: does training on longer solves fix the long-run blow-up?
+  seeds: [0, 1, 2]
+  variants:
+    h30: {horizon_max: 30}
+    h120: {horizon_max: 120}
+    h240: {horizon_max: 240}
+
+ablation:                  # Experiment B: which of NeDO's ingredients matter on new physics?
+  seeds: [0, 1, 2]
+  variants:
+    no_history: {history: 0}
+    history3: {history: 3}
+    fixed_scale: {scale_mode: fixed}
+    per_node_scale: {scale_mode: per_node}
+
+optimizer:                 # Experiment C: Muon against AdamW. Two AdamW learning rates, to be fair to it.
+  seeds: [0, 1, 2]
+  variants:
+    adamw_lr1e-3: {optimizer: adamw}
+    adamw_lr3e-4: {optimizer: adamw, lr: 0.0003}
+
+energy:                    # Control: simpler physics without head-tail symmetry
+  seeds: [0, 1, 2]
+  variants:
+    polar: {kind: polar}

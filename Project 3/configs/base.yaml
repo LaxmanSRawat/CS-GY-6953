@@ -1,0 +1,32 @@
+# Base setup. Every other run changes one or two of these values (see experiments.yaml).
+
+# Physics
+kind: nematic              # nematic (head-tail symmetric) or polar (arrows)
+grid: 32
+log10_kappa: [-0.5, 1.5]   # stiffness is drawn from 10^-0.5 to 10^1.5 (0.3 to 32)
+log10_beta: [-0.5, 0.5]    # order strength from 0.3 to 3.2
+
+# Network: 113,574 parameters, same as NeDO
+width: 96
+depth: 1
+history: 1                 # past gradients and updates given to the network
+scale_mode: global         # global, per_node or fixed
+initial_scale: 0.0001
+
+# Training
+steps: 8000               # the pilot stopped improving after about 4,000
+batch_size: 8
+optimizer: muon            # NeDO's choice; adamw is the comparison
+lr: 0.001
+weight_decay: 0.000001
+grad_clip: 1.0
+horizon_min: 10            # each problem is solved for a random number of iterations in this range
+horizon_max: 60
+seed: 0
+
+# Validation during training
+val_every: 1000
+val_kappa: 30.0
+val_beta: 1.0
+val_batch: 8
+val_iterations: 300
