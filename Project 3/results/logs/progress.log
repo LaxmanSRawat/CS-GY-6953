@@ -1,0 +1,15 @@
+[09:41:12] START horizon
+[09:42:56] END horizon exit=0
+[09:42:56] START ablation
+[09:44:58] END ablation exit=0
+[09:44:58] START optimizer
+[09:46:19] END optimizer exit=0
+[09:46:19] START fixes
+[09:47:49] END fixes exit=0
+[09:47:49] START limits
+[09:54:44] END limits exit=0
+[09:54:44] START limits_fixes
+[10:10:37] END limits_fixes exit=0
+[10:10:37] START unstable_fixes
+[10:14:48] END unstable_fixes exit=0
+[10:14:48] ALL DONE

@@ -1,0 +1,27 @@
+main: done
+
+setting    variant         solver                     @30       @60      @150      @300      @500   energy gap
+main       -               L-BFGS                 3.5e-02   1.1e-02   3.0e-03   1.9e-05   2.2e-09       +0.00%
+main       -               tuned GD               2.8e-02   1.2e-02   2.4e-03   9.5e-05   1.5e-05      +32.49%
+main       base            learned                2.5e-02   4.6e-03   4.0e-04   1.4e-05   4.1e-07       -0.84%
+main       h120            learned                3.1e-02   4.8e-03   3.1e-04   1.3e-05   3.3e-07       -1.51%
+main       h240            learned                4.0e-02   1.5e-02   7.8e-04   3.1e-05   1.4e-06       -3.72%
+main       h30             learned                1.9e-02   9.6e-03   5.0e-03   1.3e-03   4.2e-04       -0.62%
+      104.77 real       201.09 user         9.33 sys
+           266338304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               48545  page reclaims
+                6341  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2009  voluntary context switches
+             2720798  involuntary context switches
+       2498025183591  instructions retired
+        645819669256  cycles elapsed
+           276906944  peak memory footprint

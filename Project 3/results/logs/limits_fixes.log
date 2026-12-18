@@ -1,0 +1,55 @@
+main: done
+stiff_x10: done
+order_x10: done
+grid64: done
+grid128: done
+
+setting    variant         solver                     @30       @60      @150      @300      @500   energy gap
+main       -               L-BFGS                 3.5e-02   1.1e-02   3.0e-03   1.9e-05   2.2e-09       +0.00%
+main       -               tuned GD               2.8e-02   1.2e-02   2.4e-03   9.5e-05   1.5e-05      +32.49%
+main       base            learned                2.5e-02   4.6e-03   4.0e-04   1.4e-05   4.1e-07       -0.84%
+main       base            learned+cap            2.4e-02   4.9e-03   4.6e-04   2.5e-05   7.4e-07       -1.32%
+main       base            learned+safeguard      2.5e-02   4.6e-03   4.0e-04   1.4e-05   4.1e-07       -0.84%
+main       base            learned+L-BFGS         2.5e-02   8.7e-03   9.6e-04   1.2e-06   1.5e-10       -0.84%
+stiff_x10  -               L-BFGS                 3.8e-02   1.5e-02   2.6e-03   1.3e-04   3.1e-06       +0.00%
+stiff_x10  -               tuned GD               2.9e-02   1.2e-02   1.3e-03   3.6e-05   2.3e-05      +28.15%
+stiff_x10  base            learned                2.4e-02   7.0e-03   1.5e-03   1.9e-04   7.3e-05       +0.47%
+stiff_x10  base            learned+cap            2.7e-02   7.8e-03   1.5e-03   2.3e-04   6.1e-05       +1.77%
+stiff_x10  base            learned+safeguard      2.4e-02   7.0e-03   1.5e-03   1.9e-04   7.3e-05       +0.47%
+stiff_x10  base            learned+L-BFGS         2.4e-02   8.8e-03   2.2e-03   1.3e-04   1.6e-06       -1.36%
+order_x10  -               L-BFGS                 9.6e-02   3.6e-02   4.8e-03   2.6e-04   4.7e-07       +0.00%
+order_x10  -               tuned GD               4.9e-02   1.8e-02   5.6e-03   8.1e-05   1.0e-05       -4.45%
+order_x10  base            learned                5.6e-02   1.6e-02   3.6e-03   9.3e-04   1.4e-04       -2.02%
+order_x10  base            learned+cap            6.0e-02   1.6e-02   3.9e-03   6.7e-04   1.3e-04       -1.32%
+order_x10  base            learned+safeguard      5.6e-02   1.6e-02   3.2e-03   8.8e-04   1.5e-04       -2.80%
+order_x10  base            learned+L-BFGS         5.6e-02   3.1e-02   5.6e-03   3.6e-04   9.5e-07       -2.94%
+grid64     -               L-BFGS                 3.4e-02   1.5e-02   3.7e-03   2.0e-04   1.0e-07       +0.00%
+grid64     -               tuned GD               2.7e-02   1.3e-02   3.5e-03   7.9e-04   2.8e-05      +24.52%
+grid64     base            learned                2.3e-02   7.9e-03   1.2e-03   2.5e-04   1.5e-05       -0.59%
+grid64     base            learned+cap            2.4e-02   7.4e-03   1.6e-03   3.6e-04   1.4e-05       -1.88%
+grid64     base            learned+safeguard      2.3e-02   7.9e-03   1.2e-03   2.5e-04   1.5e-05       -0.59%
+grid64     base            learned+L-BFGS         2.3e-02   1.3e-02   4.3e-03   3.1e-04   9.7e-08       -0.87%
+grid128    -               L-BFGS                 3.0e-02   1.2e-02   3.6e-03   5.8e-04   3.2e-05       +0.00%
+grid128    -               tuned GD               2.7e-02   1.1e-02   4.7e-03   5.9e-03   4.7e-04      +29.41%
+grid128    base            learned                2.2e-02   6.3e-03   1.8e-03   6.0e-04   2.1e-04       -0.19%
+grid128    base            learned+cap            2.3e-02   7.2e-03   1.5e-03   4.3e-04   1.6e-04       -1.84%
+grid128    base            learned+safeguard      2.2e-02   6.3e-03   1.8e-03   6.0e-04   2.1e-04       -0.19%
+grid128    base            learned+L-BFGS         2.2e-02   1.1e-02   4.8e-03   7.8e-04   1.4e-04       -0.93%
+      952.88 real      2123.17 user        94.14 sys
+           464945152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              510838  page reclaims
+                4532  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2214  voluntary context switches
+            27249574  involuntary context switches
+      22263818362123  instructions retired
+       5642315926172  cycles elapsed
+           595969272  peak memory footprint

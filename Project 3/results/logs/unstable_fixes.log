@@ -1,0 +1,35 @@
+main: done
+
+setting    variant         solver                     @30       @60      @150      @300      @500   energy gap
+main       -               L-BFGS                 3.5e-02   1.1e-02   3.0e-03   1.9e-05   2.2e-09       +0.00%
+main       -               tuned GD               2.8e-02   1.2e-02   2.4e-03   9.5e-05   1.5e-05      +32.49%
+main       h30             learned                1.9e-02   9.6e-03   5.0e-03   1.3e-03   4.2e-04       -0.62%
+main       h30             learned+cap            2.0e-02   6.8e-03   3.5e-03   6.0e-04   1.5e-04       +0.26%
+main       h30             learned+safeguard      1.9e-02   8.6e-03   2.2e-03   7.0e-04   5.3e-05       -0.62%
+main       h30             learned+L-BFGS         1.9e-02   8.2e-03   1.4e-03   2.1e-06   1.4e-10       -1.95%
+main       no_history      learned                5.3e-02   3.5e-02   1.6e-02   1.5e-02   1.4e-02      +21.35%
+main       no_history      learned+cap            5.3e-02   3.5e-02   1.6e-02   1.5e-02   1.4e-02      +21.35%
+main       no_history      learned+safeguard      5.3e-02   3.5e-02   1.9e-02   1.5e-02   1.8e-02      +31.22%
+main       no_history      learned+L-BFGS         5.3e-02   2.2e-02   1.9e-03   1.2e-05   6.5e-10       -2.40%
+main       adamw_lr1e-3    learned                3.4e-02   1.0e-02   4.6e-03   1.3e-02   1.1e+02  +185818.09%
+main       adamw_lr1e-3    learned+cap            3.6e-02   1.3e-02   2.9e-03   9.9e-04   1.9e-03       -0.24%
+main       adamw_lr1e-3    learned+safeguard      3.4e-02   1.0e-02   3.6e-03   1.5e-03   2.5e-04       -2.13%
+main       adamw_lr1e-3    learned+L-BFGS         3.4e-02   1.4e-02   1.8e-03   4.2e-06   5.0e-10       -2.68%
+      250.72 real       507.43 user        26.15 sys
+           256212992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               70800  page reclaims
+                3919  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1933  voluntary context switches
+             7730349  involuntary context switches
+       5649793434459  instructions retired
+       1374815933214  cycles elapsed
+           273351688  peak memory footprint
