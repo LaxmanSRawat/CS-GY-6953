@@ -1,0 +1,794 @@
+2026-12-17 17:00:06 ##### QUEUE START
+2026-12-17 17:00:06 ##### INDEX 24 (mem 10670MB, disk 29GB)
+2026-12-17 17:00:07 === runs/optimizer/adamw_lr1e-3_s0
+2026-12-17 17:02:59 step=1000 train_seconds=158.42 train_failures=30 val_res@30=4.47e-02 val_res@60=2.60e-02 val_res@150=2.38e-02 val_res@300=2.44e-02 val_failed=0.0
+2026-12-17 17:06:02 step=2000 train_seconds=329.16 train_failures=30 val_res@30=4.01e-02 val_res@60=1.67e-02 val_res@150=8.21e-03 val_res@300=1.33e-02 val_failed=0.0
+2026-12-17 17:09:04 step=3000 train_seconds=498.36 train_failures=30 val_res@30=3.23e-01 val_res@60=1.48e+07 val_res@150=inf val_res@300=inf val_failed=1.0
+2026-12-17 17:12:03 step=4000 train_seconds=666.09 train_failures=30 val_res@30=5.09e-02 val_res@60=1.05e-02 val_res@150=2.28e-03 val_res@300=1.37e-03 val_failed=0.0
+2026-12-17 17:15:04 step=5000 train_seconds=835.08 train_failures=30 val_res@30=3.93e-02 val_res@60=1.51e-02 val_res@150=4.15e-03 val_res@300=3.08e-03 val_failed=0.125
+2026-12-17 17:18:01 step=6000 train_seconds=1000.99 train_failures=30 val_res@30=3.26e-02 val_res@60=1.65e-02 val_res@150=1.13e-02 val_res@300=5.62e-03 val_failed=0.0
+2026-12-17 17:20:59 step=7000 train_seconds=1166.34 train_failures=31 val_res@30=2.79e-02 val_res@60=1.25e-02 val_res@150=1.80e-03 val_res@300=8.23e-04 val_failed=0.0
+2026-12-17 17:23:57 step=8000 train_seconds=1332.86 train_failures=31 val_res@30=3.17e-02 val_res@60=1.24e-02 val_res@150=3.36e-03 val_res@300=1.77e-03 val_failed=0.0
+2026-12-17 17:23:58 ##### INDEX 24 rc=0
+2026-12-17 17:23:58 ##### INDEX 25 (mem 10657MB, disk 29GB)
+2026-12-17 17:23:59 === runs/optimizer/adamw_lr1e-3_s1
+2026-12-17 17:26:56 step=1000 train_seconds=162.7 train_failures=21 val_res@30=6.09e-02 val_res@60=5.70e-02 val_res@150=6.09e-02 val_res@300=6.34e-02 val_failed=0.0
+2026-12-17 17:29:56 step=2000 train_seconds=331.65 train_failures=21 val_res@30=7.93e-02 val_res@60=3.29e-02 val_res@150=2.36e-02 val_res@300=2.26e-02 val_failed=0.0
+2026-12-17 17:32:55 step=3000 train_seconds=499.24 train_failures=21 val_res@30=7.85e-02 val_res@60=2.64e-02 val_res@150=6.88e-02 val_res@300=1.71e-01 val_failed=0.0
+2026-12-17 17:35:56 step=4000 train_seconds=668.03 train_failures=21 val_res@30=3.49e-02 val_res@60=1.61e-02 val_res@150=3.01e-03 val_res@300=2.36e-03 val_failed=0.0
+2026-12-17 17:38:55 step=5000 train_seconds=835.4 train_failures=21 val_res@30=1.10e+08 val_res@60=1.67e+26 val_res@150=inf val_res@300=inf val_failed=1.0
+2026-12-17 17:41:57 step=6000 train_seconds=1005.2 train_failures=21 val_res@30=3.35e-02 val_res@60=1.95e-02 val_res@150=1.20e-02 val_res@300=1.97e-02 val_failed=0.375
+2026-12-17 17:44:57 step=7000 train_seconds=1173.02 train_failures=22 val_res@30=3.10e-02 val_res@60=1.41e-02 val_res@150=4.55e-03 val_res@300=1.25e-02 val_failed=0.0
+2026-12-17 17:47:59 step=8000 train_seconds=1343.75 train_failures=22 val_res@30=2.97e-02 val_res@60=1.35e-02 val_res@150=3.01e-03 val_res@300=5.40e-03 val_failed=0.125
+2026-12-17 17:48:00 ##### INDEX 25 rc=0
+2026-12-17 17:48:00 ##### INDEX 26 (mem 10625MB, disk 29GB)
+2026-12-17 17:48:02 === runs/optimizer/adamw_lr1e-3_s2
+2026-12-17 17:50:53 step=1000 train_seconds=157.16 train_failures=17 val_res@30=8.13e-02 val_res@60=8.57e-02 val_res@150=8.45e-02 val_res@300=8.52e-02 val_failed=0.0
+2026-12-17 17:53:47 step=2000 train_seconds=320.33 train_failures=17 val_res@30=1.72e-01 val_res@60=2.69e-01 val_res@150=4.89e-01 val_res@300=6.72e-01 val_failed=0.25
+2026-12-17 17:56:44 step=3000 train_seconds=485.34 train_failures=17 val_res@30=2.71e-02 val_res@60=1.22e-02 val_res@150=6.39e-03 val_res@300=1.07e-02 val_failed=0.0
+2026-12-17 17:59:41 step=4000 train_seconds=650.73 train_failures=17 val_res@30=2.98e-02 val_res@60=1.32e-02 val_res@150=5.24e-03 val_res@300=5.54e-03 val_failed=0.0
+2026-12-17 18:02:38 step=5000 train_seconds=816.19 train_failures=17 val_res@30=3.29e-02 val_res@60=1.66e-02 val_res@150=7.21e-03 val_res@300=5.89e-03 val_failed=0.0
+2026-12-17 18:05:36 step=6000 train_seconds=982.28 train_failures=17 val_res@30=2.81e-02 val_res@60=1.09e-02 val_res@150=3.57e-03 val_res@300=1.51e-02 val_failed=0.5
+2026-12-17 18:08:35 step=7000 train_seconds=1148.0 train_failures=17 val_res@30=2.67e-02 val_res@60=8.12e-03 val_res@150=3.38e-03 val_res@300=3.98e-01 val_failed=0.5
+2026-12-17 18:11:32 step=8000 train_seconds=1313.85 train_failures=18 val_res@30=3.05e-02 val_res@60=8.11e-03 val_res@150=2.10e-03 val_res@300=1.68e-03 val_failed=0.125
+2026-12-17 18:11:33 ##### INDEX 26 rc=0
+2026-12-17 18:11:33 ##### INDEX 27 (mem 10616MB, disk 29GB)
+2026-12-17 18:11:35 === runs/optimizer/adamw_lr3e-4_s0
+2026-12-17 18:14:15 step=1000 train_seconds=146.78 train_failures=6 val_res@30=4.12e-02 val_res@60=1.93e-02 val_res@150=2.17e-02 val_res@300=2.15e-02 val_failed=0.0
+2026-12-17 18:16:57 step=2000 train_seconds=297.35 train_failures=6 val_res@30=3.71e-02 val_res@60=1.71e-02 val_res@150=8.81e-03 val_res@300=1.29e-02 val_failed=0.0
+2026-12-17 18:19:43 step=3000 train_seconds=451.44 train_failures=6 val_res@30=1.34e-01 val_res@60=3.13e-02 val_res@150=2.40e-02 val_res@300=2.66e-02 val_failed=0.0
+2026-12-17 18:22:27 step=4000 train_seconds=603.85 train_failures=6 val_res@30=2.82e-02 val_res@60=1.19e-02 val_res@150=5.02e-03 val_res@300=4.50e-03 val_failed=0.0
+2026-12-17 18:25:10 step=5000 train_seconds=755.91 train_failures=6 val_res@30=3.43e-02 val_res@60=1.41e-02 val_res@150=7.22e-03 val_res@300=8.58e-03 val_failed=0.0
+2026-12-17 18:27:54 step=6000 train_seconds=908.18 train_failures=6 val_res@30=3.84e-02 val_res@60=1.36e-02 val_res@150=3.31e-03 val_res@300=1.90e-03 val_failed=0.0
+2026-12-17 18:30:39 step=7000 train_seconds=1061.04 train_failures=6 val_res@30=2.79e-02 val_res@60=1.14e-02 val_res@150=1.18e-03 val_res@300=5.90e-04 val_failed=0.0
+2026-12-17 18:33:26 step=8000 train_seconds=1216.69 train_failures=6 val_res@30=2.51e-02 val_res@60=1.24e-02 val_res@150=3.66e-03 val_res@300=1.42e-03 val_failed=0.0
+2026-12-17 18:33:27 ##### INDEX 27 rc=0
+2026-12-17 18:33:27 ##### INDEX 28 (mem 10699MB, disk 29GB)
+2026-12-17 18:33:28 === runs/optimizer/adamw_lr3e-4_s1
+2026-12-17 18:36:10 step=1000 train_seconds=148.68 train_failures=3 val_res@30=1.34e-01 val_res@60=5.76e-02 val_res@150=9.92e-03 val_res@300=5.91e-03 val_failed=0.0
+2026-12-17 18:38:53 step=2000 train_seconds=300.31 train_failures=3 val_res@30=1.15e-01 val_res@60=1.24e-01 val_res@150=9.42e+08 val_res@300=inf val_failed=0.875
+2026-12-17 18:41:38 step=3000 train_seconds=453.53 train_failures=3 val_res@30=2.03e+10 val_res@60=3.02e+33 val_res@150=inf val_res@300=inf val_failed=1.0
+2026-12-17 18:44:23 step=4000 train_seconds=606.82 train_failures=3 val_res@30=3.24e-02 val_res@60=1.34e-02 val_res@150=1.87e-03 val_res@300=7.30e-04 val_failed=0.0
+2026-12-17 18:47:09 step=5000 train_seconds=761.17 train_failures=3 val_res@30=2.83e-02 val_res@60=9.24e-03 val_res@150=1.78e-03 val_res@300=6.51e-04 val_failed=0.0
+2026-12-17 18:49:56 step=6000 train_seconds=916.46 train_failures=3 val_res@30=2.78e-02 val_res@60=8.02e-03 val_res@150=1.84e-03 val_res@300=1.06e-03 val_failed=0.0
+2026-12-17 18:52:45 step=7000 train_seconds=1074.07 train_failures=3 val_res@30=2.75e-02 val_res@60=8.38e-03 val_res@150=2.25e-03 val_res@300=1.00e-03 val_failed=0.0
+2026-12-17 18:55:32 step=8000 train_seconds=1229.15 train_failures=3 val_res@30=2.43e-02 val_res@60=8.00e-03 val_res@150=1.74e-03 val_res@300=4.63e-04 val_failed=0.0
+2026-12-17 18:55:33 ##### INDEX 28 rc=0
+2026-12-17 18:55:33 ##### INDEX 29 (mem 10650MB, disk 29GB)
+2026-12-17 18:55:35 === runs/optimizer/adamw_lr3e-4_s2
+2026-12-17 18:58:14 step=1000 train_seconds=146.63 train_failures=0 val_res@30=6.51e-02 val_res@60=7.00e-02 val_res@150=7.19e-02 val_res@300=7.58e-02 val_failed=0.0
+2026-12-17 19:00:56 step=2000 train_seconds=296.62 train_failures=0 val_res@30=4.34e-02 val_res@60=2.10e-02 val_res@150=6.26e-02 val_res@300=2.99e-02 val_failed=0.125
+2026-12-17 19:03:39 step=3000 train_seconds=447.73 train_failures=0 val_res@30=2.54e-02 val_res@60=1.52e-02 val_res@150=1.36e-02 val_res@300=9.81e-03 val_failed=0.0
+2026-12-17 19:06:23 step=4000 train_seconds=600.14 train_failures=0 val_res@30=2.95e-02 val_res@60=1.26e-02 val_res@150=4.37e-03 val_res@300=1.81e-03 val_failed=0.25
+2026-12-17 19:09:07 step=5000 train_seconds=752.41 train_failures=1 val_res@30=3.91e-02 val_res@60=1.77e-02 val_res@150=1.34e-02 val_res@300=2.35e-02 val_failed=0.125
+2026-12-17 19:11:54 step=6000 train_seconds=907.99 train_failures=1 val_res@30=2.88e-02 val_res@60=1.01e-02 val_res@150=2.25e-03 val_res@300=1.77e-03 val_failed=0.0
+2026-12-17 19:14:40 step=7000 train_seconds=1061.65 train_failures=1 val_res@30=2.37e-02 val_res@60=8.98e-03 val_res@150=2.45e-03 val_res@300=5.31e-04 val_failed=0.0
+2026-12-17 19:17:26 step=8000 train_seconds=1216.05 train_failures=1 val_res@30=2.43e-02 val_res@60=9.71e-03 val_res@150=1.71e-03 val_res@300=4.73e-04 val_failed=0.0
+2026-12-17 19:17:27 ##### INDEX 29 rc=0
+2026-12-17 19:17:27 ##### INDEX 12 (mem 10621MB, disk 29GB)
+2026-12-17 19:17:28 === runs/ablation/no_history_s0
+2026-12-17 19:17:30 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 19:17:30 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 19:17:30 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xfbbbc8c13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 19:17:30 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xfbbbc8848b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 19:17:30 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xfbbbe5b76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #3: <unknown function> + 0x1a4f110 (0xfbbbe544f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xfbbbe544fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #5: <unknown function> + 0x2a4d91c (0xfbbbe644d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xfbbbf026569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #7: <unknown function> + 0xc822204 (0xfbbbf0222204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #8: <unknown function> + 0xc822128 (0xfbbbf0222128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfbbbf0260d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #10: <unknown function> + 0xc8b03f8 (0xfbbbf02b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xfbbbf02afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #12: <unknown function> + 0xc8afe70 (0xfbbbf02afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfbbbf02648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:17:30 frame #14: <unknown function> + 0x1eaa4e0 (0xfbbbf40aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 19:17:30 frame #15: <unknown function> + 0x1eaa390 (0xfbbbf40aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 19:17:30 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 19:17:30 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 19:17:30 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 19:17:30 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 19:17:30 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 19:17:30 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 19:17:30 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 19:17:30 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 19:17:30 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 19:17:30 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 19:17:30 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 19:17:30 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 19:17:30 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 19:17:30 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 19:17:30 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 19:17:30 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 19:17:30 frame #32: <unknown function> + 0x284c4 (0xfbbc7c0d84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 19:17:30 frame #33: __libc_start_main + 0x98 (0xfbbc7c0d8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 19:17:30 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 19:17:30  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 19:17:30   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 19:21:17 step=1000 train_seconds=215.66 train_failures=12 val_res@30=2.57e-01 val_res@60=2.56e-01 val_res@150=2.56e-01 val_res@300=2.56e-01 val_failed=0.0
+2026-12-17 19:25:01 step=2000 train_seconds=427.5 train_failures=12 val_res@30=8.08e-02 val_res@60=9.73e-02 val_res@150=1.07e-01 val_res@300=1.08e-01 val_failed=0.0
+2026-12-17 19:28:44 step=3000 train_seconds=639.21 train_failures=12 val_res@30=8.51e-02 val_res@60=1.13e-01 val_res@150=1.24e-01 val_res@300=1.25e-01 val_failed=0.0
+2026-12-17 19:32:30 step=4000 train_seconds=852.89 train_failures=12 val_res@30=5.54e-02 val_res@60=8.02e-02 val_res@150=1.08e-01 val_res@300=1.15e-01 val_failed=0.0
+2026-12-17 19:36:14 step=5000 train_seconds=1064.95 train_failures=12 val_res@30=5.55e-02 val_res@60=4.88e-02 val_res@150=5.43e-02 val_res@300=5.82e-02 val_failed=0.0
+2026-12-17 19:39:58 step=6000 train_seconds=1277.44 train_failures=12 val_res@30=5.43e-02 val_res@60=5.44e-02 val_res@150=5.44e-02 val_res@300=5.44e-02 val_failed=0.0
+2026-12-17 19:43:41 step=7000 train_seconds=1488.55 train_failures=12 val_res@30=5.08e-02 val_res@60=3.54e-02 val_res@150=1.93e-02 val_res@300=2.05e-02 val_failed=0.0
+2026-12-17 19:47:26 step=8000 train_seconds=1702.42 train_failures=12 val_res@30=5.35e-02 val_res@60=4.60e-02 val_res@150=4.60e-02 val_res@300=4.60e-02 val_failed=0.0
+2026-12-17 19:47:27 ##### INDEX 12 rc=0
+2026-12-17 19:47:27 ##### INDEX 13 (mem 10600MB, disk 29GB)
+2026-12-17 19:47:29 === runs/ablation/no_history_s1
+2026-12-17 19:47:30 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 19:47:30 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 19:47:30 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xf56206e13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 19:47:30 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xf56206a48b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 19:47:31 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xf56223d76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #3: <unknown function> + 0x1a4f110 (0xf5622364f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xf5622364fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #5: <unknown function> + 0x2a4d91c (0xf5622464d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xf5622e46569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #7: <unknown function> + 0xc822204 (0xf5622e422204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #8: <unknown function> + 0xc822128 (0xf5622e422128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf5622e460d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #10: <unknown function> + 0xc8b03f8 (0xf5622e4b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xf5622e4afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #12: <unknown function> + 0xc8afe70 (0xf5622e4afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf5622e4648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 19:47:31 frame #14: <unknown function> + 0x1eaa4e0 (0xf562322aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 19:47:31 frame #15: <unknown function> + 0x1eaa390 (0xf562322aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 19:47:31 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 19:47:31 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 19:47:31 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 19:47:31 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 19:47:31 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 19:47:31 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 19:47:31 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 19:47:31 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 19:47:31 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 19:47:31 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 19:47:31 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 19:47:31 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 19:47:31 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 19:47:31 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 19:47:31 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 19:47:31 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 19:47:31 frame #32: <unknown function> + 0x284c4 (0xf562ba2c84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 19:47:31 frame #33: __libc_start_main + 0x98 (0xf562ba2c8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 19:47:31 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 19:47:31  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 19:47:31   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 19:51:14 step=1000 train_seconds=211.73 train_failures=0 val_res@30=3.02e-01 val_res@60=1.71e-01 val_res@150=2.08e-01 val_res@300=5.80e-02 val_failed=0.0
+2026-12-17 19:54:57 step=2000 train_seconds=422.86 train_failures=0 val_res@30=5.73e-02 val_res@60=5.73e-02 val_res@150=5.73e-02 val_res@300=5.73e-02 val_failed=0.0
+2026-12-17 19:58:40 step=3000 train_seconds=634.45 train_failures=0 val_res@30=5.80e-02 val_res@60=5.00e-02 val_res@150=4.51e-02 val_res@300=4.51e-02 val_failed=0.0
+2026-12-17 20:02:24 step=4000 train_seconds=846.86 train_failures=0 val_res@30=7.03e-02 val_res@60=1.15e-01 val_res@150=1.44e-01 val_res@300=1.58e-01 val_failed=0.0
+2026-12-17 20:06:10 step=5000 train_seconds=1060.29 train_failures=0 val_res@30=5.82e-02 val_res@60=8.36e-02 val_res@150=1.05e-01 val_res@300=1.11e-01 val_failed=0.0
+2026-12-17 20:09:56 step=6000 train_seconds=1273.81 train_failures=0 val_res@30=5.72e-02 val_res@60=3.58e-02 val_res@150=1.44e-02 val_res@300=1.19e-02 val_failed=0.0
+2026-12-17 20:13:41 step=7000 train_seconds=1486.96 train_failures=0 val_res@30=4.97e-02 val_res@60=3.23e-02 val_res@150=1.81e-02 val_res@300=1.63e-02 val_failed=0.0
+2026-12-17 20:17:26 step=8000 train_seconds=1700.3 train_failures=0 val_res@30=4.92e-02 val_res@60=3.77e-02 val_res@150=1.72e-02 val_res@300=1.41e-02 val_failed=0.0
+2026-12-17 20:17:27 ##### INDEX 13 rc=0
+2026-12-17 20:17:27 ##### INDEX 14 (mem 10546MB, disk 29GB)
+2026-12-17 20:17:28 === runs/ablation/no_history_s2
+2026-12-17 20:17:30 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 20:17:30 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 20:17:30 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xf53d13013450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 20:17:30 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xf53d12c48b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 20:17:30 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xf53d2ff76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #3: <unknown function> + 0x1a4f110 (0xf53d2f84f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xf53d2f84fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #5: <unknown function> + 0x2a4d91c (0xf53d3084d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xf53d3a66569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #7: <unknown function> + 0xc822204 (0xf53d3a622204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #8: <unknown function> + 0xc822128 (0xf53d3a622128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf53d3a660d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #10: <unknown function> + 0xc8b03f8 (0xf53d3a6b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xf53d3a6afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #12: <unknown function> + 0xc8afe70 (0xf53d3a6afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf53d3a6648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:17:30 frame #14: <unknown function> + 0x1eaa4e0 (0xf53d3e4aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 20:17:30 frame #15: <unknown function> + 0x1eaa390 (0xf53d3e4aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 20:17:30 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 20:17:30 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 20:17:30 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 20:17:30 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 20:17:30 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 20:17:30 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 20:17:30 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 20:17:30 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 20:17:30 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 20:17:30 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 20:17:30 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 20:17:30 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 20:17:30 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 20:17:30 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 20:17:30 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 20:17:30 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 20:17:30 frame #32: <unknown function> + 0x284c4 (0xf53dc63b84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 20:17:30 frame #33: __libc_start_main + 0x98 (0xf53dc63b8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 20:17:30 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 20:17:30  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 20:17:30   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 20:21:14 step=1000 train_seconds=212.29 train_failures=0 val_res@30=7.64e+01 val_res@60=1.80e+05 val_res@150=1.43e+17 val_res@300=2.52e+37 val_failed=1.0
+2026-12-17 20:24:59 step=2000 train_seconds=425.2 train_failures=0 val_res@30=8.38e-02 val_res@60=1.13e-01 val_res@150=1.10e-01 val_res@300=1.08e-01 val_failed=0.0
+2026-12-17 20:28:42 step=3000 train_seconds=637.05 train_failures=0 val_res@30=4.89e-02 val_res@60=4.98e-02 val_res@150=6.57e-02 val_res@300=6.92e-02 val_failed=0.0
+2026-12-17 20:32:26 step=4000 train_seconds=848.98 train_failures=0 val_res@30=5.89e-02 val_res@60=7.38e-02 val_res@150=8.59e-02 val_res@300=8.69e-02 val_failed=0.0
+2026-12-17 20:36:12 step=5000 train_seconds=1063.51 train_failures=0 val_res@30=5.46e-02 val_res@60=5.46e-02 val_res@150=5.46e-02 val_res@300=5.46e-02 val_failed=0.0
+2026-12-17 20:39:56 step=6000 train_seconds=1275.78 train_failures=0 val_res@30=5.75e-02 val_res@60=4.36e-02 val_res@150=3.63e-02 val_res@300=4.39e-02 val_failed=0.0
+2026-12-17 20:43:40 step=7000 train_seconds=1488.01 train_failures=0 val_res@30=5.63e-02 val_res@60=4.50e-02 val_res@150=2.01e-02 val_res@300=2.19e-02 val_failed=0.0
+2026-12-17 20:47:24 step=8000 train_seconds=1699.83 train_failures=0 val_res@30=5.38e-02 val_res@60=2.52e-02 val_res@150=1.76e-02 val_res@300=1.31e-02 val_failed=0.0
+2026-12-17 20:47:25 ##### INDEX 14 rc=0
+2026-12-17 20:47:25 ##### INDEX 18 (mem 10576MB, disk 29GB)
+2026-12-17 20:47:26 === runs/ablation/fixed_scale_s0
+2026-12-17 20:47:28 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 20:47:28 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 20:47:28 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe12450613450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 20:47:28 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe12450248b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 20:47:28 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe1246d576198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #3: <unknown function> + 0x1a4f110 (0xe1246ce4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xe1246ce4fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #5: <unknown function> + 0x2a4d91c (0xe1246de4d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xe12477c6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #7: <unknown function> + 0xc822204 (0xe12477c22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #8: <unknown function> + 0xc822128 (0xe12477c22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe12477c60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #10: <unknown function> + 0xc8b03f8 (0xe12477cb03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xe12477cafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #12: <unknown function> + 0xc8afe70 (0xe12477cafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe12477c648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 20:47:28 frame #14: <unknown function> + 0x1eaa4e0 (0xe1247baaa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 20:47:28 frame #15: <unknown function> + 0x1eaa390 (0xe1247baaa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 20:47:28 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 20:47:28 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 20:47:28 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 20:47:28 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 20:47:28 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 20:47:28 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 20:47:28 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 20:47:28 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 20:47:28 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 20:47:28 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 20:47:28 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 20:47:28 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 20:47:28 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 20:47:28 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 20:47:28 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 20:47:28 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 20:47:28 frame #32: <unknown function> + 0x284c4 (0xe12503b084c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 20:47:28 frame #33: __libc_start_main + 0x98 (0xe12503b08598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 20:47:28 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 20:47:28  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 20:47:28   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 20:51:05 step=1000 train_seconds=204.53 train_failures=0 val_res@30=3.29e-02 val_res@60=1.20e-02 val_res@150=5.93e-03 val_res@300=4.63e-03 val_failed=0.0
+2026-12-17 20:54:41 step=2000 train_seconds=408.87 train_failures=0 val_res@30=3.62e-02 val_res@60=1.20e-02 val_res@150=2.09e-02 val_res@300=6.07e-02 val_failed=0.0
+2026-12-17 20:58:20 step=3000 train_seconds=615.34 train_failures=0 val_res@30=3.41e-02 val_res@60=5.63e-03 val_res@150=3.16e-03 val_res@300=3.49e-03 val_failed=0.0
+2026-12-17 21:01:57 step=4000 train_seconds=819.76 train_failures=0 val_res@30=3.57e-02 val_res@60=1.31e-02 val_res@150=2.78e-03 val_res@300=2.98e-03 val_failed=0.0
+2026-12-17 21:05:34 step=5000 train_seconds=1023.88 train_failures=0 val_res@30=3.29e-02 val_res@60=5.84e-03 val_res@150=1.32e-03 val_res@300=1.12e-03 val_failed=0.0
+2026-12-17 21:09:11 step=6000 train_seconds=1228.64 train_failures=0 val_res@30=3.37e-02 val_res@60=9.49e-03 val_res@150=2.22e-03 val_res@300=2.38e-03 val_failed=0.0
+2026-12-17 21:12:48 step=7000 train_seconds=1433.06 train_failures=0 val_res@30=3.29e-02 val_res@60=6.83e-03 val_res@150=1.46e-03 val_res@300=7.83e-04 val_failed=0.0
+2026-12-17 21:16:26 step=8000 train_seconds=1639.04 train_failures=0 val_res@30=3.34e-02 val_res@60=1.05e-02 val_res@150=1.22e-03 val_res@300=8.41e-04 val_failed=0.0
+2026-12-17 21:16:27 ##### INDEX 18 rc=0
+2026-12-17 21:16:27 ##### INDEX 19 (mem 10595MB, disk 29GB)
+2026-12-17 21:16:29 === runs/ablation/fixed_scale_s1
+2026-12-17 21:16:30 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 21:16:30 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 21:16:30 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe6294d413450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 21:16:30 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe6294d048b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 21:16:30 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe6296a376198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #3: <unknown function> + 0x1a4f110 (0xe62969c4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xe62969c4fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #5: <unknown function> + 0x2a4d91c (0xe6296ac4d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xe62974a6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #7: <unknown function> + 0xc822204 (0xe62974a22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #8: <unknown function> + 0xc822128 (0xe62974a22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe62974a60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #10: <unknown function> + 0xc8b03f8 (0xe62974ab03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xe62974aafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #12: <unknown function> + 0xc8afe70 (0xe62974aafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe62974a648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:16:30 frame #14: <unknown function> + 0x1eaa4e0 (0xe629788aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 21:16:30 frame #15: <unknown function> + 0x1eaa390 (0xe629788aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 21:16:30 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 21:16:30 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 21:16:30 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 21:16:30 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 21:16:30 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 21:16:30 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 21:16:30 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 21:16:30 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 21:16:30 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 21:16:30 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 21:16:30 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 21:16:30 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 21:16:30 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 21:16:30 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 21:16:30 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 21:16:30 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 21:16:30 frame #32: <unknown function> + 0x284c4 (0xe62a007984c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 21:16:30 frame #33: __libc_start_main + 0x98 (0xe62a00798598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 21:16:30 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 21:16:30  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 21:16:30   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 21:20:06 step=1000 train_seconds=203.68 train_failures=0 val_res@30=3.89e-02 val_res@60=1.16e-02 val_res@150=7.96e-03 val_res@300=7.74e-03 val_failed=0.0
+2026-12-17 21:23:42 step=2000 train_seconds=408.03 train_failures=0 val_res@30=3.68e-02 val_res@60=7.71e-03 val_res@150=4.01e-03 val_res@300=5.00e-03 val_failed=0.0
+2026-12-17 21:27:18 step=3000 train_seconds=611.67 train_failures=0 val_res@30=3.57e-02 val_res@60=5.43e-03 val_res@150=2.58e-03 val_res@300=4.27e-03 val_failed=0.0
+2026-12-17 21:30:55 step=4000 train_seconds=815.91 train_failures=0 val_res@30=3.45e-02 val_res@60=1.19e-02 val_res@150=9.43e-02 val_res@300=7.25e-02 val_failed=0.0
+2026-12-17 21:34:33 step=5000 train_seconds=1021.24 train_failures=0 val_res@30=3.17e-02 val_res@60=1.02e-02 val_res@150=3.30e-03 val_res@300=3.24e-03 val_failed=0.0
+2026-12-17 21:38:09 step=6000 train_seconds=1225.58 train_failures=0 val_res@30=3.21e-02 val_res@60=1.02e-02 val_res@150=1.43e-03 val_res@300=1.36e-03 val_failed=0.0
+2026-12-17 21:41:47 step=7000 train_seconds=1430.98 train_failures=0 val_res@30=3.18e-02 val_res@60=1.01e-02 val_res@150=1.50e-03 val_res@300=1.12e-03 val_failed=0.0
+2026-12-17 21:45:24 step=8000 train_seconds=1635.04 train_failures=0 val_res@30=3.08e-02 val_res@60=1.15e-02 val_res@150=1.22e-03 val_res@300=1.14e-03 val_failed=0.0
+2026-12-17 21:45:25 ##### INDEX 19 rc=0
+2026-12-17 21:45:25 ##### INDEX 20 (mem 10568MB, disk 29GB)
+2026-12-17 21:45:26 === runs/ablation/fixed_scale_s2
+2026-12-17 21:45:28 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 21:45:28 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 21:45:28 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe020b7813450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 21:45:28 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe020b7448b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 21:45:28 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe020d4776198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #3: <unknown function> + 0x1a4f110 (0xe020d404f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xe020d404fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #5: <unknown function> + 0x2a4d91c (0xe020d504d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xe020dee6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #7: <unknown function> + 0xc822204 (0xe020dee22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #8: <unknown function> + 0xc822128 (0xe020dee22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe020dee60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #10: <unknown function> + 0xc8b03f8 (0xe020deeb03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xe020deeafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #12: <unknown function> + 0xc8afe70 (0xe020deeafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe020dee648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 21:45:28 frame #14: <unknown function> + 0x1eaa4e0 (0xe020e2caa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 21:45:28 frame #15: <unknown function> + 0x1eaa390 (0xe020e2caa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 21:45:28 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 21:45:28 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 21:45:28 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 21:45:28 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 21:45:28 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 21:45:28 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 21:45:28 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 21:45:28 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 21:45:28 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 21:45:28 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 21:45:28 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 21:45:28 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 21:45:28 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 21:45:28 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 21:45:28 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 21:45:28 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 21:45:28 frame #32: <unknown function> + 0x284c4 (0xe0216ac084c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 21:45:28 frame #33: __libc_start_main + 0x98 (0xe0216ac08598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 21:45:28 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 21:45:28  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 21:45:28   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 21:49:04 step=1000 train_seconds=203.9 train_failures=0 val_res@30=3.62e-02 val_res@60=1.30e-02 val_res@150=3.96e-03 val_res@300=3.63e-03 val_failed=0.0
+2026-12-17 21:52:43 step=2000 train_seconds=410.52 train_failures=0 val_res@30=3.49e-02 val_res@60=1.09e-02 val_res@150=3.57e-03 val_res@300=4.60e-03 val_failed=0.0
+2026-12-17 21:56:20 step=3000 train_seconds=615.18 train_failures=0 val_res@30=3.47e-02 val_res@60=1.44e-02 val_res@150=9.14e-03 val_res@300=1.00e-02 val_failed=0.0
+2026-12-17 21:59:56 step=4000 train_seconds=819.46 train_failures=0 val_res@30=3.36e-02 val_res@60=1.42e-02 val_res@150=4.13e-03 val_res@300=2.80e-03 val_failed=0.0
+2026-12-17 22:03:32 step=5000 train_seconds=1023.37 train_failures=0 val_res@30=3.30e-02 val_res@60=1.19e-02 val_res@150=1.24e-03 val_res@300=1.60e-03 val_failed=0.0
+2026-12-17 22:07:09 step=6000 train_seconds=1227.53 train_failures=0 val_res@30=3.52e-02 val_res@60=1.05e-02 val_res@150=1.17e-03 val_res@300=7.89e-04 val_failed=0.0
+2026-12-17 22:10:44 step=7000 train_seconds=1431.02 train_failures=0 val_res@30=3.43e-02 val_res@60=8.17e-03 val_res@150=1.09e-03 val_res@300=1.02e-03 val_failed=0.0
+2026-12-17 22:14:22 step=8000 train_seconds=1636.76 train_failures=0 val_res@30=3.32e-02 val_res@60=7.99e-03 val_res@150=1.03e-03 val_res@300=1.02e-03 val_failed=0.0
+2026-12-17 22:14:22 ##### INDEX 20 rc=0
+2026-12-17 22:14:23 ##### INDEX 21 (mem 10667MB, disk 29GB)
+2026-12-17 22:14:24 === runs/ablation/per_node_scale_s0
+2026-12-17 22:14:26 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 22:14:26 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 22:14:26 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe32860a13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 22:14:26 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe32860648b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 22:14:26 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe3287d976198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #3: <unknown function> + 0x1a4f110 (0xe3287d24f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xe3287d24fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #5: <unknown function> + 0x2a4d91c (0xe3287e24d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xe3288806569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #7: <unknown function> + 0xc822204 (0xe32888022204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #8: <unknown function> + 0xc822128 (0xe32888022128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe32888060d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #10: <unknown function> + 0xc8b03f8 (0xe328880b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xe328880afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #12: <unknown function> + 0xc8afe70 (0xe328880afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe328880648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:14:26 frame #14: <unknown function> + 0x1eaa4e0 (0xe3288beaa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 22:14:26 frame #15: <unknown function> + 0x1eaa390 (0xe3288beaa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 22:14:26 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 22:14:26 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 22:14:26 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 22:14:26 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 22:14:26 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 22:14:26 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 22:14:26 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 22:14:26 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 22:14:26 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 22:14:26 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 22:14:26 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 22:14:26 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 22:14:26 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 22:14:26 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 22:14:26 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 22:14:26 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 22:14:26 frame #32: <unknown function> + 0x284c4 (0xe32913f584c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 22:14:26 frame #33: __libc_start_main + 0x98 (0xe32913f58598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 22:14:26 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 22:14:26  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 22:14:26   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 22:18:26 step=1000 train_seconds=227.23 train_failures=1 val_res@30=3.57e-02 val_res@60=7.88e-03 val_res@150=1.18e-03 val_res@300=8.67e-05 val_failed=0.0
+2026-12-17 22:22:28 step=2000 train_seconds=454.95 train_failures=1 val_res@30=2.06e-02 val_res@60=6.00e-03 val_res@150=5.63e-04 val_res@300=4.61e-05 val_failed=0.0
+2026-12-17 22:26:28 step=3000 train_seconds=681.79 train_failures=1 val_res@30=3.23e-02 val_res@60=1.04e-02 val_res@150=4.37e-04 val_res@300=3.31e-05 val_failed=0.0
+2026-12-17 22:30:27 step=4000 train_seconds=907.19 train_failures=1 val_res@30=3.00e-02 val_res@60=5.63e-03 val_res@150=2.34e-04 val_res@300=6.80e-06 val_failed=0.0
+2026-12-17 22:34:27 step=5000 train_seconds=1133.2 train_failures=1 val_res@30=2.75e-02 val_res@60=4.10e-03 val_res@150=5.72e-04 val_res@300=1.36e-05 val_failed=0.0
+2026-12-17 22:38:25 step=6000 train_seconds=1357.69 train_failures=1 val_res@30=2.27e-02 val_res@60=3.14e-03 val_res@150=1.75e-04 val_res@300=3.42e-06 val_failed=0.0
+2026-12-17 22:42:24 step=7000 train_seconds=1583.61 train_failures=1 val_res@30=2.66e-02 val_res@60=3.75e-03 val_res@150=3.05e-04 val_res@300=7.80e-06 val_failed=0.0
+2026-12-17 22:46:22 step=8000 train_seconds=1807.69 train_failures=1 val_res@30=2.58e-02 val_res@60=3.66e-03 val_res@150=3.78e-04 val_res@300=1.37e-05 val_failed=0.0
+2026-12-17 22:46:23 ##### INDEX 21 rc=0
+2026-12-17 22:46:23 ##### INDEX 22 (mem 10605MB, disk 29GB)
+2026-12-17 22:46:24 === runs/ablation/per_node_scale_s1
+2026-12-17 22:46:26 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 22:46:26 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 22:46:26 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xf2b620613450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 22:46:26 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xf2b620248b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 22:46:26 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xf2b63d576198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #3: <unknown function> + 0x1a4f110 (0xf2b63ce4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xf2b63ce4fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #5: <unknown function> + 0x2a4d91c (0xf2b63de4d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xf2b647c6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #7: <unknown function> + 0xc822204 (0xf2b647c22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #8: <unknown function> + 0xc822128 (0xf2b647c22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf2b647c60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #10: <unknown function> + 0xc8b03f8 (0xf2b647cb03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xf2b647cafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #12: <unknown function> + 0xc8afe70 (0xf2b647cafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xf2b647c648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 22:46:26 frame #14: <unknown function> + 0x1eaa4e0 (0xf2b64baaa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 22:46:26 frame #15: <unknown function> + 0x1eaa390 (0xf2b64baaa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 22:46:26 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 22:46:26 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 22:46:26 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 22:46:26 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 22:46:26 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 22:46:26 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 22:46:26 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 22:46:26 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 22:46:26 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 22:46:26 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 22:46:26 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 22:46:26 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 22:46:26 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 22:46:26 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 22:46:26 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 22:46:26 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 22:46:26 frame #32: <unknown function> + 0x284c4 (0xf2b6d39c84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 22:46:26 frame #33: __libc_start_main + 0x98 (0xf2b6d39c8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 22:46:26 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 22:46:26  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 22:46:26   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 22:50:26 step=1000 train_seconds=226.77 train_failures=5 val_res@30=2.70e-02 val_res@60=6.73e-03 val_res@150=1.19e-03 val_res@300=3.50e-05 val_failed=0.0
+2026-12-17 22:54:27 step=2000 train_seconds=454.0 train_failures=5 val_res@30=3.75e-02 val_res@60=1.42e-02 val_res@150=3.60e-03 val_res@300=1.60e-03 val_failed=0.0
+2026-12-17 22:58:29 step=3000 train_seconds=682.98 train_failures=5 val_res@30=3.05e-02 val_res@60=4.06e-03 val_res@150=4.62e-04 val_res@300=2.20e-05 val_failed=0.0
+2026-12-17 23:02:29 step=4000 train_seconds=909.74 train_failures=5 val_res@30=2.41e-02 val_res@60=6.09e-03 val_res@150=2.60e-04 val_res@300=8.03e-06 val_failed=0.0
+2026-12-17 23:06:29 step=5000 train_seconds=1135.81 train_failures=5 val_res@30=2.71e-02 val_res@60=6.12e-03 val_res@150=7.57e-04 val_res@300=4.40e-04 val_failed=0.0
+2026-12-17 23:10:29 step=6000 train_seconds=1361.43 train_failures=5 val_res@30=2.26e-02 val_res@60=4.87e-03 val_res@150=1.22e-04 val_res@300=4.98e-06 val_failed=0.0
+2026-12-17 23:14:30 step=7000 train_seconds=1589.39 train_failures=5 val_res@30=3.18e-02 val_res@60=4.40e-03 val_res@150=1.86e-04 val_res@300=4.67e-06 val_failed=0.0
+2026-12-17 23:18:29 step=8000 train_seconds=1814.7 train_failures=5 val_res@30=2.57e-02 val_res@60=3.64e-03 val_res@150=1.73e-04 val_res@300=1.54e-05 val_failed=0.0
+2026-12-17 23:18:30 ##### INDEX 22 rc=0
+2026-12-17 23:18:30 ##### INDEX 23 (mem 10561MB, disk 29GB)
+2026-12-17 23:18:32 === runs/ablation/per_node_scale_s2
+2026-12-17 23:18:33 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 23:18:33 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 23:18:33 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xeca9cb413450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 23:18:33 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xeca9cb048b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 23:18:33 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xeca9e8376198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #3: <unknown function> + 0x1a4f110 (0xeca9e7c4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xeca9e7c4fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #5: <unknown function> + 0x2a4d91c (0xeca9e8c4d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xeca9f2a6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #7: <unknown function> + 0xc822204 (0xeca9f2a22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #8: <unknown function> + 0xc822128 (0xeca9f2a22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xeca9f2a60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #10: <unknown function> + 0xc8b03f8 (0xeca9f2ab03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xeca9f2aafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #12: <unknown function> + 0xc8afe70 (0xeca9f2aafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xeca9f2a648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:18:33 frame #14: <unknown function> + 0x1eaa4e0 (0xeca9f68aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 23:18:33 frame #15: <unknown function> + 0x1eaa390 (0xeca9f68aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 23:18:33 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 23:18:33 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 23:18:33 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 23:18:33 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 23:18:33 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 23:18:33 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 23:18:33 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 23:18:33 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 23:18:33 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 23:18:33 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 23:18:33 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 23:18:33 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 23:18:33 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 23:18:33 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 23:18:33 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 23:18:33 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 23:18:33 frame #32: <unknown function> + 0x284c4 (0xecaa7e9884c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 23:18:33 frame #33: __libc_start_main + 0x98 (0xecaa7e988598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 23:18:33 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 23:18:33  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 23:18:33   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 23:22:36 step=1000 train_seconds=228.84 train_failures=5 val_res@30=3.25e-02 val_res@60=8.95e-03 val_res@150=8.33e-04 val_res@300=7.82e-05 val_failed=0.0
+2026-12-17 23:26:37 step=2000 train_seconds=456.11 train_failures=5 val_res@30=3.24e-02 val_res@60=7.76e-03 val_res@150=1.12e-03 val_res@300=4.88e-05 val_failed=0.0
+2026-12-17 23:30:38 step=3000 train_seconds=683.64 train_failures=5 val_res@30=2.64e-02 val_res@60=9.35e-03 val_res@150=1.05e-03 val_res@300=5.11e-05 val_failed=0.0
+2026-12-17 23:34:39 step=4000 train_seconds=910.84 train_failures=5 val_res@30=2.35e-02 val_res@60=7.58e-03 val_res@150=3.45e-04 val_res@300=2.89e-05 val_failed=0.0
+2026-12-17 23:38:39 step=5000 train_seconds=1137.42 train_failures=5 val_res@30=2.47e-02 val_res@60=8.79e-03 val_res@150=5.56e-04 val_res@300=8.15e-05 val_failed=0.0
+2026-12-17 23:42:40 step=6000 train_seconds=1364.11 train_failures=5 val_res@30=2.17e-02 val_res@60=3.52e-03 val_res@150=1.86e-04 val_res@300=7.24e-06 val_failed=0.0
+2026-12-17 23:46:39 step=7000 train_seconds=1589.25 train_failures=5 val_res@30=2.57e-02 val_res@60=6.66e-03 val_res@150=3.56e-04 val_res@300=1.79e-05 val_failed=0.0
+2026-12-17 23:50:36 step=8000 train_seconds=1813.04 train_failures=5 val_res@30=2.36e-02 val_res@60=8.97e-03 val_res@150=3.91e-04 val_res@300=1.28e-05 val_failed=0.0
+2026-12-17 23:50:37 ##### INDEX 23 rc=0
+2026-12-17 23:50:37 ##### INDEX 30 (mem 10591MB, disk 29GB)
+2026-12-17 23:50:39 === runs/energy/polar_s0
+2026-12-17 23:50:40 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-17 23:50:40 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-17 23:50:40 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xfc8938013450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 23:50:40 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xfc8937c48b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-17 23:50:40 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xfc8954f76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #3: <unknown function> + 0x1a4f110 (0xfc895484f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xfc895484fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #5: <unknown function> + 0x2a4d91c (0xfc895584d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xfc895f66569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #7: <unknown function> + 0xc822204 (0xfc895f622204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #8: <unknown function> + 0xc822128 (0xfc895f622128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfc895f660d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #10: <unknown function> + 0xc8b03f8 (0xfc895f6b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xfc895f6afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #12: <unknown function> + 0xc8afe70 (0xfc895f6afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfc895f6648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-17 23:50:40 frame #14: <unknown function> + 0x1eaa4e0 (0xfc89634aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 23:50:40 frame #15: <unknown function> + 0x1eaa390 (0xfc89634aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-17 23:50:40 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-17 23:50:40 frame #17: .venv/bin/python() [0x527198]
+2026-12-17 23:50:40 frame #18: .venv/bin/python() [0x437b14]
+2026-12-17 23:50:40 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-17 23:50:40 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-17 23:50:40 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-17 23:50:40 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-17 23:50:40 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-17 23:50:40 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-17 23:50:40 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-17 23:50:40 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-17 23:50:40 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-17 23:50:40 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-17 23:50:40 frame #29: .venv/bin/python() [0x689708]
+2026-12-17 23:50:40 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-17 23:50:40 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-17 23:50:40 frame #32: <unknown function> + 0x284c4 (0xfc89eb3f84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 23:50:40 frame #33: __libc_start_main + 0x98 (0xfc89eb3f8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-17 23:50:40 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-17 23:50:40  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-17 23:50:40   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-17 23:54:29 step=1000 train_seconds=216.64 train_failures=0 val_res@30=3.50e-03 val_res@60=1.28e-03 val_res@150=6.67e-04 val_res@300=5.98e-04 val_failed=0.0
+2026-12-17 23:58:19 step=2000 train_seconds=434.24 train_failures=0 val_res@30=1.34e-03 val_res@60=7.50e-04 val_res@150=4.83e-04 val_res@300=4.36e-04 val_failed=0.0
+2026-12-18 00:02:07 step=3000 train_seconds=650.75 train_failures=0 val_res@30=1.56e-03 val_res@60=1.19e-03 val_res@150=1.09e-03 val_res@300=9.33e-04 val_failed=0.0
+2026-12-18 00:05:56 step=4000 train_seconds=867.0 train_failures=0 val_res@30=1.69e-03 val_res@60=9.05e-04 val_res@150=8.04e-04 val_res@300=2.39e-04 val_failed=0.0
+2026-12-18 00:09:45 step=5000 train_seconds=1083.76 train_failures=0 val_res@30=1.53e-03 val_res@60=1.12e-03 val_res@150=4.95e-04 val_res@300=2.54e-04 val_failed=0.0
+2026-12-18 00:13:33 step=6000 train_seconds=1299.29 train_failures=0 val_res@30=1.58e-03 val_res@60=1.21e-03 val_res@150=4.34e-04 val_res@300=1.00e-04 val_failed=0.0
+2026-12-18 00:17:21 step=7000 train_seconds=1514.86 train_failures=0 val_res@30=1.19e-03 val_res@60=1.19e-03 val_res@150=2.13e-04 val_res@300=3.99e-05 val_failed=0.0
+2026-12-18 00:21:10 step=8000 train_seconds=1732.13 train_failures=0 val_res@30=1.17e-03 val_res@60=1.01e-03 val_res@150=2.79e-04 val_res@300=7.40e-05 val_failed=0.0
+2026-12-18 00:21:11 ##### INDEX 30 rc=0
+2026-12-18 00:21:11 ##### INDEX 31 (mem 10599MB, disk 29GB)
+2026-12-18 00:21:13 === runs/energy/polar_s1
+2026-12-18 00:21:14 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-18 00:21:14 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-18 00:21:14 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xfb3834613450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 00:21:14 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xfb3834248b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 00:21:14 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xfb3851576198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #3: <unknown function> + 0x1a4f110 (0xfb3850e4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xfb3850e4fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #5: <unknown function> + 0x2a4d91c (0xfb3851e4d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xfb385bc6569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #7: <unknown function> + 0xc822204 (0xfb385bc22204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #8: <unknown function> + 0xc822128 (0xfb385bc22128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfb385bc60d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #10: <unknown function> + 0xc8b03f8 (0xfb385bcb03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xfb385bcafeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #12: <unknown function> + 0xc8afe70 (0xfb385bcafe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xfb385bc648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:21:14 frame #14: <unknown function> + 0x1eaa4e0 (0xfb385faaa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 00:21:14 frame #15: <unknown function> + 0x1eaa390 (0xfb385faaa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 00:21:14 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-18 00:21:14 frame #17: .venv/bin/python() [0x527198]
+2026-12-18 00:21:14 frame #18: .venv/bin/python() [0x437b14]
+2026-12-18 00:21:14 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-18 00:21:14 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-18 00:21:14 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-18 00:21:14 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-18 00:21:14 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-18 00:21:14 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-18 00:21:14 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-18 00:21:14 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-18 00:21:14 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-18 00:21:14 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 00:21:14 frame #29: .venv/bin/python() [0x689708]
+2026-12-18 00:21:14 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-18 00:21:14 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-18 00:21:14 frame #32: <unknown function> + 0x284c4 (0xfb38e7a184c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 00:21:14 frame #33: __libc_start_main + 0x98 (0xfb38e7a18598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 00:21:14 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-18 00:21:14  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-18 00:21:14   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-18 00:25:03 step=1000 train_seconds=216.27 train_failures=0 val_res@30=2.85e-03 val_res@60=6.99e-04 val_res@150=4.37e-04 val_res@300=3.98e-04 val_failed=0.0
+2026-12-18 00:28:51 step=2000 train_seconds=432.21 train_failures=0 val_res@30=2.43e-03 val_res@60=8.37e-04 val_res@150=6.82e-04 val_res@300=4.93e-04 val_failed=0.0
+2026-12-18 00:32:38 step=3000 train_seconds=647.72 train_failures=0 val_res@30=9.59e-04 val_res@60=8.05e-04 val_res@150=5.66e-04 val_res@300=2.73e-04 val_failed=0.0
+2026-12-18 00:36:27 step=4000 train_seconds=864.3 train_failures=0 val_res@30=7.88e-04 val_res@60=7.30e-04 val_res@150=6.58e-04 val_res@300=3.98e-04 val_failed=0.0
+2026-12-18 00:40:17 step=5000 train_seconds=1081.5 train_failures=0 val_res@30=1.18e-03 val_res@60=1.11e-03 val_res@150=5.78e-04 val_res@300=3.40e-04 val_failed=0.0
+2026-12-18 00:44:05 step=6000 train_seconds=1297.48 train_failures=0 val_res@30=1.38e-03 val_res@60=1.15e-03 val_res@150=4.88e-04 val_res@300=1.98e-04 val_failed=0.0
+2026-12-18 00:47:55 step=7000 train_seconds=1514.87 train_failures=0 val_res@30=1.29e-03 val_res@60=1.36e-03 val_res@150=4.62e-04 val_res@300=1.65e-04 val_failed=0.0
+2026-12-18 00:51:44 step=8000 train_seconds=1731.4 train_failures=0 val_res@30=1.32e-03 val_res@60=1.15e-03 val_res@150=5.13e-04 val_res@300=1.82e-04 val_failed=0.0
+2026-12-18 00:51:44 ##### INDEX 31 rc=0
+2026-12-18 00:51:44 ##### INDEX 32 (mem 10570MB, disk 29GB)
+2026-12-18 00:51:46 === runs/energy/polar_s2
+2026-12-18 00:51:48 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:63: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-18 00:51:48 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-18 00:51:48 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe304a8e13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 00:51:48 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe304a8a48b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 00:51:48 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe304c5d76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #3: <unknown function> + 0x1a4f110 (0xe304c564f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #4: at::native::structured_mm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) + 0x9c (0xe304c564fdcc in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #5: <unknown function> + 0x2a4d91c (0xe304c664d91c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #6: at::_ops::mm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0xdc (0xe304d046569c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #7: <unknown function> + 0xc822204 (0xe304d0422204 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #8: <unknown function> + 0xc822128 (0xe304d0422128 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #9: at::_ops::mm::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe304d0460d24 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #10: <unknown function> + 0xc8b03f8 (0xe304d04b03f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #11: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x34 (0xe304d04afeb4 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #12: <unknown function> + 0xc8afe70 (0xe304d04afe70 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #13: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x124 (0xe304d04648f8 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 00:51:48 frame #14: <unknown function> + 0x1eaa4e0 (0xe304d42aa4e0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 00:51:48 frame #15: <unknown function> + 0x1eaa390 (0xe304d42aa390 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 00:51:48 frame #16: .venv/bin/python() [0x4cb1d8]
+2026-12-18 00:51:48 frame #17: .venv/bin/python() [0x527198]
+2026-12-18 00:51:48 frame #18: .venv/bin/python() [0x437b14]
+2026-12-18 00:51:48 frame #19: .venv/bin/python() [0x4b02b8]
+2026-12-18 00:51:48 frame #20: PyNumber_MatrixMultiply + 0x20 (0x424128 in .venv/bin/python)
+2026-12-18 00:51:48 frame #21: _PyEval_EvalFrameDefault + 0x1ad4 (0x5625c8 in .venv/bin/python)
+2026-12-18 00:51:48 frame #22: .venv/bin/python() [0x4c6204]
+2026-12-18 00:51:48 frame #23: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-18 00:51:48 frame #24: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-18 00:51:48 frame #25: .venv/bin/python() [0x55c8d8]
+2026-12-18 00:51:48 frame #26: .venv/bin/python() [0x5024cc]
+2026-12-18 00:51:48 frame #27: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-18 00:51:48 frame #28: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 00:51:48 frame #29: .venv/bin/python() [0x689708]
+2026-12-18 00:51:48 frame #30: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-18 00:51:48 frame #31: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-18 00:51:48 frame #32: <unknown function> + 0x284c4 (0xe3055c1b84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 00:51:48 frame #33: __libc_start_main + 0x98 (0xe3055c1b8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 00:51:48 frame #34: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-18 00:51:48  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-18 00:51:48   gram_matrix = ortho_grad @ ortho_grad.T
+2026-12-18 00:55:36 step=1000 train_seconds=216.28 train_failures=0 val_res@30=1.91e-03 val_res@60=8.57e-04 val_res@150=4.05e-04 val_res@300=4.12e-04 val_failed=0.0
+2026-12-18 00:59:24 step=2000 train_seconds=432.31 train_failures=0 val_res@30=7.40e-04 val_res@60=6.71e-04 val_res@150=6.38e-04 val_res@300=4.89e-04 val_failed=0.0
+2026-12-18 01:03:12 step=3000 train_seconds=647.73 train_failures=0 val_res@30=1.72e-03 val_res@60=1.28e-03 val_res@150=7.68e-04 val_res@300=2.72e-04 val_failed=0.0
+2026-12-18 01:07:03 step=4000 train_seconds=866.55 train_failures=0 val_res@30=8.88e-04 val_res@60=6.64e-04 val_res@150=6.80e-04 val_res@300=4.46e-04 val_failed=0.0
+2026-12-18 01:10:52 step=5000 train_seconds=1083.6 train_failures=0 val_res@30=6.75e-04 val_res@60=4.70e-04 val_res@150=4.61e-04 val_res@300=3.65e-04 val_failed=0.0
+2026-12-18 01:14:40 step=6000 train_seconds=1299.24 train_failures=0 val_res@30=1.02e-03 val_res@60=1.02e-03 val_res@150=3.87e-04 val_res@300=2.01e-04 val_failed=0.0
+2026-12-18 01:18:28 step=7000 train_seconds=1515.15 train_failures=0 val_res@30=1.22e-03 val_res@60=9.99e-04 val_res@150=3.00e-04 val_res@300=8.21e-05 val_failed=0.0
+2026-12-18 01:22:17 step=8000 train_seconds=1731.89 train_failures=0 val_res@30=1.03e-03 val_res@60=8.56e-04 val_res@150=2.41e-04 val_res@300=7.95e-05 val_failed=0.0
+2026-12-18 01:22:18 ##### INDEX 32 rc=0
+2026-12-18 01:22:18 ##### INDEX 15 (mem 10538MB, disk 29GB)
+2026-12-18 01:22:20 === runs/ablation/history3_s0
+2026-12-18 01:22:21 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:67: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-18 01:22:21 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-18 01:22:21 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xeec772a13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 01:22:21 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xeec772648b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 01:22:21 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xeec78f976198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #3: <unknown function> + 0x1a4f110 (0xeec78f24f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #4: at::native::structured_addmm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::Tensor const&) + 0x17c (0xeec78f24f70c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #5: <unknown function> + 0x2b32a4c (0xeec790332a4c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #6: at::_ops::addmm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0xec (0xeec79a08d92c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #7: <unknown function> + 0xc838df0 (0xeec79a038df0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #8: <unknown function> + 0xc838cec (0xeec79a038cec in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #9: at::_ops::addmm::call(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0x150 (0xeec79a065250 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:22:21 frame #10: <unknown function> + 0x20bef38 (0xeec79e0bef38 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 01:22:21 frame #11: .venv/bin/python() [0x5026d4]
+2026-12-18 01:22:21 frame #12: _PyObject_MakeTpCall + 0x130 (0x4c2130 in .venv/bin/python)
+2026-12-18 01:22:21 frame #13: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 01:22:21 frame #14: .venv/bin/python() [0x4c6204]
+2026-12-18 01:22:21 frame #15: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-18 01:22:21 frame #16: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-18 01:22:21 frame #17: .venv/bin/python() [0x55c8d8]
+2026-12-18 01:22:21 frame #18: .venv/bin/python() [0x5024cc]
+2026-12-18 01:22:21 frame #19: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-18 01:22:21 frame #20: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 01:22:21 frame #21: .venv/bin/python() [0x689708]
+2026-12-18 01:22:21 frame #22: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-18 01:22:21 frame #23: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-18 01:22:21 frame #24: <unknown function> + 0x284c4 (0xeec825dc84c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 01:22:21 frame #25: __libc_start_main + 0x98 (0xeec825dc8598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 01:22:21 frame #26: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-18 01:22:21  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-18 01:22:21   ortho_grad = torch.addmm(ortho_grad, gram_update, ortho_grad, beta=a)
+2026-12-18 01:26:12 step=1000 train_seconds=218.39 train_failures=0 val_res@30=5.28e-02 val_res@60=1.12e-02 val_res@150=3.24e-03 val_res@300=6.38e-04 val_failed=0.0
+2026-12-18 01:30:02 step=2000 train_seconds=434.97 train_failures=0 val_res@30=2.21e-02 val_res@60=1.07e-02 val_res@150=9.32e-04 val_res@300=2.04e-04 val_failed=0.0
+2026-12-18 01:33:51 step=3000 train_seconds=651.78 train_failures=0 val_res@30=1.80e-02 val_res@60=6.72e-03 val_res@150=6.58e-04 val_res@300=2.97e-04 val_failed=0.0
+2026-12-18 01:37:41 step=4000 train_seconds=868.71 train_failures=0 val_res@30=2.13e-02 val_res@60=5.32e-03 val_res@150=7.25e-04 val_res@300=4.44e-05 val_failed=0.0
+2026-12-18 01:41:33 step=5000 train_seconds=1088.08 train_failures=0 val_res@30=1.94e-02 val_res@60=4.49e-03 val_res@150=4.22e-04 val_res@300=2.66e-05 val_failed=0.0
+2026-12-18 01:45:22 step=6000 train_seconds=1304.65 train_failures=0 val_res@30=2.40e-02 val_res@60=3.24e-03 val_res@150=4.30e-04 val_res@300=6.98e-06 val_failed=0.0
+2026-12-18 01:49:12 step=7000 train_seconds=1521.24 train_failures=0 val_res@30=1.87e-02 val_res@60=4.31e-03 val_res@150=5.03e-04 val_res@300=8.04e-06 val_failed=0.125
+2026-12-18 01:53:02 step=8000 train_seconds=1737.97 train_failures=0 val_res@30=2.18e-02 val_res@60=4.38e-03 val_res@150=2.06e-04 val_res@300=9.15e-06 val_failed=0.0
+2026-12-18 01:53:03 ##### INDEX 15 rc=0
+2026-12-18 01:53:03 ##### INDEX 16 (mem 10552MB, disk 29GB)
+2026-12-18 01:53:05 === runs/ablation/history3_s1
+2026-12-18 01:53:06 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:67: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-18 01:53:06 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-18 01:53:06 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xfb2c45613450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 01:53:06 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xfb2c45248b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 01:53:06 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xfb2c62576198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #3: <unknown function> + 0x1a4f110 (0xfb2c61e4f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #4: at::native::structured_addmm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::Tensor const&) + 0x17c (0xfb2c61e4f70c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #5: <unknown function> + 0x2b32a4c (0xfb2c62f32a4c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #6: at::_ops::addmm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0xec (0xfb2c6cc8d92c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #7: <unknown function> + 0xc838df0 (0xfb2c6cc38df0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #8: <unknown function> + 0xc838cec (0xfb2c6cc38cec in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #9: at::_ops::addmm::call(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0x150 (0xfb2c6cc65250 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 01:53:06 frame #10: <unknown function> + 0x20bef38 (0xfb2c70cbef38 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 01:53:06 frame #11: .venv/bin/python() [0x5026d4]
+2026-12-18 01:53:06 frame #12: _PyObject_MakeTpCall + 0x130 (0x4c2130 in .venv/bin/python)
+2026-12-18 01:53:06 frame #13: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 01:53:06 frame #14: .venv/bin/python() [0x4c6204]
+2026-12-18 01:53:06 frame #15: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-18 01:53:06 frame #16: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-18 01:53:06 frame #17: .venv/bin/python() [0x55c8d8]
+2026-12-18 01:53:06 frame #18: .venv/bin/python() [0x5024cc]
+2026-12-18 01:53:06 frame #19: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-18 01:53:06 frame #20: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 01:53:06 frame #21: .venv/bin/python() [0x689708]
+2026-12-18 01:53:06 frame #22: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-18 01:53:06 frame #23: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-18 01:53:06 frame #24: <unknown function> + 0x284c4 (0xfb2cf8b784c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 01:53:06 frame #25: __libc_start_main + 0x98 (0xfb2cf8b78598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 01:53:06 frame #26: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-18 01:53:06  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-18 01:53:06   ortho_grad = torch.addmm(ortho_grad, gram_update, ortho_grad, beta=a)
+2026-12-18 01:56:57 step=1000 train_seconds=217.51 train_failures=0 val_res@30=2.90e-02 val_res@60=7.05e-03 val_res@150=3.64e-04 val_res@300=4.87e-05 val_failed=0.0
+2026-12-18 02:00:48 step=2000 train_seconds=435.6 train_failures=0 val_res@30=3.34e-02 val_res@60=1.34e-02 val_res@150=1.64e-03 val_res@300=3.77e-04 val_failed=0.0
+2026-12-18 02:04:39 step=3000 train_seconds=654.14 train_failures=0 val_res@30=1.78e-02 val_res@60=8.87e-03 val_res@150=4.77e-04 val_res@300=5.11e-05 val_failed=0.0
+2026-12-18 02:08:29 step=4000 train_seconds=871.37 train_failures=0 val_res@30=2.57e-02 val_res@60=9.66e-03 val_res@150=2.32e-03 val_res@300=3.77e-04 val_failed=0.0
+2026-12-18 02:12:20 step=5000 train_seconds=1089.2 train_failures=0 val_res@30=1.70e-02 val_res@60=1.43e-02 val_res@150=8.05e-04 val_res@300=4.71e-05 val_failed=0.0
+2026-12-18 02:16:10 step=6000 train_seconds=1306.23 train_failures=0 val_res@30=2.29e-02 val_res@60=4.31e-03 val_res@150=1.62e-04 val_res@300=3.74e-06 val_failed=0.0
+2026-12-18 02:20:00 step=7000 train_seconds=1523.31 train_failures=0 val_res@30=1.76e-02 val_res@60=3.62e-03 val_res@150=6.83e-04 val_res@300=1.18e-05 val_failed=0.0
+2026-12-18 02:23:50 step=8000 train_seconds=1740.85 train_failures=0 val_res@30=1.97e-02 val_res@60=4.62e-03 val_res@150=2.70e-04 val_res@300=1.39e-05 val_failed=0.0
+2026-12-18 02:23:51 ##### INDEX 16 rc=0
+2026-12-18 02:23:51 ##### INDEX 17 (mem 10476MB, disk 29GB)
+2026-12-18 02:23:52 === runs/ablation/history3_s2
+2026-12-18 02:23:54 /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/optim/_muon.py:67: UserWarning: mkldnn_matmul failed, switching to BLAS gemm:mkldnn_matmul: mkldnn_matmul bf16 path needs a cpu with bf16 support
+2026-12-18 02:23:54 Exception raised from mkldnn_matmul at /__w/pytorch/pytorch/aten/src/ATen/native/mkldnn/Matmul.cpp:355 (most recent call first):
+2026-12-18 02:23:54 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0xe02cd3e13450 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 02:23:54 frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x7c (0xe02cd3a48b3c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+2026-12-18 02:23:54 frame #2: at::native::mkldnn_matmul(at::Tensor const&, at::Tensor const&, at::Tensor const&, float, float) + 0x9f8 (0xe02cf0d76198 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #3: <unknown function> + 0x1a4f110 (0xe02cf064f110 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #4: at::native::structured_addmm_out_cpu::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::Tensor const&) + 0x17c (0xe02cf064f70c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #5: <unknown function> + 0x2b32a4c (0xe02cf1732a4c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #6: at::_ops::addmm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0xec (0xe02cfb48d92c in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #7: <unknown function> + 0xc838df0 (0xe02cfb438df0 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #8: <unknown function> + 0xc838cec (0xe02cfb438cec in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #9: at::_ops::addmm::call(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&) + 0x150 (0xe02cfb465250 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+2026-12-18 02:23:54 frame #10: <unknown function> + 0x20bef38 (0xe02cff4bef38 in /home/ubuntu/projects/CS-GY-6953/Project 3/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+2026-12-18 02:23:54 frame #11: .venv/bin/python() [0x5026d4]
+2026-12-18 02:23:54 frame #12: _PyObject_MakeTpCall + 0x130 (0x4c2130 in .venv/bin/python)
+2026-12-18 02:23:54 frame #13: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 02:23:54 frame #14: .venv/bin/python() [0x4c6204]
+2026-12-18 02:23:54 frame #15: _PyEval_EvalFrameDefault + 0x3e38 (0x56492c in .venv/bin/python)
+2026-12-18 02:23:54 frame #16: PyEval_EvalCode + 0x130 (0x55f6e4 in .venv/bin/python)
+2026-12-18 02:23:54 frame #17: .venv/bin/python() [0x55c8d8]
+2026-12-18 02:23:54 frame #18: .venv/bin/python() [0x5024cc]
+2026-12-18 02:23:54 frame #19: PyObject_Vectorcall + 0x4c (0x4c2c2c in .venv/bin/python)
+2026-12-18 02:23:54 frame #20: _PyEval_EvalFrameDefault + 0x8a0 (0x561394 in .venv/bin/python)
+2026-12-18 02:23:54 frame #21: .venv/bin/python() [0x689708]
+2026-12-18 02:23:54 frame #22: Py_RunMain + 0x1d4 (0x688dc4 in .venv/bin/python)
+2026-12-18 02:23:54 frame #23: Py_BytesMain + 0x28 (0x688a88 in .venv/bin/python)
+2026-12-18 02:23:54 frame #24: <unknown function> + 0x284c4 (0xe02d873184c4 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 02:23:54 frame #25: __libc_start_main + 0x98 (0xe02d87318598 in /lib/aarch64-linux-gnu/libc.so.6)
+2026-12-18 02:23:54 frame #26: _start + 0x30 (0x5f24f0 in .venv/bin/python)
+2026-12-18 02:23:54  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/LinearAlgebra.cpp:1517.)
+2026-12-18 02:23:54   ortho_grad = torch.addmm(ortho_grad, gram_update, ortho_grad, beta=a)
+2026-12-18 02:27:46 step=1000 train_seconds=219.31 train_failures=0 val_res@30=2.68e-01 val_res@60=2.98e-02 val_res@150=3.14e-02 val_res@300=2.74e-02 val_failed=0.5
+2026-12-18 02:31:36 step=2000 train_seconds=436.47 train_failures=0 val_res@30=2.15e-02 val_res@60=9.23e-03 val_res@150=3.52e-03 val_res@300=3.60e-03 val_failed=0.0
+2026-12-18 02:35:26 step=3000 train_seconds=653.34 train_failures=0 val_res@30=2.61e-02 val_res@60=6.36e-03 val_res@150=5.52e-04 val_res@300=3.31e-05 val_failed=0.0
+2026-12-18 02:39:15 step=4000 train_seconds=870.51 train_failures=0 val_res@30=2.37e-02 val_res@60=3.86e-03 val_res@150=6.35e-04 val_res@300=3.25e-05 val_failed=0.0
+2026-12-18 02:43:09 step=5000 train_seconds=1090.83 train_failures=0 val_res@30=3.82e-02 val_res@60=9.88e-03 val_res@150=5.67e-04 val_res@300=3.51e-05 val_failed=0.0
+2026-12-18 02:46:59 step=6000 train_seconds=1308.01 train_failures=0 val_res@30=1.90e-02 val_res@60=4.52e-03 val_res@150=2.93e-04 val_res@300=3.90e-05 val_failed=0.0
+2026-12-18 02:50:48 step=7000 train_seconds=1524.93 train_failures=0 val_res@30=1.67e-02 val_res@60=4.04e-03 val_res@150=4.83e-04 val_res@300=1.64e-05 val_failed=0.0
+2026-12-18 02:54:38 step=8000 train_seconds=1741.82 train_failures=0 val_res@30=1.55e-02 val_res@60=4.07e-03 val_res@150=9.35e-04 val_res@300=2.75e-05 val_failed=0.0
+2026-12-18 02:54:39 ##### INDEX 17 rc=0
+2026-12-18 02:54:39 ##### QUEUE DONE
