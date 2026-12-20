@@ -92,6 +92,20 @@ def test_safeguard_contains_a_diverging_model():
     assert torch.isfinite(safe.energy).all() and (safe.energy[-1] <= safe.energy[0]).all()
 
 
+def test_carried_memory_continues_the_same_solve():
+    torch.manual_seed(0)
+    model = LearnedOptimizer(width=16, history=3)
+    torch.nn.init.normal_(model.direction_head[-1].weight, std=0.1)
+    torch.nn.init.normal_(model.scale_head[-1].weight, std=0.1)
+    whole = solve_learned(small(), model, 20)
+    first = solve_learned(small(), model, 8)
+    second = solve_learned(small(), model, 12, n=first.n, state=first.state)
+    assert torch.allclose(second.n, whole.n, rtol=0, atol=1e-12)
+    assert torch.allclose(second.state.log_scale, whole.state.log_scale)
+    fresh = solve_learned(small(), model, 12, n=first.n)
+    assert not torch.allclose(fresh.n, whole.n)
+
+
 def test_hybrid_trace_length_and_result():
     t = solve_hybrid(small(), LearnedOptimizer(width=16), 200, switch=10)
     assert t.residual.shape[0] == 201 and t.residual[-1].max() < 1e-4

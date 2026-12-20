@@ -13,6 +13,7 @@ class Trace:
     n: torch.Tensor          # (B, N, N, 3) final iterate
     residual: torch.Tensor   # (K+1, B)
     energy: torch.Tensor     # (K+1, B)
+    state: object = None     # learned solver only: its memory at the end, to carry into the next solve
 
 
 def _norm(g):
@@ -35,11 +36,11 @@ class _Recorder:
         self.r.append(grad_norm)
         self.e.append(energy)
 
-    def finish(self, n):
+    def finish(self, n, state=None):
         r, e = torch.stack(self.r), torch.stack(self.e)
         r = r / r[0]
         return Trace(n, torch.nan_to_num(r, nan=torch.inf, posinf=torch.inf),
-                     torch.nan_to_num(e, nan=torch.inf, posinf=torch.inf))
+                     torch.nan_to_num(e, nan=torch.inf, posinf=torch.inf), state)
 
 
 @torch.no_grad()
@@ -119,15 +120,17 @@ def solve_lbfgs(problem, iterations, memory=10, n=None):
 
 
 @torch.no_grad()
-def solve_learned(problem, model, iterations, max_step=None, safeguard=False, window=5, n=None):
+def solve_learned(problem, model, iterations, max_step=None, safeguard=False, window=5, n=None, state=None):
     """Run the learned optimizer.
 
+    state:     memory to start from (a previous Trace.state), as NeDO keeps it across time steps; None
+               starts fresh, with the initial step size. The final memory is returned as Trace.state.
     max_step:  cap on the global step scale (stability fix 1).
     safeguard: if the energy exceeds the maximum of the last `window` accepted energies, return to the
                last accepted iterate, take one plain gradient step, and reset the memory (fix 2).
     """
     n = problem.n0.clone() if n is None else n.clone()
-    state, rec = model.initial_state(n), _Recorder()
+    state, rec = (model.initial_state(n) if state is None else state), _Recorder()
     cap = None if max_step is None else float(torch.log(torch.tensor(max_step)))
     good_n = good_g = None
     recent = []
@@ -158,7 +161,7 @@ def solve_learned(problem, model, iterations, max_step=None, safeguard=False, wi
         if rejected is not None:
             step = torch.where(_v(rejected), -g / _v(problem.lipschitz()), step)
         n = n + step
-    return rec.finish(n)
+    return rec.finish(n, state)
 
 
 def solve_hybrid(problem, model, iterations, switch=30, **kwargs):

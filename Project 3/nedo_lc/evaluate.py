@@ -80,6 +80,9 @@ def evaluate(run_dirs, out, settings=("main",), batch=16, fixes=False, device=No
             for b in budgets:
                 add_row(solver, run, b, trace, 1000 * seconds / (K + 1))
 
+        solve_lbfgs(test, 3)                         # warm-up, so start-up costs are not timed
+        for model, _ in models.values():
+            solve_learned(test, model, 3)
         trace, sec = timed(lambda: solve_lbfgs(test, K), device)
         reference = trace.energy[-1]
         record("L-BFGS", "-", trace, sec)

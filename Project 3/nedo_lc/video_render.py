@@ -106,7 +106,7 @@ class Renderer:
         name = "Liquid crystal relaxing from a random start"
         text(c, name, X0, 62, 38, weight=cairo.FONT_WEIGHT_BOLD)
         text(c, f"Same start for every solver. Each one gets {d['budget']} iterations per time step "
-                f"and carries its own result forward.   Grid {d['grid']}x{d['grid']},  stiffness {d['kappa']:g}.",
+                f"and carries its own result{' and memory' if d.get('carry_memory') else ''} forward.   Grid {d['grid']}x{d['grid']},  stiffness {d['kappa']:g}.",
              X0, 104, 21, MUTED)
         for i, (title, sub) in enumerate(zip(d["titles"], d["subtitles"])):
             x, y = panel_xy(i)

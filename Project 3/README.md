@@ -62,9 +62,9 @@ python -m nedo_lc.video simulate --out results/videos/sims/main60.pt --budget 60
 python -m nedo_lc.video render --sim results/videos/sims/main60.pt --out results/videos/solvers_60_iterations.mp4
 ```
 
-The other two videos use `--budget 20`, and `--budget 60 --kappa 300`. The simulation files are about 75 MB each and are not committed.
+The other two videos use `--budget 20`, and `--budget 60 --kappa 300`. The simulation files are about 75 MB each and are not committed. By default the learned solvers start every time step with fresh memory; `--carry-memory` keeps their memory (past gradients, past updates and step size) from one time step to the next, as NeDO does. `--device cuda` runs the simulation on a GPU.
 
-**Colab:** open `notebooks/colab.ipynb`. **NYU Torch:** edit the account in `slurm/sweep.sbatch`, then submit it.
+**Colab:** open [`notebooks/colab.ipynb`](https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/blob/project3/Project%203/notebooks/colab.ipynb) (it clones the `project3` branch). It measures training speed by batch size, times the solvers on the GPU, runs the memory-carried videos and can retrain any experiment, saving to `MyDrive/nedo_lc`. **NYU Torch:** edit the account in `slurm/sweep.sbatch`, then submit it.
 
 ### Optional: start from NeDO's cloth weights
 
