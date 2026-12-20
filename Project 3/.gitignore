@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 slurm-logs/
 external/
+results/videos/sims/

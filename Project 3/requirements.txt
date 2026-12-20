@@ -2,3 +2,5 @@ torch>=2.9
 pyyaml
 matplotlib
 pytest
+opencv-python-headless    # videos only
+cairocffi                 # videos only

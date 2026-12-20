@@ -52,6 +52,18 @@ python -m nedo_lc.evaluate --runs runs/main/* --out results/limits --settings ma
 python -m nedo_lc.plots texture --run runs/main/base_s0 --out results/texture.png
 ```
 
+### Simulation videos
+
+`results/videos/` compares every solver side by side in a time-stepping simulation (96x96 grid, 120 time steps). Each solver gets the same number of iterations per step and carries its own state forward. The score is the share of each step's possible energy drop left undone, measured against an L-BFGS polish of that solver's own result, so it does not depend on the path a solver took.
+
+```bash
+git clone --depth 1 https://github.com/zhojyu/nedo external/nedo     # for the cloth-model panel
+python -m nedo_lc.video simulate --out results/videos/sims/main60.pt --budget 60   # about 20 min on 2 CPU cores
+python -m nedo_lc.video render --sim results/videos/sims/main60.pt --out results/videos/solvers_60_iterations.mp4
+```
+
+The other two videos use `--budget 20`, and `--budget 60 --kappa 300`. The simulation files are about 75 MB each and are not committed.
+
 **Colab:** open `notebooks/colab.ipynb`. **NYU Torch:** edit the account in `slurm/sweep.sbatch`, then submit it.
 
 ### Optional: start from NeDO's cloth weights
@@ -81,6 +93,7 @@ python -m nedo_lc.evaluate --runs runs/pilot/* --out results/pilot --fixes
 | `nedo_lc/evaluate.py` | Test-set scoring and baseline tuning |
 | `nedo_lc/sweep.py`, `configs/experiments.yaml` | The planned runs |
 | `nedo_lc/plots.py` | Figures |
+| `nedo_lc/video.py`, `nedo_lc/video_render.py` | Simulation videos |
 | `tests/` | Checks of the physics, solvers and training |
 
 Each run folder holds `config.yaml`, `log.jsonl` (validation during training) and `model.pt`. Each results folder holds `results.csv` and `curves.pt`.
