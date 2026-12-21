@@ -32,6 +32,15 @@ def planned_runs(experiment=None):
     return runs
 
 
+def last_line(log):
+    """The last line of a run's log. A progress line is cut down to the numbers worth watching."""
+    line = (log.read_text().strip().splitlines() or ["starting"])[-1]
+    if not line.startswith("step="):
+        return line[:300]
+    keep = ("step", "val_res@150", "val_failed", "rejected", "val_sim_undone", "val_sim_failed", "minutes_left")
+    return " ".join(part for part in line.split() if part.split("=")[0] in keep)
+
+
 def run_side_by_side(runs, a):
     """One process per run, at most a.jobs at a time. Each writes to <run>.log; progress is printed here."""
     everything = [(e, n) for e, n, _ in planned_runs()]
@@ -55,12 +64,11 @@ def run_side_by_side(runs, a):
                 if process.poll() is not None:
                     del active[key]
                     broken += [key] if process.returncode else []
-                    print(f"{'FAILED' if process.returncode else 'finished'} {key} (log: {log})", flush=True)
+                    print(f"{'FAILED' if process.returncode else 'finished'} {key} (log: {log})\n      {last_line(log)}", flush=True)
             if time.time() - printed > a.report_every and active:
                 printed = time.time()
                 for key, (_, log) in active.items():
-                    last = (log.read_text().strip().splitlines() or ["starting"])[-1]
-                    print(f"{time.strftime('%H:%M')} {key}: {last[:200]}", flush=True)
+                    print(f"{time.strftime('%H:%M')} {key}: {last_line(log)}", flush=True)
     finally:
         for process, _ in active.values():           # stopping the sweep stops its runs
             process.terminate()
