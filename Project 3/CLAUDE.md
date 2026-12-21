@@ -15,7 +15,7 @@
 - **What NeDO's training does (read from its code, 2026-12-20; `train.yaml`, `nedo/train/pool.py`, `runner.py`):** each training problem is a simulation of 1 to 128 time steps (a longer length unlocks every 5,000 steps, the newest six are in use, at most 2 slots each for 32, 64 and 128). An episode gets 10, 20 or 30 iterations per time step, fixed for the whole episode. The next time step starts from the network's own result, and the network's memory is kept until the episode ends. A random 8 of 12 episodes train at each step, for 500,000 steps, learning rate 1e-4 to 1e-7 (cosine), no gradient clipping. It throws away an episode whose shape is wrong when a time step ends, and skips updates with non-finite gradients; without these two checks one of our pilot runs destroyed its own weights. `main/base` instead trains on single solves from noise for 8,000 steps at 1e-3 with clipping. **S01 reproduces NeDO's version** (`horizons` in the config switches it on).
 - **What cannot match NeDO:** its cloth has momentum and is always pushed by a moving body. Our crystal only relaxes, so late time steps become nearly trivial. By time step 64 the gradient falls below 32-bit rounding error, which is why S01 does the physics in 64-bit.
 - **GPU timing (T01, L4):** per iteration, learned / L-BFGS / GD: 3.6 / 5.5 / 2.1 ms on a 32 grid, 6.6 / 5.3 / 2.1 on 64. On CPU it was 15 / 4 / 1.2. The learned solver beats L-BFGS in seconds on the small grid; tuned GD stays competitive in seconds.
-- **Files still only in Drive** (`MyDrive/nedo_lc`): the GPU `runs/`, `results/` CSVs and figures, and the two memory-carried MP4s.
+- **GPU files (from Drive, 2026-12-21):** S01 models in `runs/episodes` and `runs/nedo`; the 30 GPU retrainings in `runs/gpu/` (the S01 tables use *these* base and history3 models, not Yathin's CPU ones in `runs/main`); GPU scores in `results/gpu/`; memory-carried videos in `results/videos/*_carry.mp4`.
 - **Next:** see "Next steps" below. Laxman does them in Claude Code on his Mac.
 - **Git:** branch `project3` holds everything: code, Yathin's runs (`runs/`) and results, the videos and video code, and these context files (session 4 commits). The repository is public, so Colab clones it without a token. Claude on Laxman's Mac can push (`git push origin project3`); Colab only sees what is pushed.
 
@@ -25,7 +25,7 @@ Laxman wants the execution as strong as possible, with something substantial to 
 
 1. **S01 is finished** (2026-12-21; `results/gpu/s01_tables.txt`, verdicts in `strategies.md`). NeDO's full recipe (`nedo/nedo_full`) is the best learned model and met its bar in all three seeds; it beats L-BFGS in simulations only at stiffness 10 with 20 iterations per step.
 2. **VST-carry** (last cell of notebook section 6): low priority, because the S01 scoring already shows base failing at stiffness 300 with memory carried.
-3. **Bring the Drive files into the repo:** `results/`, `runs/episodes`, `runs/nedo` and `videos/*.mp4` from `MyDrive/nedo_lc`; GPU results go in `results/gpu/` so Yathin's CPU results stay.
+3. **Bring the Drive files into the repo:** done 2026-12-21.
 4. **Next idea (S02), not started:** a driven simulation, with an electric field that switches direction over time, as in an LCD pixel. It is our counterpart to the moving body that keeps pushing NeDO's cloth.
 5. **Report**, due 2026-12-22 23:59 ET. Then merge `project3` into `main`.
 

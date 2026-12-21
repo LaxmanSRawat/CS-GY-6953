@@ -1,0 +1,9 @@
+=== /content/drive/MyDrive/nedo_lc/runs/episodes/timestep_s0
+step=1000 train_seconds=18.25 train_failures=0 val_res@30=2.79e-02 val_res@60=1.41e-02 val_res@150=8.53e-03 val_res@300=1.15e-02 val_failed=0.0 rejected=19 val_sim_undone=0.8623682617503936 val_sim_failed=0.0 minutes_left=2
+step=2000 train_seconds=36.49 train_failures=0 val_res@30=1.84e-01 val_res@60=1.02e-01 val_res@150=7.85e-02 val_res@300=7.80e-02 val_failed=0.375 rejected=19 val_sim_undone=inf val_sim_failed=0.75 minutes_left=2
+step=3000 train_seconds=54.01 train_failures=0 val_res@30=3.99e-02 val_res@60=7.69e-03 val_res@150=1.80e-03 val_res@300=9.53e-04 val_failed=0.0 rejected=19 val_sim_undone=0.015485337380429958 val_sim_failed=0.0 minutes_left=2
+step=4000 train_seconds=71.49 train_failures=0 val_res@30=4.08e-02 val_res@60=9.55e-03 val_res@150=5.90e-04 val_res@300=1.93e-04 val_failed=0.0 rejected=19 val_sim_undone=0.029408545640981155 val_sim_failed=0.0 minutes_left=1
+step=5000 train_seconds=89.2 train_failures=0 val_res@30=2.70e-02 val_res@60=5.68e-03 val_res@150=4.11e-04 val_res@300=2.53e-05 val_failed=0.0 rejected=20 val_sim_undone=0.015642235869485804 val_sim_failed=0.0 minutes_left=1
+step=6000 train_seconds=107.29 train_failures=0 val_res@30=2.81e-02 val_res@60=6.40e-03 val_res@150=3.28e-04 val_res@300=1.46e-05 val_failed=0.0 rejected=20 val_sim_undone=0.0028160576841963457 val_sim_failed=0.0 minutes_left=1
+step=7000 train_seconds=124.8 train_failures=0 val_res@30=3.94e-02 val_res@60=4.00e-03 val_res@150=1.05e-03 val_res@300=2.32e-05 val_failed=0.0 rejected=20 val_sim_undone=0.0013193020021526364 val_sim_failed=0.0 minutes_left=0
+step=8000 train_seconds=142.3 train_failures=0 val_res@30=3.26e-02 val_res@60=4.07e-03 val_res@150=6.36e-04 val_res@300=5.09e-05 val_failed=0.0 rejected=20 val_sim_undone=0.0008093326238726451 val_sim_failed=0.0 minutes_left=0

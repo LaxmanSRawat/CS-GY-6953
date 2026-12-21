@@ -1,0 +1,100 @@
+=== /content/drive/MyDrive/nedo_lc/runs/nedo/single_long_s2
+step=10000 train_seconds=261.76 train_failures=0 val_res@30=4.35e-02 val_res@60=9.43e-03 val_res@150=2.95e-03 val_res@300=7.59e-02 val_failed=0.25 rejected=12 val_sim_undone=inf val_sim_failed=0.75 minutes_left=214
+step=20000 train_seconds=523.07 train_failures=0 val_res@30=1.85e-02 val_res@60=4.21e-03 val_res@150=1.36e-03 val_res@300=2.80e-05 val_failed=0.0 rejected=12 val_sim_undone=0.16183394625180889 val_sim_failed=0.0 minutes_left=209
+step=30000 train_seconds=785.43 train_failures=0 val_res@30=2.52e-02 val_res@60=1.61e-02 val_res@150=1.92e-03 val_res@300=2.03e-04 val_failed=0.0 rejected=12 val_sim_undone=0.7732947908558472 val_sim_failed=0.5 minutes_left=205
+step=40000 train_seconds=1050.77 train_failures=0 val_res@30=2.09e-02 val_res@60=6.23e-03 val_res@150=2.26e-04 val_res@300=8.04e-06 val_failed=0.0 rejected=12 val_sim_undone=0.009702762700659605 val_sim_failed=0.0 minutes_left=201
+step=50000 train_seconds=1315.66 train_failures=0 val_res@30=2.61e-02 val_res@60=4.46e-03 val_res@150=3.39e-04 val_res@300=1.40e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0034006031038802563 val_sim_failed=0.0 minutes_left=197
+step=60000 train_seconds=1579.01 train_failures=0 val_res@30=2.01e-02 val_res@60=5.41e-03 val_res@150=1.88e-04 val_res@300=5.02e-06 val_failed=0.0 rejected=12 val_sim_undone=0.003253008710997803 val_sim_failed=0.0 minutes_left=193
+step=70000 train_seconds=1844.45 train_failures=0 val_res@30=2.28e-02 val_res@60=7.99e-03 val_res@150=2.44e-04 val_res@300=1.08e-05 val_failed=0.0 rejected=12 val_sim_undone=0.003486156107922691 val_sim_failed=0.0 minutes_left=189
+step=80000 train_seconds=2109.84 train_failures=0 val_res@30=1.89e-02 val_res@60=4.71e-03 val_res@150=3.01e-04 val_res@300=1.15e-05 val_failed=0.0 rejected=12 val_sim_undone=0.004180210136254236 val_sim_failed=0.0 minutes_left=185
+step=90000 train_seconds=2375.76 train_failures=0 val_res@30=2.47e-02 val_res@60=5.36e-03 val_res@150=3.41e-04 val_res@300=3.88e-05 val_failed=0.0 rejected=12 val_sim_undone=0.005721678568728295 val_sim_failed=0.0 minutes_left=180
+step=100000 train_seconds=2639.28 train_failures=0 val_res@30=2.91e-02 val_res@60=8.12e-03 val_res@150=4.71e-04 val_res@300=1.54e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0013427363291306901 val_sim_failed=0.0 minutes_left=176
+step=110000 train_seconds=2904.75 train_failures=0 val_res@30=1.99e-02 val_res@60=4.16e-03 val_res@150=3.32e-04 val_res@300=9.08e-06 val_failed=0.0 rejected=12 val_sim_undone=0.004238584254465316 val_sim_failed=0.0 minutes_left=172
+step=120000 train_seconds=3167.95 train_failures=0 val_res@30=2.07e-02 val_res@60=4.13e-03 val_res@150=3.82e-04 val_res@300=7.29e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0032962122799566813 val_sim_failed=0.0 minutes_left=167
+step=130000 train_seconds=3431.89 train_failures=0 val_res@30=2.61e-02 val_res@60=3.07e-03 val_res@150=2.60e-04 val_res@300=4.06e-06 val_failed=0.0 rejected=12 val_sim_undone=0.025889628052538232 val_sim_failed=0.0 minutes_left=163
+step=140000 train_seconds=3694.96 train_failures=0 val_res@30=2.03e-02 val_res@60=5.29e-03 val_res@150=1.13e-03 val_res@300=6.68e-05 val_failed=0.0 rejected=12 val_sim_undone=0.011515054007643277 val_sim_failed=0.0 minutes_left=158
+step=150000 train_seconds=3960.03 train_failures=0 val_res@30=1.99e-02 val_res@60=4.73e-03 val_res@150=3.92e-04 val_res@300=2.72e-05 val_failed=0.0 rejected=12 val_sim_undone=0.002175598373448625 val_sim_failed=0.0 minutes_left=154
+step=160000 train_seconds=4224.84 train_failures=0 val_res@30=2.46e-02 val_res@60=3.24e-03 val_res@150=5.67e-04 val_res@300=1.48e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0038694458050779583 val_sim_failed=0.0 minutes_left=150
+step=170000 train_seconds=4487.66 train_failures=0 val_res@30=2.03e-02 val_res@60=4.07e-03 val_res@150=5.30e-04 val_res@300=5.47e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0015952888179786003 val_sim_failed=0.0 minutes_left=145
+step=180000 train_seconds=4752.09 train_failures=0 val_res@30=2.66e-02 val_res@60=5.57e-03 val_res@150=3.08e-04 val_res@300=7.69e-06 val_failed=0.0 rejected=12 val_sim_undone=0.002573781626323202 val_sim_failed=0.0 minutes_left=141
+step=190000 train_seconds=5016.51 train_failures=0 val_res@30=2.95e-02 val_res@60=5.89e-03 val_res@150=7.03e-04 val_res@300=5.17e-05 val_failed=0.0 rejected=12 val_sim_undone=0.004797920892389446 val_sim_failed=0.0 minutes_left=136
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/repo/Project 3/nedo_lc/sweep.py", line 102, in <module>
+    main()
+    ~~~~^^
+  File "/content/repo/Project 3/nedo_lc/sweep.py", line 98, in main
+    train(cfg, out, a.device)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/content/repo/Project 3/nedo_lc/train.py", line 270, in train
+    update, state = model(g, state)
+                    ~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/repo/Project 3/nedo_lc/model.py", line 129, in forward
+    hidden = block(hidden)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/repo/Project 3/nedo_lc/model.py", line 72, in forward
+    return x + self.mlp(self.norm2(x))
+                        ~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/normalization.py", line 228, in forward
+    return F.layer_norm(
+           ~~~~~~~~~~~~^
+        input, self.normalized_shape, self.weight, self.bias, self.eps
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py", line 2993, in layer_norm
+    return torch.layer_norm(
+           ~~~~~~~~~~~~~~~~^
+        input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt
+=== /content/drive/MyDrive/nedo_lc/runs/nedo/single_long_s2
+resumed at step 190000
+step=200000 train_seconds=5281.15 train_failures=0 val_res@30=1.83e-02 val_res@60=4.70e-03 val_res@150=2.60e-04 val_res@300=4.69e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0013563160964994187 val_sim_failed=0.0 minutes_left=132
+step=210000 train_seconds=5544.45 train_failures=0 val_res@30=2.16e-02 val_res@60=3.09e-03 val_res@150=1.76e-04 val_res@300=5.52e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0018864227637420672 val_sim_failed=0.0 minutes_left=128
+step=220000 train_seconds=5809.4 train_failures=0 val_res@30=1.99e-02 val_res@60=4.19e-03 val_res@150=1.10e-03 val_res@300=3.75e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0016889289505752872 val_sim_failed=0.0 minutes_left=123
+step=230000 train_seconds=6073.16 train_failures=0 val_res@30=2.26e-02 val_res@60=4.16e-03 val_res@150=3.35e-04 val_res@300=8.99e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0015025729716339838 val_sim_failed=0.0 minutes_left=119
+step=240000 train_seconds=6338.12 train_failures=0 val_res@30=2.13e-02 val_res@60=2.65e-03 val_res@150=2.10e-04 val_res@300=5.39e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0028386731639061594 val_sim_failed=0.0 minutes_left=114
+step=250000 train_seconds=6603.11 train_failures=0 val_res@30=2.35e-02 val_res@60=4.46e-03 val_res@150=9.07e-04 val_res@300=5.63e-04 val_failed=0.0 rejected=12 val_sim_undone=0.014176945497207393 val_sim_failed=0.0 minutes_left=110
+step=260000 train_seconds=6867.39 train_failures=0 val_res@30=1.97e-02 val_res@60=4.45e-03 val_res@150=4.65e-04 val_res@300=4.51e-04 val_failed=0.0 rejected=12 val_sim_undone=0.003930722382056828 val_sim_failed=0.0 minutes_left=106
+step=270000 train_seconds=7132.18 train_failures=0 val_res@30=2.72e-02 val_res@60=4.10e-03 val_res@150=1.56e-04 val_res@300=4.76e-06 val_failed=0.0 rejected=12 val_sim_undone=0.005335926919325133 val_sim_failed=0.0 minutes_left=101
+step=280000 train_seconds=7396.56 train_failures=0 val_res@30=2.75e-02 val_res@60=5.49e-03 val_res@150=1.82e-04 val_res@300=6.09e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0021228241343633778 val_sim_failed=0.0 minutes_left=97
+step=290000 train_seconds=7660.94 train_failures=0 val_res@30=1.94e-02 val_res@60=5.01e-03 val_res@150=2.63e-04 val_res@300=7.67e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0025985361753974997 val_sim_failed=0.0 minutes_left=92
+step=300000 train_seconds=7924.04 train_failures=0 val_res@30=2.03e-02 val_res@60=6.09e-03 val_res@150=3.17e-04 val_res@300=1.49e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0024891814375321043 val_sim_failed=0.0 minutes_left=88
+step=310000 train_seconds=8187.67 train_failures=0 val_res@30=2.10e-02 val_res@60=5.13e-03 val_res@150=2.08e-04 val_res@300=9.14e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0020255399738856694 val_sim_failed=0.0 minutes_left=84
+step=320000 train_seconds=8451.84 train_failures=0 val_res@30=2.43e-02 val_res@60=3.20e-03 val_res@150=2.14e-03 val_res@300=3.38e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0033834244959548322 val_sim_failed=0.0 minutes_left=79
+step=330000 train_seconds=8714.79 train_failures=0 val_res@30=2.02e-02 val_res@60=4.29e-03 val_res@150=3.11e-04 val_res@300=1.37e-05 val_failed=0.0 rejected=12 val_sim_undone=0.003193232735930675 val_sim_failed=0.0 minutes_left=75
+step=340000 train_seconds=8979.29 train_failures=0 val_res@30=1.98e-02 val_res@60=6.58e-03 val_res@150=2.30e-04 val_res@300=6.27e-06 val_failed=0.0 rejected=12 val_sim_undone=0.002251169867525005 val_sim_failed=0.0 minutes_left=70
+step=350000 train_seconds=9244.76 train_failures=0 val_res@30=2.20e-02 val_res@60=3.96e-03 val_res@150=4.28e-04 val_res@300=2.21e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0018469759445162207 val_sim_failed=0.0 minutes_left=66
+step=360000 train_seconds=9508.92 train_failures=0 val_res@30=2.24e-02 val_res@60=3.96e-03 val_res@150=1.97e-04 val_res@300=7.53e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0020471326678794775 val_sim_failed=0.0 minutes_left=62
+step=370000 train_seconds=9773.74 train_failures=0 val_res@30=2.06e-02 val_res@60=3.97e-03 val_res@150=2.17e-04 val_res@300=4.79e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0016545594349447754 val_sim_failed=0.0 minutes_left=57
+step=380000 train_seconds=10038.14 train_failures=0 val_res@30=2.21e-02 val_res@60=4.60e-03 val_res@150=3.68e-04 val_res@300=1.58e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0022828479627779587 val_sim_failed=0.0 minutes_left=53
+step=390000 train_seconds=10303.01 train_failures=0 val_res@30=1.97e-02 val_res@60=3.21e-03 val_res@150=3.30e-04 val_res@300=8.94e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0016761219160707972 val_sim_failed=0.0 minutes_left=48
+step=400000 train_seconds=10566.91 train_failures=0 val_res@30=1.83e-02 val_res@60=4.39e-03 val_res@150=2.25e-04 val_res@300=6.78e-06 val_failed=0.0 rejected=12 val_sim_undone=0.001980772863935517 val_sim_failed=0.0 minutes_left=44
+step=410000 train_seconds=10830.86 train_failures=0 val_res@30=1.85e-02 val_res@60=4.02e-03 val_res@150=2.07e-04 val_res@300=5.80e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0019681921942111954 val_sim_failed=0.0 minutes_left=40
+step=420000 train_seconds=11095.69 train_failures=0 val_res@30=2.01e-02 val_res@60=3.21e-03 val_res@150=2.05e-04 val_res@300=1.22e-05 val_failed=0.0 rejected=12 val_sim_undone=0.0012015867054152474 val_sim_failed=0.0 minutes_left=35
+step=430000 train_seconds=11358.64 train_failures=0 val_res@30=2.12e-02 val_res@60=3.98e-03 val_res@150=1.60e-04 val_res@300=1.09e-05 val_failed=0.0 rejected=12 val_sim_undone=0.002869038764840455 val_sim_failed=0.0 minutes_left=31
+step=440000 train_seconds=11623.47 train_failures=0 val_res@30=1.88e-02 val_res@60=4.18e-03 val_res@150=1.40e-04 val_res@300=3.78e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0013365522883598713 val_sim_failed=0.0 minutes_left=26
+step=450000 train_seconds=11887.15 train_failures=0 val_res@30=1.94e-02 val_res@60=3.50e-03 val_res@150=2.00e-04 val_res@300=7.17e-06 val_failed=0.0 rejected=12 val_sim_undone=0.001555833741826163 val_sim_failed=0.0 minutes_left=22
+step=460000 train_seconds=12152.36 train_failures=0 val_res@30=1.74e-02 val_res@60=3.40e-03 val_res@150=1.78e-04 val_res@300=6.00e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0015378703605054703 val_sim_failed=0.0 minutes_left=18
+step=470000 train_seconds=12416.49 train_failures=0 val_res@30=2.58e-02 val_res@60=4.31e-03 val_res@150=2.44e-04 val_res@300=7.15e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0018609129382230237 val_sim_failed=0.0 minutes_left=13
+step=480000 train_seconds=12681.41 train_failures=0 val_res@30=1.91e-02 val_res@60=4.82e-03 val_res@150=1.77e-04 val_res@300=3.53e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0014537315069680522 val_sim_failed=0.0 minutes_left=9
+step=490000 train_seconds=12918.6 train_failures=0 val_res@30=2.12e-02 val_res@60=3.61e-03 val_res@150=3.36e-04 val_res@300=9.03e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0015972154374460407 val_sim_failed=0.0 minutes_left=4
+step=500000 train_seconds=13113.51 train_failures=0 val_res@30=2.01e-02 val_res@60=4.27e-03 val_res@150=2.26e-04 val_res@300=4.42e-06 val_failed=0.0 rejected=12 val_sim_undone=0.0015716691324584198 val_sim_failed=0.0 minutes_left=0
