@@ -19,14 +19,14 @@
 - **Next:** see "Next steps" below. Laxman does them in Claude Code on his Mac.
 - **Git:** branch `project3` holds everything: code, Yathin's runs (`runs/`) and results, the videos and video code, and these context files (session 4 commits). The repository is public, so Colab clones it without a token. Claude on Laxman's Mac can push (`git push origin project3`); Colab only sees what is pushed.
 
-## Next steps (updated 2026-12-20, in order)
+## Next steps (updated 2026-12-21, in order)
 
 Laxman wants the execution as strong as possible, with something substantial to show the professor, and wants S01 done.
 
 1. **S01 is finished** (2026-12-21; `results/gpu/s01_tables.txt`, verdicts in `strategies.md`). NeDO's full recipe (`nedo/nedo_full`) is the best learned model and met its bar in all three seeds; it beats L-BFGS in simulations only at stiffness 10 with 20 iterations per step.
 2. **VST-carry** (last cell of notebook section 6): low priority, because the S01 scoring already shows base failing at stiffness 300 with memory carried.
 3. **Bring the Drive files into the repo:** done 2026-12-21.
-4. **Next idea (S02), not started:** a driven simulation, with an electric field that switches direction over time, as in an LCD pixel. It is our counterpart to the moving body that keeps pushing NeDO's cloth.
+4. **S02a, scoring in progress (2026-12-21, on Laxman's Mac):** a display whose pixels keep switching their electric field, so the crystal never settles. It is our counterpart to the moving body that keeps pushing NeDO's cloth. The S01 models are tested without retraining; bars are in `strategies.md`, results will be in `results/field/`. If it misses, S02b retrains with the field on (Colab).
 5. **Report**, due 2026-12-22 23:59 ET. Then merge `project3` into `main`.
 
 Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/blob/project3/Project%203/notebooks/colab.ipynb`. Colab Pro had 60 compute units before the 2026-12-20 run; when they run out, move to NYU HPC (`cs_gy_6923-2026fa`, see `Project 2/hpc/`).
@@ -43,7 +43,7 @@ Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/bl
 
 ## Code layout and commands
 
-All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 36 tests in about 10 seconds.
+All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 39 tests in about 10 seconds.
 
 - `nedo_lc/problem.py`: the energy (nematic `(|a|^4 + |b|^4 - 2(a.b)^2)/4` per neighbour pair, or polar `|a-b|^2/2`), `fixed_problem(split, ...)` and the seed ranges.
 - `nedo_lc/model.py`: the network (113,574 parameters), options `history` (past gradients and updates) and `scale_mode` (`global`, `per_node`, `fixed`); `load_nedo_cloth_weights` loads NeDO's released cloth checkpoint.
@@ -51,7 +51,7 @@ All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `pytho
 - `nedo_lc/train.py`: self-supervised training (loss = energy after one update). `python -m nedo_lc.train --config configs/base.yaml --out runs/x/name_s0 --set key=value`. `Pool` holds single solves; `EpisodePool` holds NeDO's simulations and is used when `horizons` is set. `ckpt_every` saves a resume point.
 - `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 42 planned runs. `--list`, `--experiment NAME`, `--index I`, `--jobs N` (N runs side by side on one GPU, one log each). Finished runs are skipped.
 - `nedo_lc/evaluate.py`: test scoring. `--runs ... --out results/x [--fixes] [--settings main soft stiff_x10 order_x10 grid64 grid128]`.
-- `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 --split val|test`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
+- `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 f10 f30 --split val|test --safeguard`). The `f` settings have the switching pixels (`display_field` in `problem.py`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
 - `nedo_lc/plots.py`: `convergence`, `training`, `texture` figures.
 - `nedo_lc/video.py` + `nedo_lc/video_render.py`: the simulation videos (`simulate`, then `render`). Needs `external/nedo` (clone of NeDO) for the cloth-model panel, `opencv-python-headless`, `cairocffi` and ffmpeg. Simulation files are about 75 MB and are not committed (`results/videos/sims/` is ignored).
 - `slurm/sweep.sbatch` (NYU Torch array job, account not yet set), `slurm/vps_queue.sh` (Yathin's sequential CPU queue), `notebooks/colab.ipynb` (quick and full modes).
