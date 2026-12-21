@@ -5,7 +5,7 @@ import torch
 from nedo_lc import plots
 from nedo_lc.evaluate import evaluate
 from nedo_lc.model import SCALE_MODES, LearnedOptimizer, neighbor_mean
-from nedo_lc.problem import ENERGIES, Problem, fixed_problem, random_field
+from nedo_lc.problem import display_field, ENERGIES, Problem, fixed_problem, random_field
 from nedo_lc.rollout import rollout, score, tune_gd_in_simulation
 from nedo_lc.solvers import solve_gd, solve_hybrid, solve_lbfgs, solve_learned
 from nedo_lc.train import EpisodePool, load_config, train
@@ -226,7 +226,7 @@ def test_rollout_marks_only_the_diverging_problem():
 
 
 def test_simulation_scores_are_written(tmp_path, monkeypatch):
-    monkeypatch.setitem(__import__("nedo_lc.rollout", fromlist=["x"]).SETTINGS, "k10", (12, 10.0, 1.0))
+    monkeypatch.setitem(__import__("nedo_lc.rollout", fromlist=["x"]).SETTINGS, "k10", (12, 10.0, 1.0, 0.0))
     train(load_config(None, EPISODES + ["steps=6"]), tmp_path / "a" / "x_s0", "cpu", quiet=True)
     rows = score([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val", batch=2, steps=6, device="cpu",
                  safeguard=True)
@@ -262,3 +262,49 @@ def test_tuned_gd_survives_the_simulation():
     hp = tune_gd_in_simulation(10, 12, 30.0, 1.0, steps=8)
     r = rollout(fixed_problem("test", 2, 12, 30.0, 1.0), lambda p, st: solve_gd(p, 10, **hp), 8, carry=False, score_every=4)
     assert not r["failed"].any()
+
+
+def test_field_energy_is_zero_along_the_field_and_head_tail_symmetric():
+    p = small()
+    e = torch.zeros(p.batch, 1, 1, 3, dtype=torch.float64)
+    e[..., 0] = 2.0
+    with_field = Problem(p.n0, p.kappa, p.beta, p.kind, e.expand_as(p.n0))
+    extra = lambda n: with_field.energy(n) - p.energy(n)
+    along = torch.zeros_like(p.n0)
+    along[..., 0] = 1.0
+    across = along.roll(1, -1)
+    nodes = p.n0.shape[1] * p.n0.shape[2]
+    assert torch.allclose(extra(along), torch.zeros_like(p.kappa), atol=1e-9)
+    assert torch.allclose(extra(across), p.kappa * 2.0 * nodes)          # |e|^2 / 2 per node
+    assert torch.allclose(extra(-p.n0), extra(p.n0))
+    assert (extra(p.n0) >= 0).all()
+
+
+def test_display_field_switches_and_is_reproducible():
+    f = display_field("val", 2, 32, 0.05, pixel=16, hold=5)
+    assert torch.equal(f(3), display_field("val", 2, 32, 0.05, pixel=16, hold=5)(3))
+    assert not torch.equal(f(3), display_field("test", 2, 32, 0.05, pixel=16, hold=5)(3))
+    assert f(1).shape == (2, 32, 32, 3)
+    assert torch.allclose(f(4).square().sum(-1), torch.tensor(0.05, dtype=torch.float64))
+    assert (f(1)[:, :16, :16] == f(1)[:, :1, :1]).all()                  # one direction per pixel
+    pixel = [f(s)[0, 0, 0] for s in range(1, 12)]
+    changes = [s for s in range(10) if not torch.allclose(pixel[s], pixel[s + 1])]
+    assert len(changes) == 2 and changes[1] - changes[0] == 5            # every `hold` steps
+    cos = (pixel[changes[0]] @ pixel[changes[0] + 1] / 0.05).item()
+    assert cos == pytest.approx(0.5)                                     # by 60 degrees
+
+
+def test_field_keeps_the_crystal_moving():
+    start = small()
+    f = display_field("val", start.batch, start.n0.shape[1], 0.05, pixel=6)
+    moved = {}
+    for name, field in (("still", None), ("driven", f)):
+        seen = []
+
+        def solve(p, st):
+            t = solve_lbfgs(p, 60, state=st)
+            seen.append((t.n - p.n0).square().mean().item())
+            return t
+        assert not rollout(start, solve, 20, score_every=30, field=field)["failed"].any()
+        moved[name] = sum(seen[-5:])
+    assert moved["driven"] > 5 * moved["still"]

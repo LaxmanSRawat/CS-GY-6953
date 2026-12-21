@@ -14,7 +14,15 @@ E_elastic is a sum over neighbouring pairs (i, j):
   "polar":   |n_i - n_j|^2 / 2
              Ordinary arrows (also the exchange energy of a magnet). Simpler; used as a control.
 For unit vectors at a small angle t, both reduce to t^2 / 2.
+
+An optional electric field e (a vector at every node) adds
+
+    kappa * 1/2 sum_i ( |e_i|^2 |n_i|^2 - (n_i . e_i)^2 )
+
+which is zero when n_i lies along e_i and never negative; n and -n still count as the same state. |e|^2 is
+the field strength, and 1 / |e| is roughly the width, in nodes, of the wall between two field directions.
 """
+import math
 from dataclasses import dataclass
 
 import torch
@@ -28,6 +36,7 @@ class Problem:
     kappa: torch.Tensor   # (B,)
     beta: torch.Tensor    # (B,)
     kind: str = "nematic"
+    field: torch.Tensor = None   # (B, N, N, 3) electric field, or None
 
     def __post_init__(self):
         if self.kind not in ENERGIES:
@@ -39,7 +48,8 @@ class Problem:
 
     def to(self, *args, **kwargs):
         return Problem(self.n0.to(*args, **kwargs), self.kappa.to(*args, **kwargs),
-                       self.beta.to(*args, **kwargs), self.kind)
+                       self.beta.to(*args, **kwargs), self.kind,
+                       None if self.field is None else self.field.to(*args, **kwargs))
 
     def energy(self, n):
         """Total objective G for each problem in the batch, shape (B,)."""
@@ -54,7 +64,11 @@ class Problem:
                    + pair(n[:, :, 1:], n[:, :, :-1], sq[:, :, 1:], sq[:, :, :-1]))
         order = ((sq - 1) ** 2).sum((1, 2)) / 4
         inertia = ((n - self.n0) ** 2).sum((1, 2, 3)) / 2
-        return inertia + self.kappa * (elastic + self.beta * order)
+        total = elastic + self.beta * order
+        if self.field is not None:
+            along = (n * self.field).sum(-1)
+            total = total + (self.field.square().sum(-1) * sq - along.square()).sum((1, 2)) / 2
+        return inertia + self.kappa * total
 
     def value_and_grad(self, n):
         with torch.enable_grad():
@@ -65,7 +79,8 @@ class Problem:
 
     def lipschitz(self):
         """Rough curvature bound, used only to give gradient descent a sensible step unit."""
-        return 1 + self.kappa * (8 + 2 * self.beta)
+        field = 0 if self.field is None else self.field.square().sum(-1).amax((1, 2))
+        return 1 + self.kappa * (8 + 2 * self.beta + field)
 
 
 def random_field(batch, size, generator, device="cpu", dtype=torch.float32):
@@ -89,3 +104,29 @@ def fixed_problem(split, batch, size, kappa, beta, kind="nematic", dtype=torch.f
     n0 = random_field(batch, size, g, dtype=dtype)
     return Problem(n0, torch.full((batch,), float(kappa), dtype=dtype),
                    torch.full((batch,), float(beta), dtype=dtype), kind)
+
+
+def display_field(split, batch, size, strength, pixel=16, turn=60.0, hold=5, dtype=torch.float64, device="cpu"):
+    """The electric field of a small display whose pixels keep switching: our counterpart to the moving
+    body that keeps pushing NeDO's cloth.
+
+    Returns field(s) for time step s = 1, 2, ..., shape (B, size, size, 3), squared length `strength`.
+    Pixels are `pixel` nodes wide. Each one turns its field by `turn` degrees every `hold` time steps, with
+    its own starting angle, sense of rotation and timing, so some pixels switch at every time step and walls
+    keep forming between neighbours. The fields of one simulation share a random plane. The seeds are kept
+    away from the ones the random starts use."""
+    g = torch.Generator().manual_seed(SPLIT_SEED[split] + 500_000 + size)
+    u, v = torch.randn(2, batch, 1, 1, 3, generator=g, dtype=dtype)
+    u = u / u.norm(dim=-1, keepdim=True)
+    v = v - (v * u).sum(-1, keepdim=True) * u
+    v = v / v.norm(dim=-1, keepdim=True)
+    u, v = (math.sqrt(strength) * x.to(device) for x in (u, v))
+    count = -(-size // pixel)
+    first, sense, delay = (torch.randint(k, (batch, count, count), generator=g).to(device) for k in (360, 2, hold))
+
+    def field(s):
+        turns = (s - 1 + delay) // hold * (2 * sense - 1)
+        angle = torch.deg2rad((first + turn * turns).to(dtype))
+        angle = angle.repeat_interleave(pixel, 1).repeat_interleave(pixel, 2)[:, :size, :size, None]
+        return angle.cos() * u + angle.sin() * v
+    return field

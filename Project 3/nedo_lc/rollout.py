@@ -6,7 +6,7 @@ Every solver runs its own simulation from the same random starts, with the same 
 time step. Two scores per time step, both independent of the path a solver took:
 
     undone     share of the step's possible energy drop left undone. The best reachable energy comes from
-               L-BFGS polishing the solver's own result. 0 = solved, 1 = no progress, above 1 = worse.
+               L-BFGS polishing the solver's own result (150 iterations, or 500 with a field, where 150 falls short). 0 = solved, 1 = no progress, above 1 = worse.
     residual   gradient norm after the step's last iteration, relative to the step's first.
 
 Classical solvers run twice, with their memory carried from one time step to the next and with it reset, so
@@ -22,24 +22,28 @@ from pathlib import Path
 import torch
 
 from .model import load_model
-from .problem import Problem, fixed_problem
+from .problem import Problem, display_field, fixed_problem
 from .solvers import GD_MOMENTA, GD_STEPS, solve_gd, solve_lbfgs, solve_learned
 
-SETTINGS = {"k10": (64, 10.0, 1.0), "k30": (64, 30.0, 1.0), "k300": (64, 300.0, 1.0)}   # grid, kappa, beta
+# grid, kappa, beta, field strength. The f settings have an electric field whose pixels keep switching, so the
+# crystal never settles; 0.05 makes the walls between pixels about 4 nodes wide.
+SETTINGS = {"k10": (64, 10.0, 1.0, 0.0), "k30": (64, 30.0, 1.0, 0.0), "k300": (64, 300.0, 1.0, 0.0),
+            "f10": (64, 10.0, 1.0, 0.05), "f30": (64, 30.0, 1.0, 0.05)}
 FIELDS = ("setting", "budget", "solver", "run", "memory", "undone", "undone_worst_start", "residual", "failed",
           "ms_per_iteration")
 
 
 @torch.no_grad()
-def rollout(start, solve, steps, carry=True, score_every=6, polish=150):
+def rollout(start, solve, steps, carry=True, score_every=6, polish=150, field=None):
     """Simulate `steps` time steps. solve(problem, state) -> Trace. Scores are (scored steps, B).
+    field(s), if given, is the electric field during time step s = 1, 2, ...
 
     A problem that blows up is marked failed and scores inf from then on."""
     n, state, seconds = start.n0, None, 0.0
     failed = torch.zeros(start.batch, dtype=torch.bool, device=n.device)
     undone, residual = [], []
     for s in range(1, steps + 1):
-        p = Problem(n, start.kappa, start.beta, start.kind)
+        p = Problem(n, start.kappa, start.beta, start.kind, field(s) if field else None)
         if n.is_cuda:
             torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -63,7 +67,8 @@ def rollout(start, solve, steps, carry=True, score_every=6, polish=150):
 
 
 @torch.no_grad()
-def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False, starts=2, steps=36, device="cpu"):
+def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False, starts=2, steps=36, device="cpu",
+                          strength=0.0):
     """Best step and momentum over whole VALIDATION simulations. All candidates run at once, as one batch.
 
     Any candidate that blows up is ruled out; the rest are ranked by their mean log residual per time step."""
@@ -71,6 +76,10 @@ def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False
     one = fixed_problem("val", starts, grid, kappa, beta, kind).to(device)
     k = len(grid_search)
     start = Problem(one.n0.repeat(k, 1, 1, 1), one.kappa.repeat(k), one.beta.repeat(k), kind)
+    field = None
+    if strength:
+        one_field = display_field("val", starts, grid, strength, dtype=one.n0.dtype, device=device)
+        field = lambda s: one_field(s).repeat(k, 1, 1, 1)
     step, momentum = (torch.tensor(x, dtype=one.n0.dtype, device=device).repeat_interleave(starts)
                       for x in zip(*grid_search))
     logs = []
@@ -80,7 +89,7 @@ def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False
         logs.append(t.residual[-1].clamp_min(1e-12).log())
         return t
 
-    failed = rollout(start, solve, steps, carry=carry, score_every=steps + 1)["failed"]
+    failed = rollout(start, solve, steps, carry=carry, score_every=steps + 1, field=field)["failed"]
     ranking = torch.where(failed, torch.inf, torch.stack(logs).nan_to_num(torch.inf).mean(0))
     best = ranking.reshape(k, starts).mean(1).argmin().item()
     return dict(zip(("step", "momentum"), grid_search[best]))
@@ -97,10 +106,12 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
         raise ValueError(f"score runs trained on one energy at a time, got {sorted(kinds)}")
     kind, rows = kinds.pop(), []
     for setting in settings:
-        grid, kappa, beta = SETTINGS[setting]
+        grid, kappa, beta, strength = SETTINGS[setting]
         start = fixed_problem(split, batch, grid, kappa, beta, kind).to(device)
+        field = display_field(split, batch, grid, strength, dtype=start.n0.dtype, device=device) if strength else None
         for budget in budgets:
-            gd = {c: tune_gd_in_simulation(budget, grid, kappa, beta, kind, c, device=device) for c in (True, False)}
+            gd = {c: tune_gd_in_simulation(budget, grid, kappa, beta, kind, c, device=device, strength=strength)
+                  for c in (True, False)}
             print(f"{setting}, {budget} iterations: tuned GD, memory carried {gd[True]}, reset {gd[False]}", flush=True)
             solvers = [("L-BFGS", "-", lambda p, st: solve_lbfgs(p, budget, state=st)),
                        ("tuned GD", "-", None)]
@@ -114,7 +125,7 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
                 for memory in ("carried", "reset") if both else ("carried",):
                     carry = memory == "carried"
                     run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
-                    r = rollout(start, run_it, steps, carry=carry)
+                    r = rollout(start, run_it, steps, carry=carry, field=field, polish=500 if strength else 150)
                     per_start = torch.nan_to_num(r["undone"], nan=0.0, posinf=torch.inf).sort(0).values
                     per_start = per_start[len(per_start) // 2]
                     rows.append(dict(zip(FIELDS, (
@@ -149,7 +160,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--runs", nargs="*", default=[])
     p.add_argument("--out", default="results/sim")
-    p.add_argument("--settings", nargs="+", default=list(SETTINGS), choices=list(SETTINGS))
+    p.add_argument("--settings", nargs="+", default=["k10", "k30", "k300"], choices=list(SETTINGS))
     p.add_argument("--budgets", nargs="+", type=int, default=[20, 60])
     p.add_argument("--split", default="test", choices=["val", "test"], help="use val while developing")
     p.add_argument("--batch", type=int, default=8)
