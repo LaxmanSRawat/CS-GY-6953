@@ -13,7 +13,7 @@ class Trace:
     n: torch.Tensor          # (B, N, N, 3) final iterate
     residual: torch.Tensor   # (K+1, B)
     energy: torch.Tensor     # (K+1, B)
-    state: object = None     # learned solver only: its memory at the end, to carry into the next solve
+    state: object = None     # the solver's memory at the end, to carry into the next time step
 
 
 def _norm(g):
@@ -44,17 +44,18 @@ class _Recorder:
 
 
 @torch.no_grad()
-def solve_gd(problem, iterations, step=1.0, momentum=0.0, n=None):
-    """Heavy-ball gradient descent; step is in units of 1 / problem.lipschitz()."""
+def solve_gd(problem, iterations, step=1.0, momentum=0.0, n=None, state=None):
+    """Heavy-ball gradient descent; step is in units of 1 / problem.lipschitz(). Its memory is the velocity."""
     n = problem.n0.clone() if n is None else n.clone()
-    v, size, rec = torch.zeros_like(n), _v(step / problem.lipschitz()), _Recorder()
+    v = torch.zeros_like(n) if state is None else state
+    size, rec = _v(step / problem.lipschitz()), _Recorder()
     for k in range(iterations + 1):
         e, g = problem.value_and_grad(n)
         rec.add(e, _norm(g))
         if k < iterations:
-            v = momentum * v - size * g
+            v = (_v(momentum) if torch.is_tensor(momentum) else momentum) * v - size * g
             n = n + v
-    return rec.finish(n)
+    return rec.finish(n, v)
 
 
 GD_STEPS = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0)
@@ -74,15 +75,36 @@ def tune_gd(val_problem, budgets):
     return {b: params for b, (_, params) in best.items()}
 
 
+def _lbfgs_direction(g, pairs, gamma):
+    """Two-loop recursion. Pairs with rho = 0 (rejected or bad curvature) drop out."""
+    q, alphas = g.clone(), []
+    for s_, y_, rho in reversed(pairs):
+        a = rho * _dot(s_, q)
+        q = q - _v(a) * y_
+        alphas.append(a)
+    for s_, y_, rho in pairs:                        # newest valid pair sets the initial scaling
+        gamma = torch.where(rho > 0, 1 / (rho * _dot(y_, y_)).clamp_min(1e-300), gamma)
+    q = q * _v(gamma)
+    for (s_, y_, rho), a in zip(pairs, reversed(alphas)):
+        q = q + s_ * _v(a - rho * _dot(y_, q))
+    return -q
+
+
 @torch.no_grad()
-def solve_lbfgs(problem, iterations, memory=10, n=None):
-    """Batched L-BFGS with Armijo backtracking. Rejected trial points cost an iteration."""
+def solve_lbfgs(problem, iterations, memory=10, n=None, state=None):
+    """Batched L-BFGS with Armijo backtracking. Rejected trial points cost an iteration.
+
+    Its memory is the list of curvature pairs. They stay valid from one time step to the next, because
+    only n0 changes and that leaves the curvature of the energy the same."""
     n = problem.n0.clone() if n is None else n.clone()
     rec = _Recorder()
     e, g = problem.value_and_grad(n)
     rec.add(e, _norm(g))
-    pairs = []
+    pairs = list(state or [])
     d = -g / _v(problem.lipschitz())
+    if pairs:
+        warm = _lbfgs_direction(g, pairs, 1 / problem.lipschitz())
+        d = torch.where(_v(_dot(warm, g) < 0), warm, d)
     t = torch.ones_like(e)
     for _ in range(iterations):
         slope = _dot(g, d)
@@ -98,25 +120,13 @@ def solve_lbfgs(problem, iterations, memory=10, n=None):
         n, g = torch.where(_v(ok), trial, n), torch.where(_v(ok), g_new, g)
         e = torch.where(ok, e_new, e)
         rec.add(e, _norm(g))
-        # Two-loop recursion. Pairs with rho = 0 (rejected or bad curvature) drop out.
         pairs = pairs[-memory:]
-        q, alphas = g.clone(), []
-        for s_, y_, rho in reversed(pairs):
-            a = rho * _dot(s_, q)
-            q = q - _v(a) * y_
-            alphas.append(a)
-        gamma = 1 / problem.lipschitz()
-        for s_, y_, rho in pairs:                    # newest valid pair sets the initial scaling
-            gamma = torch.where(rho > 0, 1 / (rho * _dot(y_, y_)).clamp_min(1e-300), gamma)
-        q = q * _v(gamma)
-        for (s_, y_, rho), a in zip(pairs, reversed(alphas)):
-            q = q + s_ * _v(a - rho * _dot(y_, q))
-        fresh = -q
+        fresh = _lbfgs_direction(g, pairs, 1 / problem.lipschitz())
         descent = _dot(fresh, g) < 0
         fresh = torch.where(_v(descent), fresh, -g / _v(problem.lipschitz()))
         d = torch.where(_v(ok), fresh, d)            # after a rejection: same direction, shorter step
         t = torch.where(ok, 1.0, t * 0.5)
-    return rec.finish(n)
+    return rec.finish(n, pairs)
 
 
 @torch.no_grad()

@@ -3,8 +3,13 @@
     python -m nedo_lc.sweep --list                         # show every run and its index
     python -m nedo_lc.sweep --experiment horizon           # run one experiment in sequence
     python -m nedo_lc.sweep --index 3                      # run a single one (SLURM array jobs)
+    python -m nedo_lc.sweep --experiment nedo --jobs 6     # six runs side by side on one GPU
 """
 import argparse
+import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -27,6 +32,42 @@ def planned_runs(experiment=None):
     return runs
 
 
+def run_side_by_side(runs, a):
+    """One process per run, at most a.jobs at a time. Each writes to <run>.log; progress is printed here."""
+    everything = [(e, n) for e, n, _ in planned_runs()]
+    waiting, active, broken = list(runs), {}, []
+    env = dict(os.environ, OMP_NUM_THREADS=str(max(1, (os.cpu_count() or 1) // a.jobs)))
+    printed = time.time()
+    try:
+        while waiting or active:
+            while waiting and len(active) < a.jobs:
+                exp, name, _ = waiting.pop(0)
+                log = Path(a.runs_dir) / exp / f"{name}.log"
+                log.parent.mkdir(parents=True, exist_ok=True)
+                cmd = [sys.executable, "-u", "-m", "nedo_lc.sweep", "--index", str(everything.index((exp, name))),
+                       "--runs-dir", a.runs_dir] + (["--device", a.device] if a.device else [])
+                cmd += ["--set", *a.set] if a.set else []
+                with open(log, "a") as f:
+                    active[f"{exp}/{name}"] = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=env), log
+                print(f"started {exp}/{name}", flush=True)
+            time.sleep(1)
+            for key, (process, log) in list(active.items()):
+                if process.poll() is not None:
+                    del active[key]
+                    broken += [key] if process.returncode else []
+                    print(f"{'FAILED' if process.returncode else 'finished'} {key} (log: {log})", flush=True)
+            if time.time() - printed > a.report_every and active:
+                printed = time.time()
+                for key, (_, log) in active.items():
+                    last = (log.read_text().strip().splitlines() or ["starting"])[-1]
+                    print(f"{time.strftime('%H:%M')} {key}: {last[:200]}", flush=True)
+    finally:
+        for process, _ in active.values():           # stopping the sweep stops its runs
+            process.terminate()
+    if broken:
+        raise SystemExit(f"failed: {', '.join(broken)}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--experiment")
@@ -34,6 +75,8 @@ def main():
     p.add_argument("--list", action="store_true")
     p.add_argument("--runs-dir", default="runs")
     p.add_argument("--device")
+    p.add_argument("--jobs", type=int, default=1, help="runs to train at the same time on one GPU")
+    p.add_argument("--report-every", type=float, default=300, help="seconds between progress reports with --jobs")
     p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="override for every run, e.g. steps=500")
     a = p.parse_args()
     runs = planned_runs(a.experiment)
@@ -43,6 +86,8 @@ def main():
         return
     if a.index is not None:
         runs = [runs[a.index]]
+    if a.jobs > 1:
+        return run_side_by_side(runs, a)
     for exp, name, settings in runs:
         out = Path(a.runs_dir) / exp / name
         if (out / "model.pt").exists():

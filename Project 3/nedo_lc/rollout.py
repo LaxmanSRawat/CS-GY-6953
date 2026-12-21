@@ -1,0 +1,167 @@
+"""Score solvers inside a time-stepping simulation, the setting NeDO is built for.
+
+    python -m nedo_lc.rollout --runs runs/main/* --out results/sim --split val
+
+Every solver runs its own simulation from the same random starts, with the same number of iterations per
+time step. Two scores per time step, both independent of the path a solver took:
+
+    undone     share of the step's possible energy drop left undone. The best reachable energy comes from
+               L-BFGS polishing the solver's own result. 0 = solved, 1 = no progress, above 1 = worse.
+    residual   gradient norm after the step's last iteration, relative to the step's first.
+
+Classical solvers run twice, with their memory carried from one time step to the next and with it reset, so
+they get the same chance as the learned ones, which run carried (--learned-reset adds the other). Gradient
+descent is tuned on whole VALIDATION simulations, separately for every setting, budget and memory choice,
+because its best step for random starts is a poor one here.
+"""
+import argparse
+import csv
+import time
+from pathlib import Path
+
+import torch
+
+from .model import load_model
+from .problem import Problem, fixed_problem
+from .solvers import GD_MOMENTA, GD_STEPS, solve_gd, solve_lbfgs, solve_learned
+
+SETTINGS = {"k10": (64, 10.0, 1.0), "k30": (64, 30.0, 1.0), "k300": (64, 300.0, 1.0)}   # grid, kappa, beta
+FIELDS = ("setting", "budget", "solver", "run", "memory", "undone", "undone_worst_start", "residual", "failed",
+          "ms_per_iteration")
+
+
+@torch.no_grad()
+def rollout(start, solve, steps, carry=True, score_every=6, polish=150):
+    """Simulate `steps` time steps. solve(problem, state) -> Trace. Scores are (scored steps, B).
+
+    A problem that blows up is marked failed and scores inf from then on."""
+    n, state, seconds = start.n0, None, 0.0
+    failed = torch.zeros(start.batch, dtype=torch.bool, device=n.device)
+    undone, residual = [], []
+    for s in range(1, steps + 1):
+        p = Problem(n, start.kappa, start.beta, start.kind)
+        if n.is_cuda:
+            torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        trace = solve(p, state)
+        if n.is_cuda:
+            torch.cuda.synchronize()
+        seconds += time.perf_counter() - t0
+        state = trace.state if carry else None
+        failed = failed | ~(torch.isfinite(trace.n) & (trace.n.abs() < 1e3)).all(-1).all(-1).all(-1)
+        n = torch.where(failed[:, None, None, None], start.n0, trace.n)
+        if s % score_every == 0:
+            g_in, g_out = p.energy(p.n0), p.energy(n)
+            g_best = torch.minimum(p.energy(solve_lbfgs(p, polish, n=n).n), g_out)
+            drop = g_in - g_best
+            u = (g_out - g_best) / drop
+            u = torch.where(drop > 1e-11 * g_in.abs(), u, torch.nan)     # already relaxed: nothing to score
+            undone.append(torch.where(failed, torch.inf, u))
+            residual.append(torch.where(failed, torch.inf, trace.residual[-1]))
+    undone, residual = (torch.stack(x) if x else None for x in (undone, residual))
+    return dict(undone=undone, residual=residual, failed=failed, n=n, seconds=seconds)
+
+
+@torch.no_grad()
+def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False, starts=2, steps=36, device="cpu"):
+    """Best step and momentum over whole VALIDATION simulations. All candidates run at once, as one batch.
+
+    Any candidate that blows up is ruled out; the rest are ranked by their mean log residual per time step."""
+    grid_search = [(s, m) for s in GD_STEPS for m in GD_MOMENTA]
+    one = fixed_problem("val", starts, grid, kappa, beta, kind).to(device)
+    k = len(grid_search)
+    start = Problem(one.n0.repeat(k, 1, 1, 1), one.kappa.repeat(k), one.beta.repeat(k), kind)
+    step, momentum = (torch.tensor(x, dtype=one.n0.dtype, device=device).repeat_interleave(starts)
+                      for x in zip(*grid_search))
+    logs = []
+
+    def solve(p, state):
+        t = solve_gd(p, budget, step, momentum, state=state)
+        logs.append(t.residual[-1].clamp_min(1e-12).log())
+        return t
+
+    failed = rollout(start, solve, steps, carry=carry, score_every=steps + 1)["failed"]
+    ranking = torch.where(failed, torch.inf, torch.stack(logs).nan_to_num(torch.inf).mean(0))
+    best = ranking.reshape(k, starts).mean(1).argmin().item()
+    return dict(zip(("step", "momentum"), grid_search[best]))
+
+
+def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), split="test", batch=8, steps=60,
+          device=None, learned_reset=False):
+    from .train import pick_device
+    device, out = pick_device(device), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    models = {f"{Path(r).parent.name}/{Path(r).name}": load_model(Path(r) / "model.pt", device) for r in run_dirs}
+    kinds = {c["config"]["kind"] for _, c in models.values()} or {"nematic"}
+    if len(kinds) != 1:
+        raise ValueError(f"score runs trained on one energy at a time, got {sorted(kinds)}")
+    kind, rows = kinds.pop(), []
+    for setting in settings:
+        grid, kappa, beta = SETTINGS[setting]
+        start = fixed_problem(split, batch, grid, kappa, beta, kind).to(device)
+        for budget in budgets:
+            gd = {c: tune_gd_in_simulation(budget, grid, kappa, beta, kind, c, device=device) for c in (True, False)}
+            print(f"{setting}, {budget} iterations: tuned GD, memory carried {gd[True]}, reset {gd[False]}", flush=True)
+            solvers = [("L-BFGS", "-", lambda p, st: solve_lbfgs(p, budget, state=st)),
+                       ("tuned GD", "-", None)]
+            solvers += [("learned", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st))
+                        for run, (m, _) in models.items()]
+            for solver, run, solve in solvers:
+                both = solver != "learned" or learned_reset
+                for memory in ("carried", "reset") if both else ("carried",):
+                    carry = memory == "carried"
+                    run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
+                    r = rollout(start, run_it, steps, carry=carry)
+                    per_start = torch.nan_to_num(r["undone"], nan=0.0, posinf=torch.inf).sort(0).values
+                    per_start = per_start[len(per_start) // 2]
+                    rows.append(dict(zip(FIELDS, (
+                        setting, budget, solver, run, memory, r["undone"].nanmedian().item(), per_start.max().item(),
+                        r["residual"].median().item(), r["failed"].double().mean().item(),
+                        1000 * r["seconds"] / (steps * (budget + 1))))))
+                with open(out / "sim.csv", "w", newline="") as f:       # rewritten as we go: safe to interrupt
+                    w = csv.DictWriter(f, FIELDS)
+                    w.writeheader()
+                    w.writerows(rows)
+            print(f"{setting}, {budget} iterations per step: done", flush=True)
+    print_table(rows)
+    return rows
+
+
+def print_table(rows):
+    """Median over training seeds of each run's median share undone."""
+    cells = {}
+    for r in rows:
+        variant = r["run"].rsplit("_s", 1)[0]
+        cells.setdefault((r["setting"], r["budget"], r["solver"], variant), {}).setdefault(r["memory"], []).append(r)
+    med = lambda rs, key: torch.tensor([x[key] for x in rs], dtype=torch.float64).median().item()
+    print(f"\n{'setting':<8}{'iters':>5}  {'solver':<10}{'variant':<26}{'undone, carried':>16}{'undone, reset':>15}"
+          f"{'residual, carried':>19}{'failed':>8}")
+    for (setting, budget, solver, variant), m in cells.items():
+        print(f"{setting:<8}{budget:>5}  {solver:<10}{variant:<26}{med(m['carried'], 'undone'):>16.3%}"
+              f"{format(med(m['reset'], 'undone'), '.3%') if 'reset' in m else '-':>15}{med(m['carried'], 'residual'):>19.1e}"
+              f"{max(x['failed'] for x in m['carried']):>8.0%}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--runs", nargs="*", default=[])
+    p.add_argument("--out", default="results/sim")
+    p.add_argument("--settings", nargs="+", default=list(SETTINGS), choices=list(SETTINGS))
+    p.add_argument("--budgets", nargs="+", type=int, default=[20, 60])
+    p.add_argument("--split", default="test", choices=["val", "test"], help="use val while developing")
+    p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--steps", type=int, default=60)
+    p.add_argument("--learned-reset", action="store_true", help="also run learned solvers with memory reset")
+    p.add_argument("--from-csv", nargs="+", help="only print the table for finished sim.csv files")
+    p.add_argument("--device")
+    a = p.parse_args()
+    if a.from_csv:
+        rows = [r for path in a.from_csv for r in csv.DictReader(open(path))]
+        for r in rows:
+            r.update({k: float(r[k]) for k in FIELDS[5:]}, budget=int(r["budget"]))
+        return print_table(rows)
+    score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset)
+
+
+if __name__ == "__main__":
+    main()

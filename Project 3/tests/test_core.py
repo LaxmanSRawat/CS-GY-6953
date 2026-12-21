@@ -6,8 +6,9 @@ from nedo_lc import plots
 from nedo_lc.evaluate import evaluate
 from nedo_lc.model import SCALE_MODES, LearnedOptimizer, neighbor_mean
 from nedo_lc.problem import ENERGIES, Problem, fixed_problem, random_field
+from nedo_lc.rollout import rollout, score, tune_gd_in_simulation
 from nedo_lc.solvers import solve_gd, solve_hybrid, solve_lbfgs, solve_learned
-from nedo_lc.train import load_config, train
+from nedo_lc.train import EpisodePool, load_config, train
 
 
 def small(kind="nematic", **kw):
@@ -138,3 +139,125 @@ def test_figures_are_drawn(tmp_path):
 def test_config_rejects_typos():
     with pytest.raises(ValueError):
         load_config(None, ["horizn_max=3"])
+
+
+EPISODES = ["grid=8", "width=16", "horizons=[1, 2, 4]", "iteration_budgets=[2, 3]", "pool_size=5",
+            "batch_size=3", "horizon_unlock_steps=10", "dtype=float64", "val_iterations=60", "val_batch=2"]
+
+
+def test_gd_memory_continues_the_same_solve():
+    whole = solve_gd(small(), 20, 1.5, 0.8)
+    first = solve_gd(small(), 8, 1.5, 0.8)
+    assert torch.allclose(solve_gd(small(), 12, 1.5, 0.8, n=first.n, state=first.state).n, whole.n, atol=1e-12)
+
+
+def test_lbfgs_with_carried_memory_still_converges():
+    first = solve_lbfgs(small(), 60)
+    nxt = Problem(first.n, small().kappa, small().beta)
+    warm = solve_lbfgs(nxt, 100, state=first.state)
+    assert warm.residual[-1].max() < 1e-6 and (warm.energy.diff(dim=0) <= 1e-9).all()
+
+
+def test_episode_pool_moves_through_time_steps_and_keeps_memory():
+    cfg = load_config(None, EPISODES + ["horizons=[2]", "iteration_budgets=[3]", "pool_size=2", "batch_size=2"])
+    model = LearnedOptimizer(width=16)
+    pool = EpisodePool(cfg, model, torch.device("cpu"), torch.float64)
+    for k in range(1, 7):
+        problem, n, state = pool.batch()
+        assert torch.equal(problem.n0, pool.n0[pool.picked])
+        start = pool.n0.clone()
+        state.log_scale = state.log_scale + 1.0
+        pool.advance(n + 0.01, state, torch.tensor([False, False]), k)
+        if k == 3:                                   # next time step: starts from the result, memory kept
+            assert torch.allclose(pool.n0, start + 0.03) and torch.equal(pool.n0, pool.n)
+            assert torch.allclose(pool.state.log_scale, model.initial_state(n).log_scale + 3.0)
+        elif k < 6:
+            assert torch.equal(pool.n0, start)
+    assert not torch.allclose(pool.n0, start)        # episode over: new start, fresh memory
+    assert torch.equal(pool.state.log_scale, model.initial_state(pool.n).log_scale) and pool.resets == 4
+
+
+def test_episode_lengths_unlock_slowly_and_respect_caps():
+    cfg = load_config("configs/base.yaml", ["horizons=[1, 2, 4, 8, 16, 32, 64, 128]", "grid=4",
+                                            "horizon_caps={32: 2, 64: 2, 128: 2}"])
+    pool = EpisodePool(cfg, LearnedOptimizer(width=16), torch.device("cpu"), torch.float32)
+    assert pool.available(0, 0) == [1] and pool.available(5000, 0) == [1, 2]
+    assert pool.available(500000, 0) == [4, 8, 16, 32, 64, 128]          # NeDO keeps the newest six
+    for slot, h in zip(pool.slots, [128, 128, 64, 64, 32, 32] + [4] * 6):
+        slot["horizon"] = h
+    assert pool.available(500000, 11) == [4, 8, 16] and pool.available(500000, 0) == [4, 8, 16, 128]
+
+
+def test_failed_episode_is_replaced():
+    pool = EpisodePool(load_config(None, EPISODES), LearnedOptimizer(width=16), torch.device("cpu"), torch.float64)
+    _, n, state = pool.batch()
+    pool.advance(n * torch.nan, state, torch.tensor([True, True, True]), 1)
+    assert torch.isfinite(pool.n).all() and pool.resets == 5 + 3
+
+
+def test_interrupted_training_resumes_exactly(tmp_path, monkeypatch):
+    cfg = load_config(None, EPISODES + ["steps=24", "val_every=12", "ckpt_every=8"])
+    whole = train(cfg, tmp_path / "whole", "cpu", quiet=True).state_dict()
+    advance, calls = EpisodePool.advance, []
+
+    def crash(self, *args):
+        calls.append(1)
+        if len(calls) == 20:
+            raise KeyboardInterrupt
+        advance(self, *args)
+
+    monkeypatch.setattr(EpisodePool, "advance", crash)
+    with pytest.raises(KeyboardInterrupt):
+        train(cfg, tmp_path / "cut", "cpu", quiet=True)
+    monkeypatch.setattr(EpisodePool, "advance", advance)
+    resumed = train(cfg, tmp_path / "cut", "cpu", quiet=True).state_dict()
+    assert all(torch.equal(whole[k], resumed[k]) for k in whole)
+    assert not (tmp_path / "cut" / "checkpoint.pt").exists()
+
+
+def test_rollout_marks_only_the_diverging_problem():
+    def solve(p, state):
+        t = solve_lbfgs(p, 40)
+        t.n[1] = torch.nan
+        return t
+    r = rollout(small(), solve, 4, score_every=2, polish=40)
+    assert r["failed"].tolist() == [False, True, False]
+    assert torch.isinf(r["undone"][:, 1]).all() and (r["undone"][:, [0, 2]].nan_to_num(0) < 1e-3).all()
+
+
+def test_simulation_scores_are_written(tmp_path, monkeypatch):
+    monkeypatch.setitem(__import__("nedo_lc.rollout", fromlist=["x"]).SETTINGS, "k10", (12, 10.0, 1.0))
+    train(load_config(None, EPISODES + ["steps=6"]), tmp_path / "a" / "x_s0", "cpu", quiet=True)
+    rows = score([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val", batch=2, steps=6, device="cpu")
+    assert len(rows) == 5 and (tmp_path / "sim" / "sim.csv").exists()
+
+
+def test_out_of_shape_episode_is_thrown_away_when_the_step_ends():
+    cfg = load_config(None, EPISODES + ["horizons=[4]", "iteration_budgets=[2]", "pool_size=1", "batch_size=1"])
+    pool = EpisodePool(cfg, LearnedOptimizer(width=16), torch.device("cpu"), torch.float64)
+    for k in (1, 2):
+        _, n, state = pool.batch()
+        pool.advance(n * 5, state, torch.tensor([False]), k)
+        assert (pool.rejected, pool.resets) == ((0, 1) if k == 1 else (1, 2))
+    assert pool.n.norm(dim=-1).max() < 1.01
+
+
+def test_bad_gradients_do_not_destroy_the_network(tmp_path, monkeypatch):
+    batch, calls = EpisodePool.batch, []
+
+    def poisoned(self):
+        problem, n, state = batch(self)
+        calls.append(1)
+        if len(calls) == 3:
+            problem.kappa = problem.kappa * torch.nan
+        return problem, n, state
+
+    monkeypatch.setattr(EpisodePool, "batch", poisoned)
+    model = train(load_config(None, EPISODES + ["steps=6"]), tmp_path, "cpu", quiet=True)
+    assert len(calls) == 6 and all(torch.isfinite(p).all() for p in model.parameters())
+
+
+def test_tuned_gd_survives_the_simulation():
+    hp = tune_gd_in_simulation(10, 12, 30.0, 1.0, steps=8)
+    r = rollout(fixed_problem("test", 2, 12, 30.0, 1.0), lambda p, st: solve_gd(p, 10, **hp), 8, carry=False, score_every=4)
+    assert not r["failed"].any()

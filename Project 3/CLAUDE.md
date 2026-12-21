@@ -12,7 +12,8 @@
 - **Headline (benchmark, random starts):** the base learned solver beats tuned gradient descent and L-BFGS at 60 iterations (4.6e-3 against 1.1e-2) and 150 iterations (4.0e-4 against 2.4e-3), ties L-BFGS at 300 and loses at 500. Learned for 30 iterations then L-BFGS is the most accurate (1.5e-10 at 500). No base test problem failed.
 - **Headline (simulation, M01):** carrying the network's memory across time steps, with no retraining, fixes the simulation failure. Median share of each step undone with memory reset, then carried: base 46% to 0.01% at 60 iterations per step and 94% to 3.0% at 20 (L-BFGS 0.00% and 0.19%). A check with 3 seeds and 4 starts on a 32x32 grid agrees (`results/memory_check/`). The three committed videos still show the reset version. AdamW and the cloth model still fail, and stiffness 300 with memory carried is untested.
 - **GPU replication:** 30 runs retrained on Colab agree with the CPU runs on every main claim, except that 3-step memory's late advantage shrinks from 3x to 1.3x. Table in `strategies.md`.
-- **Why, per NeDO's code (checked 2026-12-20):** NeDO trains on short simulations, not single solves. Each episode runs 1 to 128 time steps (longer ones unlocked every 5,000 training steps, at most 2 slots each for 32, 64 and 128), each time step gets 10, 20 or 30 iterations, the next time step starts from the network's own result, and **the network's memory (last gradient, last update and learned step size) carries over between time steps**; it is reset only for a new episode (`nedo/solver/solver.py`: `finish()` keeps `state.history`). Our training solves one time step from random noise and resets the memory, and the videos reset it every time step until M01 added `--carry-memory`. Our project therefore does not yet reproduce NeDO's training recipe; the report must say so. Same in both: the loss (energy after one update, gradients through that one update only).
+- **What NeDO's training does (read from its code, 2026-12-20; `train.yaml`, `nedo/train/pool.py`, `runner.py`):** each training problem is a simulation of 1 to 128 time steps (a longer length unlocks every 5,000 steps, the newest six are in use, at most 2 slots each for 32, 64 and 128). An episode gets 10, 20 or 30 iterations per time step, fixed for the whole episode. The next time step starts from the network's own result, and the network's memory is kept until the episode ends. A random 8 of 12 episodes train at each step, for 500,000 steps, learning rate 1e-4 to 1e-7 (cosine), no gradient clipping. It throws away an episode whose shape is wrong when a time step ends, and skips updates with non-finite gradients; without these two checks one of our pilot runs destroyed its own weights. `main/base` instead trains on single solves from noise for 8,000 steps at 1e-3 with clipping. **S01 reproduces NeDO's version** (`horizons` in the config switches it on).
+- **What cannot match NeDO:** its cloth has momentum and is always pushed by a moving body. Our crystal only relaxes, so late time steps become nearly trivial. By time step 64 the gradient falls below 32-bit rounding error, which is why S01 does the physics in 64-bit.
 - **GPU timing (T01, L4):** per iteration, learned / L-BFGS / GD: 3.6 / 5.5 / 2.1 ms on a 32 grid, 6.6 / 5.3 / 2.1 on 64. On CPU it was 15 / 4 / 1.2. The learned solver beats L-BFGS in seconds on the small grid; tuned GD stays competitive in seconds.
 - **Files still only in Drive** (`MyDrive/nedo_lc`): the GPU `runs/`, `results/` CSVs and figures, and the two memory-carried MP4s.
 - **Next:** see "Next steps" below. Laxman does them in Claude Code on his Mac.
@@ -20,17 +21,20 @@
 
 ## Next steps (updated 2026-12-20, in order)
 
-1. **Bring the Drive files into the repo:** Laxman downloads `results/` and `videos/*.mp4` from `MyDrive/nedo_lc`; put the GPU results in `results/gpu/` so Yathin's CPU results stay.
-2. **VST-carry:** run the last cell of notebook section 6 (stiffness 300, memory carried, about 15 minutes on an L4). Bar in `strategies.md`.
-3. **Report** (due 2026-12-22 23:59 ET): benchmark with its GPU replication, ablations, the memory finding (M01), GPU timing, limits, and the difference from NeDO's training. Then merge `project3` into `main`.
-4. **S01 (NeDO-style training across time steps) is optional.** M01 already meets its bar without retraining. Design if it is ever run: config keys `episode_steps`, `step_budgets` and `carry_memory`, off by default; in `train.Pool.advance`, start the next time step from the current state and keep the memory until the episode ends.
+Laxman wants the execution as strong as possible, with something substantial to show the professor, and wants S01 done.
+
+1. **S01a and S01b on Colab** (notebook section 8): `episodes` (3 runs, minutes), then `nedo` (6 runs of 500,000 steps side by side, hours; they resume after a disconnect), then the two scoring cells. Bars in `strategies.md`.
+2. **VST-carry:** last cell of notebook section 6.
+3. **Bring the Drive files into the repo:** `results/`, `runs/episodes`, `runs/nedo` and `videos/*.mp4` from `MyDrive/nedo_lc`; GPU results go in `results/gpu/` so Yathin's CPU results stay.
+4. **Next idea (S02), not started:** a driven simulation, with an electric field that switches direction over time, as in an LCD pixel. It is our counterpart to the moving body that keeps pushing NeDO's cloth.
+5. **Report**, due 2026-12-22 23:59 ET. Then merge `project3` into `main`.
 
 Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/blob/project3/Project%203/notebooks/colab.ipynb`. Colab Pro had 60 compute units before the 2026-12-20 run; when they run out, move to NYU HPC (`cs_gy_6923-2026fa`, see `Project 2/hpc/`).
 
 ## Rules we hold ourselves to
 
 - **Data split:** problems are generated from separate seed ranges for training (0+), validation (1,000,000+) and test (2,000,000+). Test problems give final numbers only; nothing is tuned on them.
-- **Fair baselines:** gradient descent is re-tuned on validation problems for every setting and every iteration budget; the learned solver gets no per-setting tuning.
+- **Fair baselines:** gradient descent is re-tuned on validation problems for every setting and every iteration budget; the learned solver gets no per-setting tuning. In simulations, L-BFGS and gradient descent also get to carry their memory between time steps, and gradient descent is tuned on simulation time steps rather than random starts.
 - **One cost unit:** one iteration is one energy-and-gradient evaluation, for every solver (L-BFGS's rejected line-search trials count).
 - **Model kept:** always the final model of a run, never the best on validation.
 - **Seeds:** compare variants on 3 training seeds; report the median of per-seed medians and say when seeds disagree.
@@ -39,14 +43,15 @@ Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/bl
 
 ## Code layout and commands
 
-All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 25 tests in about 10 seconds.
+All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 36 tests in about 10 seconds.
 
 - `nedo_lc/problem.py`: the energy (nematic `(|a|^4 + |b|^4 - 2(a.b)^2)/4` per neighbour pair, or polar `|a-b|^2/2`), `fixed_problem(split, ...)` and the seed ranges.
 - `nedo_lc/model.py`: the network (113,574 parameters), options `history` (past gradients and updates) and `scale_mode` (`global`, `per_node`, `fixed`); `load_nedo_cloth_weights` loads NeDO's released cloth checkpoint.
 - `nedo_lc/solvers.py`: `solve_gd`, `tune_gd`, batched `solve_lbfgs`, `solve_learned` (with `max_step` cap and `safeguard`), `solve_hybrid` (learned then L-BFGS).
-- `nedo_lc/train.py`: self-supervised training (loss = energy after one update). `python -m nedo_lc.train --config configs/base.yaml --out runs/x/name_s0 --set key=value`.
-- `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 33 planned runs. `--list`, `--experiment NAME`, `--index I`. Finished runs are skipped.
+- `nedo_lc/train.py`: self-supervised training (loss = energy after one update). `python -m nedo_lc.train --config configs/base.yaml --out runs/x/name_s0 --set key=value`. `Pool` holds single solves; `EpisodePool` holds NeDO's simulations and is used when `horizons` is set. `ckpt_every` saves a resume point.
+- `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 42 planned runs. `--list`, `--experiment NAME`, `--index I`, `--jobs N` (N runs side by side on one GPU, one log each). Finished runs are skipped.
 - `nedo_lc/evaluate.py`: test scoring. `--runs ... --out results/x [--fixes] [--settings main soft stiff_x10 order_x10 grid64 grid128]`.
+- `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 --split val|test`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
 - `nedo_lc/plots.py`: `convergence`, `training`, `texture` figures.
 - `nedo_lc/video.py` + `nedo_lc/video_render.py`: the simulation videos (`simulate`, then `render`). Needs `external/nedo` (clone of NeDO) for the cloth-model panel, `opencv-python-headless`, `cairocffi` and ffmpeg. Simulation files are about 75 MB and are not committed (`results/videos/sims/` is ignored).
 - `slurm/sweep.sbatch` (NYU Torch array job, account not yet set), `slurm/vps_queue.sh` (Yathin's sequential CPU queue), `notebooks/colab.ipynb` (quick and full modes).
