@@ -1,0 +1,16 @@
+f10, 20 iterations: tuned GD, memory carried {'step': 2.0, 'momentum': 0.8}, reset {'step': 2.0, 'momentum': 0.8}
+f10, 20 iterations per step: done
+f30, 20 iterations: tuned GD, memory carried {'step': 2.0, 'momentum': 0.8}, reset {'step': 1.5, 'momentum': 0.8}
+f30, 20 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+f10        20  L-BFGS    -                                   2.286%         1.800%            2.5e-01      0%
+f10        20  tuned GD  -                                   1.787%         2.185%            9.4e-02      0%
+f10        20  learned   nedo/nedo_full                      0.072%              -            4.7e-02      0%
+f10        20  learned   nedo/single_long                    0.444%              -            1.3e-01      0%
+f10        20  learned   main/base                           1.003%              -            1.6e-01      0%
+f30        20  L-BFGS    -                                  22.642%        18.809%            5.4e-01      0%
+f30        20  tuned GD  -                                  25.957%        39.224%            2.6e-01      0%
+f30        20  learned   nedo/nedo_full                      7.407%              -            4.2e-01     38%
+f30        20  learned   nedo/single_long                   10.891%              -            4.6e-01      0%
+f30        20  learned   main/base                          14.066%              -            4.7e-01      0%
