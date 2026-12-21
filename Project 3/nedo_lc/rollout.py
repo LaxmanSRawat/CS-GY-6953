@@ -87,7 +87,7 @@ def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False
 
 
 def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), split="test", batch=8, steps=60,
-          device=None, learned_reset=False):
+          device=None, learned_reset=False, safeguard=False):
     from .train import pick_device
     device, out = pick_device(device), Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -106,8 +106,11 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
                        ("tuned GD", "-", None)]
             solvers += [("learned", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st))
                         for run, (m, _) in models.items()]
+            if safeguard:
+                solvers += [("safeguard", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st, safeguard=True))
+                            for run, (m, _) in models.items()]
             for solver, run, solve in solvers:
-                both = solver != "learned" or learned_reset
+                both = run == "-" or learned_reset
                 for memory in ("carried", "reset") if both else ("carried",):
                     carry = memory == "carried"
                     run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
@@ -152,6 +155,7 @@ def main():
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--steps", type=int, default=60)
     p.add_argument("--learned-reset", action="store_true", help="also run learned solvers with memory reset")
+    p.add_argument("--safeguard", action="store_true", help="also run learned solvers with the safeguard on")
     p.add_argument("--from-csv", nargs="+", help="only print the table for finished sim.csv files")
     p.add_argument("--device")
     a = p.parse_args()
@@ -160,7 +164,7 @@ def main():
         for r in rows:
             r.update({k: float(r[k]) for k in FIELDS[5:]}, budget=int(r["budget"]))
         return print_table(rows)
-    score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset)
+    score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset, a.safeguard)
 
 
 if __name__ == "__main__":

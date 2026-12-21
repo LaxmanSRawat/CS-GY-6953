@@ -228,8 +228,9 @@ def test_rollout_marks_only_the_diverging_problem():
 def test_simulation_scores_are_written(tmp_path, monkeypatch):
     monkeypatch.setitem(__import__("nedo_lc.rollout", fromlist=["x"]).SETTINGS, "k10", (12, 10.0, 1.0))
     train(load_config(None, EPISODES + ["steps=6"]), tmp_path / "a" / "x_s0", "cpu", quiet=True)
-    rows = score([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val", batch=2, steps=6, device="cpu")
-    assert len(rows) == 5 and (tmp_path / "sim" / "sim.csv").exists()
+    rows = score([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val", batch=2, steps=6, device="cpu",
+                 safeguard=True)
+    assert len(rows) == 6 and (tmp_path / "sim" / "sim.csv").exists()
 
 
 def test_out_of_shape_episode_is_thrown_away_when_the_step_ends():
