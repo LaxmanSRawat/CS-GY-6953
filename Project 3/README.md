@@ -111,7 +111,7 @@ Hyperparameters are in `configs/base.yaml`.
 
 ## Compute
 
-Training runs at about 72 ms per step on a 2-core CPU, or roughly 10 minutes for one 8,000-step run. _Add GPU model and timings here once measured._
+Training runs at about 72 ms per step on a 2-core CPU, or roughly 10 minutes for one 8,000-step run. On a Colab L4 it takes 15 ms per step, or 2 minutes per run.
 
 ## Credits
 

@@ -1,0 +1,14 @@
+{"kappa": 10.0, "budget": 20, "solver": "lbfgs", "carry": false, "finite": true, "median_pct": [0.009, 0.004, 0.14, 0.447], "sec": 29}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s0", "carry": false, "finite": true, "median_pct": [94.349, 81.351, 95.305, 94.465], "sec": 87}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s0", "carry": true, "finite": true, "median_pct": [0.316, 0.251, 0.335, 0.313], "sec": 86}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s1", "carry": false, "finite": true, "median_pct": [77.418, 93.39, 90.331, 65.83], "sec": 83}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s1", "carry": true, "finite": true, "median_pct": [0.374, 0.376, 0.211, 0.219], "sec": 77}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s2", "carry": false, "finite": true, "median_pct": [89.034, 97.371, 88.852, 92.015], "sec": 37}
+{"kappa": 10.0, "budget": 20, "solver": "main/base_s2", "carry": true, "finite": true, "median_pct": [0.502, 0.245, 0.264, 0.33], "sec": 36}
+{"kappa": 10.0, "budget": 60, "solver": "lbfgs", "carry": false, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 50}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s0", "carry": false, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 210}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s0", "carry": true, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 208}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s1", "carry": false, "finite": true, "median_pct": [44.415, 0.0, 0.0, 0.0], "sec": 205}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s1", "carry": true, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 204}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s2", "carry": false, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 207}
+{"kappa": 10.0, "budget": 60, "solver": "main/base_s2", "carry": true, "finite": true, "median_pct": [0.0, 0.0, 0.0, 0.0], "sec": 206}

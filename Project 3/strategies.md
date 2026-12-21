@@ -24,7 +24,7 @@ Every experiment, with its expectation and bar set **before** it ran, and its re
 | A-h120 | up to 120 | more stable, slower early | 4.8e-3 @60, 3.1e-4 @150, 3.3e-7 @500 | **ties or slightly beats base** |
 | A-h240 | up to 240 | most stable, slowest early | 1.5e-2 @60 (worse than both baselines), 1.4e-6 @500 | slow early, no late gain |
 | B-no_history | history 0 | H3: hurts | stalls: 3.5e-2 @60, 1.4e-2 @500, gap +21% | **H3 supported**: memory is essential |
-| B-history3 | 3-step history (paper's design) | small gain | 4.4e-3 @60, 2.8e-4 @150, **1.2e-7 @500** (all 3 seeds ~3x better than base late), gap -0.2% | **best late**; also the only model that holds up in the videos |
+| B-history3 | 3-step history (paper's design) | small gain | 4.4e-3 @60, 2.8e-4 @150, **1.2e-7 @500** (all 3 seeds ~3x better than base late), gap -0.2% | best late on CPU, but only 1.3x on the GPU rerun; the only model that held up in the videos with memory reset |
 | B-fixed_scale | constant step, no learned scale | H3: hurts | stalls near 8e-4 from 300 on | **H3 supported**: learned step size is essential |
 | B-per_node | per-node step size | unclear | 6.9e-3 @60 (slightly worse), 1.2e-7 @500 (3x better) | better late, worse early |
 | C-adamw_lr1e-3 | AdamW instead of Muon | Muon matters | blew up in 2 of 3 seeds (56% and 68% of problems at 500); median 1.1e2 @500 | **Muon clearly better** |
@@ -35,26 +35,46 @@ Every experiment, with its expectation and bar set **before** it ran, and its re
 | E-soft | stiffness 3 | wins | 2.2e-6 @150 vs 4.4e-5 L-BFGS (20x) | strong win |
 | E-stiff_x10 | stiffness 300 | weaker | 1.5e-3 @150 vs GD 1.3e-3 | advantage gone |
 | E-order_x10 | order strength 10 | weaker | 3.6e-3 @150 vs GD 5.6e-3, but 9.3e-4 @300 vs GD 8.1e-5; 1 of 16 failed in one seed | behind GD late |
-| E-grid64/128 | larger grids | unclear | still ahead @60 (7.9e-3 / 6.3e-3 vs ~1.2e-2), behind from 150 on | generalises only early |
+| E-grid64/128 | larger grids | unclear | ahead @60 (7.9e-3 / 6.3e-3 vs ~1.2e-2) and @150 (1.2e-3 / 1.8e-3 vs 3.5e-3 / 3.6e-3), level @300, behind @500 (corrected 2026-12-20: this row used to say behind from 150) | generalises up to about 300 iterations |
 | CTRL-polar | arrow energy | easier | 7.9e-4 @60 vs GD 2.1e-3, then stalls, loses by 150 | fast early, plateaus |
-| V60 | Simulation video, 96x96, stiffness 10, 120 steps, 60 iterations per step (seed-0 models) | learned keeps up | median share of each step undone: L-BFGS 0.00%, 3-step memory 0.00%, GD 2%, AdamW 4%, base 46%, no memory 100%, cloth model blows up | **qualifies H1**: base struggles on smooth starts |
-| V20 | same, 20 iterations per step | — | L-BFGS 0.01%; AdamW 60%, 3-step 90%, base 94%, no memory 100%, GD 105%, cloth 117% | only L-BFGS copes |
-| VST | same, 60 iterations, stiffness 300 | — | L-BFGS 0%; 3-step 51%, AdamW 71%, GD 85%, base 95%, no memory 100%, cloth diverges | only L-BFGS copes |
+| V60 | Simulation video, 96x96, stiffness 10, 120 steps, 60 iterations per step (seed-0 models) | learned keeps up | median share of each step undone: L-BFGS 0.00%, 3-step memory 0.00%, GD 2%, AdamW 4%, base 46%, no memory 100%, cloth model blows up | explained by M01: the memory reset |
+| V20 | same, 20 iterations per step | — | L-BFGS 0.01%; AdamW 60%, 3-step 90%, base 94%, no memory 100%, GD 105%, cloth 117% | only L-BFGS copes when memory is reset; see M01 |
+| VST | same, 60 iterations, stiffness 300 | — | L-BFGS 0%; 3-step 51%, AdamW 71%, GD 85%, base 95%, no memory 100%, cloth diverges | only L-BFGS copes when memory is reset; carried version not run yet |
+| M01 | Carry the network's memory across time steps, no retraining (videos: L4, one start, seed-0 models; check: `results/memory_check/`, 3 seeds x 4 starts, 32x32 grid, same machine) | base improves a lot; below 10% in V60 means the reset explains most of the gap | V60: base **46% → 0.01%**, 3-step 0.00%, L-BFGS 0.00%, GD 2.4%, AdamW diverges (was 4%). V20: base **94% → 3.0%**, 3-step 90% → 1.8%, L-BFGS 0.19%, GD 104%, AdamW 99.7%. Check at 20 iterations: reset 66-97%, carried 0.2-0.5%, L-BFGS 0.0-0.4%; at 60 nearly all solves converge either way | **bar met: the memory reset explains most of the gap** |
+| G01 | Training on a Colab L4 | 8,000 steps under 10 min | 2.0 min at batch 8 (15 ms per step); same time per step up to batch 32, 22.5 ms at 64 | **bar met**; batch stays 8 so runs stay comparable |
+| T01 | Time the solvers on the L4 | report what it shows | ms per iteration, learned / L-BFGS / GD: 3.6 / 5.5 / 2.1 (32), 6.6 / 5.3 / 2.1 (64), 6.7 / 5.4 / 2.2 (128); on CPU 15.2 / 4.0 / 1.2 (32) | the GPU removes most of the learned solver's cost penalty |
 
-## Where things stand (2026-12-20)
+## GPU replication (Colab L4, 2026-12-20)
 
-- **Benchmark (random starts):** the recipe carries over. With Muon, the learned solver is 2.5x (60 iterations) to 6x (150) ahead of the best classical solver; learned-then-L-BFGS is the most accurate overall. Memory and the learned step size are essential; Muon is essential; 3-step memory is ~3x better late.
-- **Simulation (smooth starts):** L-BFGS wins. The likely cause is training only on random starts (distribution shift). 3-step memory is the exception at 60 iterations per step.
-- **Cost:** on CPU, 15 ms per learned iteration against 1.2 (GD) and 4 (L-BFGS); no GPU timing yet.
-- **Why the simulation gap (checked in NeDO's code):** NeDO trains on episodes of 1 to 128 time steps with 10, 20 or 30 iterations each, starts each time step from its own previous result, and keeps the network's memory (including the learned step size) across time steps. We trained on single solves from random noise and reset the memory every time step, in training and in the videos. So we have not yet reproduced NeDO's training recipe.
-- **Hypotheses:** H1 supported from 60 iterations, qualified by the videos; H2 partly (short horizons hurt late, very long hurt early, no stability gain because base was stable); H3 supported; H4 supported.
+Laxman retrained 30 of the 33 runs on the GPU (all but the polar control), same configs and seed numbers. The GPU draws different training problems, so this is a second sample of each variant, though not fully independent (same initial weights). Medians over 3 seeds, main setting; the tables are in the outputs of `notebooks/colab.ipynb`.
+
+| Variant | @60 CPU / GPU | @150 CPU / GPU | @500 CPU / GPU | Holds up? |
+|---|---|---|---|---|
+| base | 4.6e-3 / 6.6e-3 | 4.0e-4 / 4.5e-4 | 4.1e-7 / 3.3e-7 | yes, but the lead at 60 is 1.7x to 2.5x |
+| history3 | 4.4e-3 / 4.2e-3 | 2.8e-4 / 3.3e-4 | 1.2e-7 / 2.5e-7 | **"3x better late" does not**: 1.3x on GPU |
+| per_node | 6.9e-3 / 4.9e-3 | 2.9e-4 / 2.5e-4 | 1.2e-7 / 1.8e-7 | better late (3x, then 1.8x); "worse early" does not |
+| fixed_scale | 9.1e-3 / 7.7e-3 | 1.2e-3 / 1.0e-3 | 8.2e-4 / 8.3e-4 | yes, stalls |
+| no_history | 3.5e-2 / 3.0e-2 | 1.6e-2 / 1.6e-2 | 1.4e-2 / 7.6e-3 | yes, stalls |
+| h30 | 9.6e-3 / 1.3e-2 | 5.0e-3 / 2.5e-3 | 4.2e-4 / 1.5e-4 | yes, much worse late |
+| h120 | 4.8e-3 / 7.8e-3 | 3.1e-4 / 4.6e-4 | 3.3e-7 / 4.1e-7 | yes, about equal to base |
+| h240 | 1.5e-2 / 1.1e-2 | 7.8e-4 / 8.4e-4 | 1.4e-6 / 1.2e-6 | yes, slow early, no late gain |
+| adamw 1e-3 | 1.0e-2 / 1.0e-2 | 4.6e-3 / 2.7e-3 | 1.1e2 / 1.4e-3 | far worse than Muon both times; the blow-up depends on the seed |
+| adamw 3e-4 | 9.0e-3 / 9.9e-3 | 2.0e-3 / 1.6e-3 | 2.0e-4 / 1.4e-4 | yes, about 4x to 5x worse than Muon @150 |
+| base + L-BFGS | 8.7e-3 / 1.2e-2 | 9.6e-4 / 7.9e-4 | 1.5e-10 / 1.0e-10 | yes, most accurate |
+
+## Where things stand (2026-12-20, after the GPU run)
+
+- **Benchmark (random starts):** the recipe carries over and replicates. The learned solver is 1.7x to 2.5x ahead of the best classical solver at 60 iterations and 5x to 6x at 150; learned-then-L-BFGS is the most accurate overall. Memory, the learned step size and Muon are essential. 3-step memory is at most slightly better than 1-step.
+- **Simulation (smooth starts):** the earlier failure came from resetting the memory at each time step. With memory carried, as NeDO does, and **no retraining**, the base model matches L-BFGS at 60 iterations per step and leaves 3% undone at 20 (L-BFGS 0.2%). Training only on random starts was not the main problem.
+- **Limits:** carrying memory does not rescue every model. The AdamW model (one unstable seed) now diverges at 60 iterations per step, and the cloth model still blows up. Stiffness 300 with memory carried has not been run.
+- **Cost (L4, batch 16; 4 problems at grid 128):** per iteration the learned solver takes 3.6 ms on a 32 grid against 5.5 for L-BFGS and 2.1 for GD, and 6.6 against 5.3 and 2.1 on 64 and 128 grids. So on the small grid it beats L-BFGS in seconds too, but tuned GD remains cheapest per iteration and is competitive in seconds. One timing run each.
+- **Training recipe:** we still train on single solves from random noise, unlike NeDO's episodes of 1 to 128 time steps. The report must say so, but also that it was not needed at stiffness 10.
+- **Hypotheses:** H1 supported from 60 iterations; H2 partly (short horizons hurt late, very long hurt early); H3 supported, and strengthened by M01 (memory matters across time steps too); H4 supported.
 
 ## Planned
 
 | ID | Idea | Expected | Bar (set before running) | Priority |
 |---|---|---|---|---|
-| M01 | Carry the network's memory across time steps in the video simulations (existing models, no retraining), as NeDO does | base improves a lot at 20 iterations per step, where resetting the step size to 1e-4 wastes most of the budget | informative either way: report the change in median undone for V60 and V20 (base now 46% and 94%). A drop below 10% in V60 means the memory reset explains most of the gap | **first**, about 20 min per video |
-| G01 | Run training and videos on Colab Pro (GPU) | faster runs | an 8,000-step base run takes under 10 minutes; if not, raise batch size (and retrain base at that batch for fair comparison) | before S01 |
-| S01 | NeDO-style training across time steps: episodes of 1 to 32 time steps (unlocked gradually), 10/20/30 iterations per step, memory carried, next step from own result | fixes the simulation failure | V60 with memory carried: median undone ≤ 5%, **and** V20 better than the current best learned (AdamW 60%), **and** main benchmark @150 ≤ 6e-4 (at most 1.5x worse than base) | after M01 and G01, 3 seeds, if time allows before Dec 22 |
-| T01 | Time the learned solver and L-BFGS on a GPU (Colab T4 or HPC A100) at 32, 64, 128 grids | learned closer to classical in seconds | report whatever it shows | before the report if possible |
+| VST-carry | Stiffness 300 video with memory carried (notebook section 6, last cell) | base improves, maybe not to L-BFGS's level | base below 10% undone (was 95%) means memory fixes the stiff case too; otherwise stiffness is a real limit to report | next Colab session, about 15 min |
+| S01 | NeDO-style training across time steps: episodes of 1 to 32 time steps (unlocked gradually), 10/20/30 iterations per step, memory carried, next step from own result | fixes the simulation failure | V60 with memory carried: median undone ≤ 5%, **and** V20 better than the current best learned (AdamW 60%), **and** main benchmark @150 ≤ 6e-4 (at most 1.5x worse than base) | **optional**: M01 met all three parts of this bar without retraining (0.01%, 3.0%, 4.0e-4). If run anyway, set a new bar first, such as beating base's 3.0% in V20 |
 | R01 | Report figures: convergence (main, ablation, horizon), training curves, limits table, video stills | — | — | **required** |
