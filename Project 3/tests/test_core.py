@@ -195,8 +195,9 @@ def test_failed_episode_is_replaced():
     assert torch.isfinite(pool.n).all() and pool.resets == 5 + 3
 
 
-def test_interrupted_training_resumes_exactly(tmp_path, monkeypatch):
-    cfg = load_config(None, EPISODES + ["steps=24", "val_every=12", "ckpt_every=8"])
+@pytest.mark.parametrize("extra", [[], ["field_share=0.7", "field_pixel=[3, 4]"]])
+def test_interrupted_training_resumes_exactly(tmp_path, monkeypatch, extra):
+    cfg = load_config(None, EPISODES + ["steps=24", "val_every=12", "ckpt_every=8"] + extra)
     whole = train(cfg, tmp_path / "whole", "cpu", quiet=True).state_dict()
     advance, calls = EpisodePool.advance, []
 
@@ -308,3 +309,25 @@ def test_field_keeps_the_crystal_moving():
         assert not rollout(start, solve, 20, score_every=30, field=field)["failed"].any()
         moved[name] = sum(seen[-5:])
     assert moved["driven"] > 5 * moved["still"]
+
+
+def test_training_episodes_get_a_field_that_switches_with_the_time_step():
+    cfg = load_config(None, EPISODES + ["field_share=0.5", "pool_size=40", "horizons=[8]", "iteration_budgets=[1]",
+                                        "batch_size=40", "field_pixel=[4, 4]", "field_hold=[2, 2]"])
+    pool = EpisodePool(cfg, LearnedOptimizer(width=16), torch.device("cpu"), torch.float64)
+    with_field = [i for i, s in enumerate(pool.slots) if s["field"]]
+    assert 10 < len(with_field) < 30                                     # about half of them
+    seen = []
+    for k in range(1, 5):
+        problem, n, state = pool.batch()
+        assert torch.equal(problem.field, pool.field[pool.picked])
+        strength = pool.field.square().sum(-1)
+        for i, slot in enumerate(pool.slots):
+            assert torch.allclose(strength[i], torch.tensor(slot["field"]["strength"] if slot["field"] else 0.0,
+                                                            dtype=torch.float64))
+        seen.append(pool.field.clone())
+        pool.advance(n, state, torch.zeros(40, dtype=torch.bool), k)
+    i = with_field[0]
+    changed = [not torch.equal(a[i], b[i]) for a, b in zip(seen, seen[1:])]
+    assert any(changed)
+    assert not (seen[0][i] == seen[2][i]).all(-1).any()                  # after 2 steps every pixel has turned once

@@ -106,16 +106,15 @@ def fixed_problem(split, batch, size, kappa, beta, kind="nematic", dtype=torch.f
                    torch.full((batch,), float(beta), dtype=dtype), kind)
 
 
-def display_field(split, batch, size, strength, pixel=16, turn=60.0, hold=5, dtype=torch.float64, device="cpu"):
+def pixel_field(g, batch, size, strength, pixel=16, turn=60.0, hold=5, dtype=torch.float64, device="cpu"):
     """The electric field of a small display whose pixels keep switching: our counterpart to the moving
     body that keeps pushing NeDO's cloth.
 
     Returns field(s) for time step s = 1, 2, ..., shape (B, size, size, 3), squared length `strength`.
     Pixels are `pixel` nodes wide. Each one turns its field by `turn` degrees every `hold` time steps, with
     its own starting angle, sense of rotation and timing, so some pixels switch at every time step and walls
-    keep forming between neighbours. The fields of one simulation share a random plane. The seeds are kept
-    away from the ones the random starts use."""
-    g = torch.Generator().manual_seed(SPLIT_SEED[split] + 500_000 + size)
+    keep forming between neighbours. The fields of one simulation share a random plane. `g` is the CPU
+    generator all of this is drawn from."""
     u, v = torch.randn(2, batch, 1, 1, 3, generator=g, dtype=dtype)
     u = u / u.norm(dim=-1, keepdim=True)
     v = v - (v * u).sum(-1, keepdim=True) * u
@@ -130,3 +129,8 @@ def display_field(split, batch, size, strength, pixel=16, turn=60.0, hold=5, dty
         angle = angle.repeat_interleave(pixel, 1).repeat_interleave(pixel, 2)[:, :size, :size, None]
         return angle.cos() * u + angle.sin() * v
     return field
+
+
+def display_field(split, batch, size, strength, **kw):
+    """Reproducible pixel_field for validation and test, with seeds away from the ones the random starts use."""
+    return pixel_field(torch.Generator().manual_seed(SPLIT_SEED[split] + 500_000 + size), batch, size, strength, **kw)

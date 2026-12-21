@@ -37,7 +37,8 @@ def last_line(log):
     line = (log.read_text().strip().splitlines() or ["starting"])[-1]
     if not line.startswith("step="):
         return line[:300]
-    keep = ("step", "val_res@150", "val_failed", "rejected", "val_sim_undone", "val_sim_failed", "minutes_left")
+    keep = ("step", "val_res@150", "val_failed", "rejected", "val_sim_undone", "val_sim_failed",
+            "val_field_undone", "val_field_failed", "minutes_left")
     return " ".join(part for part in line.split() if part.split("=")[0] in keep)
 
 

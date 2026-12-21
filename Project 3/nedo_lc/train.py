@@ -12,7 +12,7 @@ import torch
 import yaml
 
 from .model import LearnedOptimizer, State, load_nedo_cloth_weights, save_model
-from .problem import SPLIT_SEED, Problem, fixed_problem, log_uniform, random_field
+from .problem import SPLIT_SEED, Problem, display_field, fixed_problem, log_uniform, pixel_field, random_field
 from .rollout import rollout
 from .solvers import solve_learned
 
@@ -32,6 +32,9 @@ DEFAULTS = dict(
     lr_end=0.0,                      # the cosine schedule ends here
     dtype="float32",                 # precision of the physics; the network always runs in float32
     ckpt_every=0,                    # save a resume point this often (episodes only)
+    field_share=0.0,                 # share of episodes with an electric field whose pixels keep switching
+    log10_field=[-2.0, -1.0],        # its strength; pixel width in nodes, turn in degrees and time steps
+    field_pixel=[6, 16], field_turn=[30, 90], field_hold=[2, 8],   # between turns: whole numbers in these ranges
 )
 
 
@@ -127,6 +130,7 @@ class EpisodePool:
         self.n0 = torch.zeros(P, N, N, 3, device=device, dtype=dtype)
         self.n = self.n0.clone()
         self.kappa, self.beta = (torch.ones(P, device=device, dtype=dtype) for _ in range(2))
+        self.field = torch.zeros_like(self.n) if cfg["field_share"] else None
         self.state = model.initial_state(self.n)
         self.slots, self.picked, self.resets, self.rejected = [None] * P, None, 0, 0
         self.reset(range(P), 0)
@@ -160,6 +164,30 @@ class EpisodePool:
         self.beta[where] = log_uniform(k, *c["log10_beta"], self.g).to(self.device, self.dtype)
         self._store(where, self.model.initial_state(start))
         self.resets += k
+        if self.field is not None:
+            for i in slots:
+                self.slots[i]["field"] = self.draw_field()
+            self.set_field(slots)
+
+    def draw_field(self):
+        """Settings of one episode's switching field, or None. The seed fixes everything else about it."""
+        c = self.cfg
+        if torch.rand((), generator=self.g).item() >= c["field_share"]:
+            return None
+        whole = {k: self.draw(range(c[f"field_{k}"][0], c[f"field_{k}"][1] + 1)) for k in ("pixel", "turn", "hold")}
+        return dict(whole, strength=log_uniform(1, *c["log10_field"], self.g).item(),
+                    seed=int(torch.randint(2 ** 31, (), generator=self.g)))
+
+    def set_field(self, slots):
+        """Bring the field of these slots to their current time step."""
+        for i in slots:
+            slot, spec = self.slots[i], dict(self.slots[i]["field"] or {})
+            if not spec:
+                self.field[i] = 0
+                continue
+            g = torch.Generator().manual_seed(spec.pop("seed"))
+            now = slot["horizon"] - slot["steps_left"] + 1
+            self.field[i] = pixel_field(g, 1, self.cfg["grid"], dtype=self.dtype, **spec)(now)[0].to(self.device)
 
     def _store(self, where, state):
         for name in ("grads", "updates", "log_scale"):
@@ -169,7 +197,8 @@ class EpisodePool:
         self.picked = torch.randperm(len(self.slots), generator=self.g)[:self.cfg["batch_size"]].tolist()
         w = torch.tensor(self.picked, device=self.device)
         s = self.state
-        return (Problem(self.n0[w], self.kappa[w], self.beta[w], self.cfg["kind"]), self.n[w],
+        return (Problem(self.n0[w], self.kappa[w], self.beta[w], self.cfg["kind"],
+                        None if self.field is None else self.field[w]), self.n[w],
                 State(s.grads[w], s.updates[w], s.log_scale[w]))
 
     def advance(self, n, state, failed, step=0):
@@ -193,12 +222,15 @@ class EpisodePool:
         if moving:
             m = torch.tensor(moving, device=self.device)
             self.n0[m] = self.n[m]                   # the memory in self.state is left as it is
+            if self.field is not None:
+                self.set_field(moving)
         self.reset(new_episode, step)
 
     def state_dict(self):
         s = self.state
         return dict(n0=self.n0, n=self.n, kappa=self.kappa, beta=self.beta, grads=s.grads, updates=s.updates,
-                    log_scale=s.log_scale, slots=self.slots, resets=self.resets, rejected=self.rejected, rng=self.g.get_state())
+                    log_scale=s.log_scale, slots=self.slots, resets=self.resets, rejected=self.rejected, rng=self.g.get_state(),
+                    field=self.field)
 
     def load_state_dict(self, d):
         for name in ("n0", "n", "kappa", "beta"):
@@ -206,6 +238,7 @@ class EpisodePool:
         self.state = State(*(d[k].to(self.device) for k in ("grads", "updates", "log_scale")))
         self.slots, self.resets, self.rejected = d["slots"], d["resets"], d["rejected"]
         self.g.set_state(d["rng"].cpu())
+        self.field = None if d["field"] is None else d["field"].to(self.device)
 
 
 def validate_simulation(model, cfg, device):
@@ -213,8 +246,14 @@ def validate_simulation(model, cfg, device):
     model.eval()
     start = fixed_problem("val", 4, cfg["grid"], 10.0, cfg["val_beta"], cfg["kind"]).to(device)
     r = rollout(start, lambda p, st: solve_learned(p, model, 20, state=st), steps=24, score_every=6, polish=80)
+    out = {"val_sim_undone": r["undone"].nanmedian().item(), "val_sim_failed": r["failed"].double().mean().item()}
+    if cfg["field_share"]:                           # the same with a switching field, at stiffness 30
+        start = fixed_problem("val", 4, cfg["grid"], 30.0, cfg["val_beta"], cfg["kind"]).to(device)
+        field = display_field("val", 4, cfg["grid"], 0.05, dtype=start.n0.dtype, device=device)
+        r = rollout(start, lambda p, st: solve_learned(p, model, 20, state=st), steps=24, score_every=6, polish=300, field=field)
+        out |= {"val_field_undone": r["undone"].nanmedian().item(), "val_field_failed": r["failed"].double().mean().item()}
     model.train()
-    return {"val_sim_undone": r["undone"].nanmedian().item(), "val_sim_failed": r["failed"].double().mean().item()}
+    return out
 
 
 def validate(model, cfg, device):
