@@ -65,3 +65,59 @@ grid64     timestep        learned                4.3e-02   1.0e-02   9.9e-04   
 grid64     base            learned                2.2e-02   6.3e-03   1.4e-03   2.6e-04   1.9e-05       +0.72%
 grid64     nedo_full       learned                3.5e-02   8.7e-03   9.9e-04   2.2e-05   9.8e-08       +0.74%
 grid64     single_long     learned                2.0e-02   6.9e-03   8.1e-04   1.1e-04   1.1e-06       +2.76%
+
+
+Every training seed, and the safeguard rows (sim_safe_*), same day.
+
+share undone (share of simulations that failed), seeds 0, 1, 2
+sim_k10
+   20 learned   ablation/history3    0.933% (0%)  0.791% (0%)  0.921% (0%)
+   20 learned   episodes/timestep    0.299% (12%)  0.162% (0%)  0.164% (12%)
+   20 learned   main/base            0.653% (0%)  0.834% (0%)  0.604% (0%)
+   20 learned   nedo/nedo_full       0.012% (0%)  0.008% (0%)  0.013% (0%)
+   20 learned   nedo/single_long     0.395% (0%)  0.277% (0%)  0.299% (0%)
+   60 learned   ablation/history3    0.000% (0%)  0.000% (0%)  0.000% (0%)
+   60 learned   episodes/timestep    0.000% (25%)  0.000% (25%)  0.024% (38%)
+   60 learned   main/base            0.000% (0%)  0.000% (0%)  0.000% (0%)
+   60 learned   nedo/nedo_full       0.000% (0%)  0.000% (0%)  0.000% (0%)
+   60 learned   nedo/single_long     0.000% (25%)  0.000% (0%)  0.000% (0%)
+sim_k30
+   20 learned   ablation/history3    7.184% (0%)  7.053% (0%)  9.029% (0%)
+   20 learned   episodes/timestep    8.823% (12%)  20.824% (25%)  7.336% (0%)
+   20 learned   main/base            12.884% (0%)  13.512% (0%)  13.048% (0%)
+   20 learned   nedo/nedo_full       2.803% (0%)  3.412% (0%)  5.070% (0%)
+   20 learned   nedo/single_long     99.080% (62%)  14.550% (0%)  68.841% (25%)
+   60 learned   ablation/history3    0.177% (0%)  0.136% (0%)  0.228% (0%)
+   60 learned   episodes/timestep    0.070% (0%)  0.104% (12%)  0.036% (12%)
+   60 learned   main/base            0.265% (0%)  0.269% (0%)  0.259% (0%)
+   60 learned   nedo/nedo_full       0.003% (0%)  0.003% (0%)  0.007% (0%)
+   60 learned   nedo/single_long     94.132% (50%)  0.128% (12%)  0.139% (25%)
+sim_k300
+   20 learned   ablation/history3    66.065% (0%)  66.916% (0%)  71.887% (0%)
+   20 learned   episodes/timestep    75.067% (12%)  72.088% (12%)  70.182% (25%)
+   20 learned   main/base            71.633% (0%)  75.163% (0%)  73.702% (0%)
+   20 learned   nedo/nedo_full       60.499% (0%)  56.405% (0%)  59.711% (0%)
+   20 learned   nedo/single_long     99.904% (62%)  68.881% (0%)  95.861% (12%)
+   60 learned   ablation/history3    29.602% (0%)  30.307% (0%)  39.936% (0%)
+   60 learned   episodes/timestep    34.562% (12%)  31.867% (12%)  31.818% (38%)
+   60 learned   main/base            36.585% (12%)  37.757% (0%)  41.755% (0%)
+   60 learned   nedo/nedo_full       25.736% (0%)  18.998% (0%)  22.423% (0%)
+   60 learned   nedo/single_long     inf% (62%)  32.356% (0%)  96.901% (50%)
+sim_safe_k10
+   20 learned   episodes/timestep    0.299% (12%)  0.162% (0%)  0.164% (12%)
+   20 learned   nedo/single_long     0.395% (0%)  0.277% (0%)  0.299% (0%)
+   20 safeguard episodes/timestep    0.271% (0%)  0.395% (0%)  0.210% (0%)
+   20 safeguard nedo/single_long     90.869% (0%)  34.499% (0%)  31.202% (0%)
+   60 learned   episodes/timestep    0.000% (25%)  0.000% (25%)  0.024% (38%)
+   60 learned   nedo/single_long     0.000% (25%)  0.000% (0%)  0.000% (0%)
+   60 safeguard episodes/timestep    0.000% (0%)  0.000% (0%)  0.000% (0%)
+   60 safeguard nedo/single_long     0.014% (0%)  0.000% (0%)  0.000% (0%)
+sim_safe_k30
+   20 learned   episodes/timestep    8.823% (12%)  20.824% (25%)  7.336% (0%)
+   20 learned   nedo/single_long     99.080% (62%)  14.550% (0%)  68.841% (25%)
+   20 safeguard episodes/timestep    9.252% (0%)  10.048% (0%)  7.389% (0%)
+   20 safeguard nedo/single_long     97.574% (0%)  21.343% (0%)  65.246% (0%)
+   60 learned   episodes/timestep    0.070% (0%)  0.104% (12%)  0.036% (12%)
+   60 learned   nedo/single_long     94.132% (50%)  0.128% (12%)  0.139% (25%)
+   60 safeguard episodes/timestep    0.074% (0%)  0.093% (0%)  0.039% (0%)
+   60 safeguard nedo/single_long     80.480% (0%)  80.316% (0%)  61.163% (0%)

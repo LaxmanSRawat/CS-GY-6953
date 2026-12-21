@@ -23,8 +23,8 @@
 
 Laxman wants the execution as strong as possible, with something substantial to show the professor, and wants S01 done.
 
-1. **Finish S01:** test scoring is done (2026-12-21; `results/gpu/s01_tables.txt`, verdicts in `strategies.md`). NeDO's full recipe is the best learned model. Left: per-seed values from the Drive `sim_k*/sim.csv` files, and the safeguard rows for `timestep` and `single_long`.
-2. **VST-carry:** last cell of notebook section 6.
+1. **S01 is finished** (2026-12-21; `results/gpu/s01_tables.txt`, verdicts in `strategies.md`). NeDO's full recipe (`nedo/nedo_full`) is the best learned model and met its bar in all three seeds; it beats L-BFGS in simulations only at stiffness 10 with 20 iterations per step.
+2. **VST-carry** (last cell of notebook section 6): low priority, because the S01 scoring already shows base failing at stiffness 300 with memory carried.
 3. **Bring the Drive files into the repo:** `results/`, `runs/episodes`, `runs/nedo` and `videos/*.mp4` from `MyDrive/nedo_lc`; GPU results go in `results/gpu/` so Yathin's CPU results stay.
 4. **Next idea (S02), not started:** a driven simulation, with an electric field that switches direction over time, as in an LCD pixel. It is our counterpart to the moving body that keeps pushing NeDO's cloth.
 5. **Report**, due 2026-12-22 23:59 ET. Then merge `project3` into `main`.
