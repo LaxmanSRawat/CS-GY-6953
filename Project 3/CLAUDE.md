@@ -23,7 +23,7 @@
 
 Laxman wants the execution as strong as possible, with something substantial to show the professor, and wants S01 done.
 
-1. **S01a and S01b on Colab** (notebook section 8): `episodes` (3 runs, minutes), then `nedo` (6 runs of 500,000 steps side by side, hours; they resume after a disconnect), then the two scoring cells. Bars in `strategies.md`.
+1. **Score S01a and S01b on Colab:** all 9 runs are trained (2026-12-21, models in Drive). Still to run: the two scoring cells at the end of notebook section 8. Bars and the training check are in `strategies.md`.
 2. **VST-carry:** last cell of notebook section 6.
 3. **Bring the Drive files into the repo:** `results/`, `runs/episodes`, `runs/nedo` and `videos/*.mp4` from `MyDrive/nedo_lc`; GPU results go in `results/gpu/` so Yathin's CPU results stay.
 4. **Next idea (S02), not started:** a driven simulation, with an electric field that switches direction over time, as in an LCD pixel. It is our counterpart to the moving body that keeps pushing NeDO's cloth.
