@@ -37,3 +37,19 @@ The running log of Project 3. Each session appends what was done, what worked, w
 **Git and context.** Wrote this file, `strategies.md` and `CLAUDE.md` for Project 3, and marked Project 3 active in the root `CLAUDE.md`. None of it, nor the videos and video code, is committed yet.
 
 **Open.** M01, G01, S01 and T01 (in that order), then the report (due 2026-12-22 23:59 ET); merge `project3` into `main`; commit the videos, video code and context files.
+
+## Session 4, 2026-12-21 (Yathin with Claude): S02a on the switching display
+
+Laxman's S01 work and the Colab runs (session 4 in `CLAUDE.md`) are not logged in this file yet.
+
+**Setup.** Rebased onto Laxman's `project3` (a9e4c213). Ran S02a on Yathin's Mac (CPU, one job at a time, about 35 minutes each) with `rollout.py`: `nedo_full`, `single_long` and the GPU `base` (3 seeds each) against tuned GD and L-BFGS, 8 test simulations, 64x64, 60 steps, field strength 0.05, 20 iterations per step, memory carried. Laxman ran the same scoring on his Mac at the same time and pushed it, so my numbers are a rerun; the two agree closely (for example the safeguard at stiffness 10: 0.13 / 0.086 / 0.15% against his 0.13 / 0.07 / 0.13%).
+
+**Results.** Tables and verdicts are in `strategies.md` (S02a plain, S02a safeguard, S02a-high). `nedo_full` leaves 0.06-0.09% undone at stiffness 10 against 1.8% for the better L-BFGS, and 7.3-10.9% at stiffness 30 against 18.8%, but 38% and 12% of simulations fail in seeds 0 and 1 at stiffness 30. The safeguard removes every failure (9.7-11.4% at stiffness 30; 0.09-0.15% at 10) but seed 2 at stiffness 30 is then behind `single_long` (11.4% against 9.6%). Bars: (1) no failures missed without the safeguard, (2) beats L-BFGS met, (3) beats `single_long` and `base` met without the safeguard.
+
+**Higher stiffness.** Added `f100` and `f300` to `SETTINGS`. A 500-iteration polish matches a 3000-iteration one to about 2e-12 of the energy drop at stiffness 30, 100 and 300 on 2 problems. With the safeguard, `nedo_full` leaves 41-46% (stiffness 100) and 53-57% (300) undone against 53% and 61% for the better L-BFGS, with no failures; plain, it fails in 88% and 25% of simulations in two seeds at stiffness 100 and 62% in one seed at 300. Every solver leaves 40-60% undone at 20 iterations.
+
+**Problems.** The first `pkill` of a plain-only run also killed a waiting shell whose command line matched; the plain run was aborted after 2 rows and kept as `results/field_high_plain_aborted/`. A later run at 60 and 150 iterations (S02c) was stopped when the session ended and wrote nothing.
+
+**Decisions.** After rebasing, Laxman's own S02a rows and the S02b training were already on the branch, so my rows are marked as a rerun (S02a-rep). The safeguard alone removes the failures, and the failure pattern looks like instability, not missing field knowledge, but this is a guess and was not tested.
+
+**Open.** S02b results (Laxman's retraining on Colab); S02c (60 and 150 iterations, `f100 f300`, safeguard); R01 report figures; the report (due 2026-12-22 23:59 ET); merge `project3` into `main`.

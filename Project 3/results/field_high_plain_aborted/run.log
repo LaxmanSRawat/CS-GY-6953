@@ -1,0 +1,1 @@
+f100, 20 iterations: tuned GD, memory carried {'step': 2.0, 'momentum': 0.8}, reset {'step': 1.5, 'momentum': 0.8}

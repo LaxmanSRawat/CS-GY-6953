@@ -28,7 +28,8 @@ from .solvers import GD_MOMENTA, GD_STEPS, solve_gd, solve_lbfgs, solve_learned
 # grid, kappa, beta, field strength. The f settings have an electric field whose pixels keep switching, so the
 # crystal never settles; 0.05 makes the walls between pixels about 4 nodes wide.
 SETTINGS = {"k10": (64, 10.0, 1.0, 0.0), "k30": (64, 30.0, 1.0, 0.0), "k300": (64, 300.0, 1.0, 0.0),
-            "f10": (64, 10.0, 1.0, 0.05), "f30": (64, 30.0, 1.0, 0.05)}
+            "f10": (64, 10.0, 1.0, 0.05), "f30": (64, 30.0, 1.0, 0.05), "f100": (64, 100.0, 1.0, 0.05),
+            "f300": (64, 300.0, 1.0, 0.05)}
 FIELDS = ("setting", "budget", "solver", "run", "memory", "undone", "undone_worst_start", "residual", "failed",
           "ms_per_iteration")
 
