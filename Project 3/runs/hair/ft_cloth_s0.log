@@ -1,0 +1,23 @@
+=== runs/hair/ft_cloth_s0
+step=2000 train_seconds=105.69 train_failures=0 rejected=0 val_res@30=4.14e-02 val_res@60=3.01e-02 val_res@150=1.32e-02 val_res@300=3.54e-03 val_failed=0.00e+00 val_sim_undone=3.43e-01 val_sim_failed=0.00e+00 minutes_left=33
+step=4000 train_seconds=206.88 train_failures=0 rejected=0 val_res@30=3.64e-02 val_res@60=1.73e-02 val_res@150=3.19e-03 val_res@300=4.88e-04 val_failed=0.00e+00 val_sim_undone=1.96e-01 val_sim_failed=0.00e+00 minutes_left=31
+step=6000 train_seconds=307.58 train_failures=0 rejected=0 val_res@30=4.54e-02 val_res@60=2.29e-02 val_res@150=5.52e-03 val_res@300=8.77e-04 val_failed=0.00e+00 val_sim_undone=8.03e-02 val_sim_failed=0.00e+00 minutes_left=29
+step=8000 train_seconds=406.83 train_failures=0 rejected=0 val_res@30=4.00e-02 val_res@60=2.12e-02 val_res@150=5.37e-03 val_res@300=8.07e-04 val_failed=0.00e+00 val_sim_undone=1.44e-01 val_sim_failed=0.00e+00 minutes_left=27
+step=10000 train_seconds=504.93 train_failures=0 rejected=0 val_res@30=2.94e-02 val_res@60=7.86e-03 val_res@150=1.22e-03 val_res@300=2.66e-04 val_failed=0.00e+00 val_sim_undone=2.87e-02 val_sim_failed=0.00e+00 minutes_left=25
+step=12000 train_seconds=602.51 train_failures=0 rejected=0 val_res@30=3.44e-02 val_res@60=9.06e-03 val_res@150=1.34e-03 val_res@300=2.08e-04 val_failed=0.00e+00 val_sim_undone=4.66e-02 val_sim_failed=0.00e+00 minutes_left=23
+step=14000 train_seconds=700.05 train_failures=0 rejected=0 val_res@30=2.91e-02 val_res@60=8.10e-03 val_res@150=1.06e-03 val_res@300=2.47e-04 val_failed=0.00e+00 val_sim_undone=3.47e-02 val_sim_failed=0.00e+00 minutes_left=22
+step=16000 train_seconds=796.73 train_failures=0 rejected=0 val_res@30=3.21e-02 val_res@60=1.16e-02 val_res@150=1.60e-03 val_res@300=1.83e-04 val_failed=0.00e+00 val_sim_undone=2.28e-02 val_sim_failed=0.00e+00 minutes_left=20
+step=18000 train_seconds=893.22 train_failures=0 rejected=0 val_res@30=3.26e-02 val_res@60=8.86e-03 val_res@150=1.19e-03 val_res@300=1.48e-04 val_failed=0.00e+00 val_sim_undone=3.01e-02 val_sim_failed=0.00e+00 minutes_left=18
+step=20000 train_seconds=989.13 train_failures=0 rejected=0 val_res@30=3.23e-02 val_res@60=8.84e-03 val_res@150=9.80e-04 val_res@300=1.00e-04 val_failed=0.00e+00 val_sim_undone=7.33e-02 val_sim_failed=0.00e+00 minutes_left=16
+step=22000 train_seconds=1085.37 train_failures=0 rejected=0 val_res@30=2.59e-02 val_res@60=6.30e-03 val_res@150=8.11e-04 val_res@300=1.53e-04 val_failed=0.00e+00 val_sim_undone=1.71e-02 val_sim_failed=0.00e+00 minutes_left=15
+step=24000 train_seconds=1182.29 train_failures=0 rejected=0 val_res@30=3.05e-02 val_res@60=8.03e-03 val_res@150=8.43e-04 val_res@300=1.14e-04 val_failed=0.00e+00 val_sim_undone=3.09e-02 val_sim_failed=0.00e+00 minutes_left=13
+step=26000 train_seconds=1278.99 train_failures=0 rejected=0 val_res@30=2.83e-02 val_res@60=7.72e-03 val_res@150=8.18e-04 val_res@300=1.22e-04 val_failed=0.00e+00 val_sim_undone=2.00e-02 val_sim_failed=0.00e+00 minutes_left=11
+step=28000 train_seconds=1376.44 train_failures=0 rejected=0 val_res@30=2.62e-02 val_res@60=6.23e-03 val_res@150=9.62e-04 val_res@300=1.32e-04 val_failed=0.00e+00 val_sim_undone=2.14e-02 val_sim_failed=0.00e+00 minutes_left=10
+step=30000 train_seconds=1472.41 train_failures=0 rejected=0 val_res@30=2.56e-02 val_res@60=5.82e-03 val_res@150=6.27e-04 val_res@300=1.05e-04 val_failed=0.00e+00 val_sim_undone=1.86e-02 val_sim_failed=0.00e+00 minutes_left=8
+step=32000 train_seconds=1568.59 train_failures=0 rejected=0 val_res@30=2.73e-02 val_res@60=6.00e-03 val_res@150=7.39e-04 val_res@300=1.07e-04 val_failed=0.00e+00 val_sim_undone=1.57e-02 val_sim_failed=0.00e+00 minutes_left=7
+step=34000 train_seconds=1666.41 train_failures=0 rejected=0 val_res@30=2.60e-02 val_res@60=6.12e-03 val_res@150=7.08e-04 val_res@300=8.31e-05 val_failed=0.00e+00 val_sim_undone=1.50e-02 val_sim_failed=0.00e+00 minutes_left=5
+step=36000 train_seconds=1763.48 train_failures=0 rejected=0 val_res@30=2.43e-02 val_res@60=6.05e-03 val_res@150=6.92e-04 val_res@300=9.13e-05 val_failed=0.00e+00 val_sim_undone=1.54e-02 val_sim_failed=0.00e+00 minutes_left=3
+step=38000 train_seconds=1860.85 train_failures=0 rejected=0 val_res@30=2.63e-02 val_res@60=5.74e-03 val_res@150=6.32e-04 val_res@300=9.08e-05 val_failed=0.00e+00 val_sim_undone=1.43e-02 val_sim_failed=0.00e+00 minutes_left=2
+step=40000 train_seconds=1957.86 train_failures=0 rejected=0 val_res@30=2.55e-02 val_res@60=5.30e-03 val_res@150=6.50e-04 val_res@300=8.71e-05 val_failed=0.00e+00 val_sim_undone=1.43e-02 val_sim_failed=0.00e+00 minutes_left=0
+skip runs/hair/ft_cloth_s0 (finished)
+skip runs/hair/ft_cloth_s0 (finished)

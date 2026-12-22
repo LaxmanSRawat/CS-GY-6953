@@ -74,6 +74,21 @@ python -m nedo_lc.train --config configs/base.yaml --out runs/transfer/cloth_s0 
     --set init_from=external/nedo/checkpoints/2026-12-05.pt
 ```
 
+## Hair: the same recipe on new physics
+
+`nedo_lc/hair.py` puts 32 hair strands of 32 nodes on a moving head, stored as the same 32x32 grid, so the network and every solver run unchanged. Each time step is one backward-Euler step with momentum, stretching, bending, gravity, a spherical head and a push-apart between neighbouring strands; twisting is not modelled. Training follows NeDO's episodes, as in S01, either from scratch or fine-tuned from NeDO's cloth weights or one of our crystal models.
+
+```bash
+python -m nedo_lc.sweep --experiment hair --jobs 9                     # 9 runs: scratch, ft_cloth, ft_lc x 3 seeds
+python -m nedo_lc.hair_train --config configs/hair.yaml --out runs/hair/x_s0 --set init_from=cloth   # one run
+python -m nedo_lc.hair_eval bench --runs runs/hair/* --out results/hair/bench --settings main soft stiff_x10 long dense --fixes
+python -m nedo_lc.hair_eval sim --runs runs/hair/* --out results/hair/sim_h300 --settings h300 --safeguard
+python -m nedo_lc.hair_eval sim --runs runs/hair/*_s0 --out results/hair/video --settings h300 --budgets 20 \
+    --steps 240 --batch 2 --save-trajectory                            # positions for the video
+```
+
+`ft_cloth` needs `external/nedo` (see below). On NYU HPC: `bash hpc/make_bundle.sh` on the Mac, then follow the steps at the top of `hpc/submit.sh` (`setup`, `check`, `run`, `status`, `results`). One 40,000-step run takes about 20 minutes on a Mac CPU (31 ms per step).
+
 ## Pilot results
 
 `results/pilot` and `runs/pilot` hold three single-seed models trained while writing the proposal: AdamW for 4,000 steps, and Muon for 4,000 and 12,000. Regenerate the scores with:
@@ -94,6 +109,8 @@ python -m nedo_lc.evaluate --runs runs/pilot/* --out results/pilot --fixes
 | `nedo_lc/sweep.py`, `configs/experiments.yaml` | The planned runs |
 | `nedo_lc/plots.py` | Figures |
 | `nedo_lc/video.py`, `nedo_lc/video_render.py` | Simulation videos |
+| `nedo_lc/hair.py`, `hair_train.py`, `hair_eval.py` | Hair: physics, training, scoring |
+| `hpc/` | NYU HPC scripts for the hair runs |
 | `tests/` | Checks of the physics, solvers and training |
 
 Each run folder holds `config.yaml`, `log.jsonl` (validation during training) and `model.pt`. Each results folder holds `results.csv` and `curves.pt`.

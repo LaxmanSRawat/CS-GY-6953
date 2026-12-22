@@ -1,0 +1,22 @@
+h1000, 20 iterations: tuned GD, memory carried {'step': 6.0, 'momentum': 0.8}, reset {'step': 6.0, 'momentum': 0.8}
+h1000, 20 iterations per step: done
+h1000, 60 iterations: tuned GD, memory carried {'step': 6.0, 'momentum': 0.8}, reset {'step': 6.0, 'momentum': 0.8}
+h1000, 60 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+h1000      20  L-BFGS    -                                  14.831%        31.257%            1.3e-01      0%
+h1000      20  tuned GD  -                                  34.842%        38.314%            1.1e-01      0%
+h1000      20  learned   hair/ft_cloth                       8.551%              -            1.2e-01      0%
+h1000      20  learned   hair/ft_lc                          8.818%              -            1.1e-01      0%
+h1000      20  learned   hair/scratch                        8.908%              -            1.2e-01      0%
+h1000      20  safeguard hair/ft_cloth                       8.551%              -            1.2e-01      0%
+h1000      20  safeguard hair/ft_lc                          8.674%              -            1.2e-01      0%
+h1000      20  safeguard hair/scratch                        9.533%              -            1.2e-01      0%
+h1000      60  L-BFGS    -                                   0.699%         1.507%            3.7e-02      0%
+h1000      60  tuned GD  -                                  13.089%        13.712%            2.8e-02      0%
+h1000      60  learned   hair/ft_cloth                       0.759%              -            2.9e-02      0%
+h1000      60  learned   hair/ft_lc                          0.777%              -            3.1e-02      0%
+h1000      60  learned   hair/scratch                        0.782%              -            3.0e-02      0%
+h1000      60  safeguard hair/ft_cloth                       0.759%              -            2.9e-02      0%
+h1000      60  safeguard hair/ft_lc                          0.777%              -            3.1e-02      0%
+h1000      60  safeguard hair/scratch                        0.782%              -            3.1e-02      0%
