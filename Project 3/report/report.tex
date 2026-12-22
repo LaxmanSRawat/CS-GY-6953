@@ -121,7 +121,13 @@ Training needs no example solutions, because the loss after every move is the en
 
 We extended this baseline in four ways. First, we applied it to new materials, and for hair we compared three starting points: random weights, NeDO's cloth network and our own crystal network. Second, we trained a crystal network that sees the switching field in half of its simulations. Third, we added a \emph{safety check} for use after training: if the energy rises above its recent maximum, the solver undoes the move, takes one plain gradient step and clears its memory. Fourth, we tried a \emph{hand-over}, in which L-BFGS takes over after 30 learned iterations.
 
-To score a simulation, we measure the share of each time step's work that a solver leaves \emph{undone}. At 0\% the time step was solved completely, and at 100\% the solver made no progress. We find the complete solution by letting L-BFGS continue from the solver's own result until it converges. A simulation that blows up counts as infinitely bad. We also test the solvers on single time steps from random starts, which we call \emph{single problems}, and there we report how much of the starting gradient remains.
+We use two evaluation metrics, and lower is better for both. In simulations, we measure the share $u$ of a time step's work that a solver leaves \emph{undone}. On single time steps from random starts, which we call \emph{single problems}, we measure the \emph{remaining gradient} $r_k$ after $k$ iterations:
+\begin{equation}
+u=\frac{G(x_{\text{end}})-G^{*}}{G(x_{\text{start}})-G^{*}},\qquad\qquad
+r_k=\frac{\lVert\nabla G(x_k)\rVert}{\lVert\nabla G(x_0)\rVert}.
+\label{eq:metrics}
+\end{equation}
+Here $x_{\text{start}}$ and $x_{\text{end}}$ are the states before and after the solver's iterations in that time step, and $G^{*}$ is the lowest energy found when L-BFGS continues from $x_{\text{end}}$ for another 150 iterations (500 with a switching field). At $u=0\%$ the time step was solved completely, and at $u=100\%$ the solver made no progress. We score every sixth time step and report the median over these steps and the 8 test simulations, where a simulation that blows up counts as infinitely bad. For $r_k$ we report the median over 16 test problems.
 
 Because the comparison is only useful if it is fair, we followed five rules:
 \begin{itemize}
@@ -257,9 +263,25 @@ The learned solver is least reliable in situations unlike its training, and Figu
 \label{fig:failures}
 \end{figure}
 
-Two remedies worked for the crystal. Training with switching fields reduced the failures from 6 of 24 to none, although 1 of 24 failed when we repeated the test on another computer. The safety check removed every failure without any new training, but it is less accurate: at stiffness 30, the network trained without a field left 10.3\% undone with the check, against 6.8\% for the network trained with fields. Training with fields has a cost of its own, which appears when there is no field. At stiffness 10, one of its three trainings then left 0.57\% undone, where the networks trained without a field left about 0.01\%.
+Two of our extensions repair this, and Table~\ref{tab:extension} compares them with the baseline, which is NeDO's recipe trained without a field. Both removed every failure, although 1 of 24 simulations failed for the network trained with fields when we repeated the test on another computer. Training with fields keeps the baseline's accuracy under a field, while the safety check needs no new training but is less accurate there. Training with fields has a cost of its own, which appears when there is no field: at stiffness 10, one of its three trainings then left 0.57\% undone, where the baseline left about 0.01\%.
 
-High stiffness is a limit that neither remedy removes. Table~\ref{tab:stiff} moves the crystal with a switching field to stiffness 100 and 300, far beyond the training range (at most 32). We used the safety check there because the network often blows up without it. With 20 iterations the learned solver is slightly ahead, but at stiffness 300 no solver completes even half of the work. With 60 iterations the two are close at stiffness 100 and L-BFGS leads at 300, and with 150 iterations L-BFGS is at least 30 times better.
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrc@{\hspace{10pt}}rr@{}}
+\toprule
+& \multicolumn{3}{c@{\hspace{10pt}}}{Switching field} & \multicolumn{2}{c}{No field} \\
+Solver & Stiffness 10 & Stiffness 30 & Blew up at 30 & Stiffness 10 & Stiffness 30 \\
+\midrule
+Baseline: NeDO's recipe & 0.049 (0.044 to 0.091) & 8.4 (6.6 to 29) & 6 of 24 & 0.012 (0.008 to 0.013) & 3.4 (2.8 to 5.1) \\
+Baseline + safety check & 0.15 (0.11 to 0.17) & 10.3 (7.7 to 12.0) & 0 of 24 & 0.012 (0.009 to 0.014) & 3.3 (2.7 to 4.9) \\
+Trained with fields & 0.050 (0.038 to 0.065) & 6.8 (6.2 to 8.1) & 0 of 24 & 0.022 (0.014 to 0.57) & 3.5 (3.3 to 4.5) \\
+\bottomrule
+\end{tabular}
+\caption{Baseline against our extensions on the crystal: work left undone (\%) with 20 iterations per time step, median and range of three trainings. All networks have the same size and were trained for 500,000 steps.}
+\label{tab:extension}
+\end{table}
+
+High stiffness is a limit that neither remedy removes. Table~\ref{tab:stiff} moves the crystal with a switching field to stiffness 100 and 300, far beyond the training range (at most 32). We used the safety check, because the network often blows up without it. With 20 iterations the learned solver is slightly ahead, but at stiffness 300 no solver completes even half of the work. With 60 iterations the two are close at stiffness 100 and L-BFGS leads at 300, and with 150 iterations L-BFGS is at least 30 times better.
 
 \begin{table}[h]
 \centering\small
@@ -298,7 +320,7 @@ A training recipe developed for cloth produced good solvers for a liquid crystal
 \section*{Use of AI and external code}
 We used Anthropic's Claude (Claude Code) to write and test most of the code under our direction, to check results against each other, to draw the figures and videos, and to draft this report. We chose the questions and experiments, reviewed the output, and are responsible for it. The network in \texttt{nedo\_lc/model.py} is adapted from NeDO (Apache-2.0 licence), and we used NeDO's released cloth weights. The two energies, the classical solvers, the training loop and the evaluation were written for this project, with the training loop following NeDO's code.
 
-\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{nedo} J. Zhou, C. Zhou, J. Cao, M. Macklin, A. H. Chen. Neural Deformable Optimizer. 2026. \href{https://zhoujingyu.com/nedo.pdf}{zhoujingyu.com/nedo.pdf}, code: \href{https://github.com/zhojyu/nedo}{github.com/zhojyu/nedo}.
 \bibitem{lbfgs} D. C. Liu, J. Nocedal. On the limited memory BFGS method for large scale optimization. \emph{Mathematical Programming} 45, 503--528, 1989.
 \bibitem{l2l} M. Andrychowicz et al. Learning to learn by gradient descent by gradient descent. \emph{NeurIPS}, 2016. \href{https://arxiv.org/abs/1606.04474}{arXiv:1606.04474}.
