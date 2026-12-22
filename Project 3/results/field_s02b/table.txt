@@ -1,0 +1,52 @@
+S02b scoring on Colab L4 (notebook section 9), test simulations, 64x64, 60 steps, 8 starts.
+Median over training seeds of each run's median share undone.
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+f10        20  L-BFGS    -                                   1.834%         1.702%            2.4e-01      0%
+f10        20  tuned GD  -                                   1.787%         2.185%            9.4e-02      0%
+f10        20  learned   field/nedo_field                    0.050%              -            4.4e-02      0%
+f10        20  learned   nedo/nedo_full                      0.049%              -            4.3e-02      0%
+f10        20  safeguard field/nedo_field                    0.053%              -            4.7e-02      0%
+f10        20  safeguard nedo/nedo_full                      0.154%              -            6.5e-02      0%
+f10        60  L-BFGS    -                                   0.001%         0.000%            4.3e-03      0%
+f10        60  tuned GD  -                                   0.000%         0.000%            1.3e-03      0%
+f10        60  learned   field/nedo_field                    0.000%              -            2.3e-04      0%
+f10        60  learned   nedo/nedo_full                      0.000%              -            2.6e-04      0%
+f10        60  safeguard field/nedo_field                    0.000%              -            2.3e-04      0%
+f10        60  safeguard nedo/nedo_full                      0.000%              -            2.5e-04      0%
+f30        20  L-BFGS    -                                  23.254%        18.170%            5.3e-01      0%
+f30        20  tuned GD  -                                  25.957%        39.224%            2.6e-01      0%
+f30        20  learned   field/nedo_field                    6.822%              -            3.5e-01      0%
+f30        20  learned   nedo/nedo_full                      8.411%              -            3.9e-01     75%
+f30        20  safeguard field/nedo_field                    8.625%              -            4.1e-01      0%
+f30        20  safeguard nedo/nedo_full                     10.319%              -            4.4e-01      0%
+f30        60  L-BFGS    -                                   0.212%         0.177%            8.2e-02      0%
+f30        60  tuned GD  -                                   0.259%         0.270%            3.9e-02     12%
+f30        60  learned   field/nedo_field                    0.169%              -            5.6e-02      0%
+f30        60  learned   nedo/nedo_full                      0.133%              -            5.4e-02      0%
+f30        60  safeguard field/nedo_field                    0.151%              -            5.6e-02      0%
+f30        60  safeguard nedo/nedo_full                      0.150%              -            5.1e-02      0%
+k10        20  L-BFGS    -                                   2.558%         0.672%            2.7e-01      0%
+k10        20  tuned GD  -                                   4.996%        49.651%            1.5e-01      0%
+k10        20  learned   field/nedo_field                    0.022%              -            3.5e-02      0%
+k10        20  learned   nedo/nedo_full                      0.012%              -            3.3e-02      0%
+k10        20  safeguard field/nedo_field                    0.079%              -            4.6e-02      0%
+k10        20  safeguard nedo/nedo_full                      0.012%              -            3.1e-02      0%
+k10        60  L-BFGS    -                                   0.000%         0.000%            1.7e-03      0%
+k10        60  tuned GD  -                                   0.000%         0.000%            1.2e-03      0%
+k10        60  learned   field/nedo_field                    0.000%              -            7.2e-05      0%
+k10        60  learned   nedo/nedo_full                      0.000%              -            4.1e-05      0%
+k10        60  safeguard field/nedo_field                    0.000%              -            7.2e-05      0%
+k10        60  safeguard nedo/nedo_full                      0.000%              -            4.2e-05      0%
+k30        20  L-BFGS    -                                   2.209%         3.909%            4.4e-01      0%
+k30        20  tuned GD  -                                   3.182%        53.595%            1.8e-01      0%
+k30        20  learned   field/nedo_field                    3.531%              -            5.5e-01      0%
+k30        20  learned   nedo/nedo_full                      3.412%              -            5.3e-01      0%
+k30        20  safeguard field/nedo_field                    3.531%              -            5.5e-01      0%
+k30        20  safeguard nedo/nedo_full                      3.328%              -            5.3e-01      0%
+k30        60  L-BFGS    -                                   0.010%         0.000%            3.7e-02      0%
+k30        60  tuned GD  -                                   0.256%         0.235%            5.1e-02      0%
+k30        60  learned   field/nedo_field                    0.004%              -            2.0e-02      0%
+k30        60  learned   nedo/nedo_full                      0.003%              -            1.9e-02      0%
+k30        60  safeguard field/nedo_field                    0.004%              -            2.0e-02      0%
+k30        60  safeguard nedo/nedo_full                      0.004%              -            2.0e-02      0%
