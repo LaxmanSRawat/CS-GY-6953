@@ -97,4 +97,6 @@ Written afterwards from the commits and `strategies.md`, because this work had n
 
 **Found and fixed.** No wrong score. A wrong note on how failed simulations enter the medians (S02a-rep), failures of gradient descent and single_long at f30 with 60 iterations that were not mentioned, an overstated line on soft hair (session 5), a comment claiming L-BFGS's memory stays exact under a switching field, `imageio-ffmpeg` missing from `requirements.txt`, the hair video caption not saying that gradient descent is shown with its weaker memory choice, a README without S01 and S02, and no log entry for session 6.
 
+**Optional runs (Mac CPU, 6 jobs side by side, no training).** STEP (`results/steps/`) met both parts of its bar: the learned solver leads while the crystal moves and L-BFGS once it has settled. It also showed one failed simulation for `nedo_field` (f30, 20 iterations, seed 0), caused by the learned step size running away in the last 4 of 60 time steps. S02c (`results/field_high_long/`, finished 2026-12-22) missed its bar: at stiffness 100 and 300 the small lead over L-BFGS at 20 iterations does not grow with 60 or 150 iterations, it disappears. Numbers are in `strategies.md`.
+
 **Open.** R01 (crystal report figures).
