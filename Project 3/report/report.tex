@@ -1,0 +1,312 @@
+% Project 3 report. Build from this folder: tectonic report.tex   (figures: python report/make_report_figures.py)
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx,helvet}
+\usepackage{amsmath,graphicx,xcolor,booktabs,array,caption,enumitem,titlesec,tikz}
+\usepackage[a4paper,margin=0.86in,top=0.75in,bottom=0.8in]{geometry}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{2pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt plus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\floatsep}{7pt plus 2pt}\setlength{\intextsep}{7pt plus 2pt}
+\graphicspath{{figs/}}
+\newcommand{\e}[1]{\!\times\!10^{#1}}
+\input{videos}
+
+\title{\vspace{-2.2em}\Large\bfseries One Learned Optimizer, Two Materials:\\ When Does a Neural Solver Beat Classical Ones?\vspace{-0.3em}}
+\author{Laxman Singh Rawat (lr3531), Yathin Reddy Duvuru (yd3288), Roshi Bhati (rb6161)\\[1pt]
+\small CS-GY 6953 Deep Learning, Project 3, Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+\begin{center}\small
+\textbf{Code and results:} \href{https://github.com/LaxmanSRawat/CS-GY-6953/tree/project3/Project\%203}{github.com/LaxmanSRawat/CS-GY-6953, folder \texttt{Project 3}}\\
+\textbf{Videos:} \crystalvideo{} \quad \hairvideo
+\end{center}
+\vspace{-0.4em}
+
+\textbf{Abstract.} Many physics simulations repeat one task thousands of times: find the state with the lowest energy. NeDO, a recent neural solver for cloth, replaces the hand-designed optimizer in this task with a network of 113,574 parameters that is trained on the energy itself, without example solutions. We ask whether its training recipe works for other materials, and when the result is better than classical solvers. We rebuilt the recipe and applied it to two systems: a liquid crystal, as in a display whose pixels keep switching, and hair on a moving head. With 20 iterations per time step, the learned solver leaves 6.8\% of the work undone on the crystal, against 18\% for the best classical solver, and 1.9\% against 4.7\% on hair. The advantage has clear limits. The classical solver L-BFGS wins once the material settles down or the solver may use many iterations, and a learned solver can blow up in situations unlike its training. What mattered most was training on whole simulations instead of isolated problems, and letting the network keep its memory from one time step to the next.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.92\linewidth]{overview.pdf}
+\caption{The two test systems, each solver running its own simulation from the same start with 20 iterations per time step. \textbf{Top:} a liquid crystal in a display with switching pixels, drawn as a microscope with crossed polarisers would show it (brightness depends on the direction of the molecules). \textbf{Bottom:} 32 hair strands on a moving head. \textbf{Right:} the share of each time step's work left undone, median of 8 test simulations (lower is better, log scale). On both, the learned solver leaves the least.}
+\label{fig:overview}
+\end{figure}
+
+\section{Introduction}
+
+To simulate a moving material, a computer advances time in small steps. In each step it must find the new state of the material, and for a large class of methods that state is the one with the lowest value of an energy function. An \emph{optimizer}, or \emph{solver}, searches for it by repeatedly improving a guess. Each improvement is one \emph{iteration}. Interactive applications can afford only a few iterations per time step, so the practical question is how much of the search a solver completes in, say, 20 iterations.
+
+Classical solvers use fixed rules written by people. NeDO \cite{nedo} learns the rule instead: a small neural network looks at the slope of the energy and at its own last move, and proposes the next move. The network was trained and tested on cloth. Our research question is:
+\begin{quote}\itshape
+Does NeDO's training recipe carry over to other materials, which parts of it matter, and when does the learned solver beat classical ones?
+\end{quote}
+We study two materials that behave very differently (Figure~\ref{fig:overview}). In a \textbf{liquid crystal} the unknown is the direction in which the molecules point, there is no momentum, and the material comes to rest unless something disturbs it. In \textbf{hair} the unknown is the position of every strand, the strands carry momentum, and the head keeps pushing them. Our contributions are:
+\begin{enumerate}
+\item We show that one recipe, with the same network and no example solutions, works on both. With 20 iterations per time step it leaves less than half as much work undone as the best classical solver in the main test of each material.
+\item We measure which ingredients matter: the network's memory, its learned step size, the training optimizer, and above all training on whole simulations.
+\item We show where the advantage ends, including the simulations that blow up and the cases where classical solvers win.
+\end{enumerate}
+
+
+\section{Background and related work}
+
+\textbf{Terms used throughout.} The \emph{gradient} is the slope of the energy, and it is zero at a solution. \emph{Stiffness}, written $\kappa$, says how strongly a material resists deformation compared with how freely it moves in one time step, and larger values make every time step harder to solve. \emph{Gradient descent} follows the slope downhill, here with momentum. \emph{L-BFGS} \cite{lbfgs} is a widely used classical solver that also estimates the curvature of the energy from its last few moves, which makes it very accurate when it has enough iterations.
+
+\textbf{Learned optimizers.} Andrychowicz et al.\ \cite{l2l} trained a network to replace hand-designed update rules, and VeLO \cite{velo} scaled the idea up for training other networks. For physics, Metamizer \cite{metamizer} learned one optimizer for several equations and FNOpt \cite{fnopt} trained one for cloth. NeDO \cite{nedo} works on irregular meshes with contact and was trained on simulations of clothes on moving bodies. We take its recipe as our baseline. Our work differs in its question: we do not propose a faster cloth solver but test the recipe on two other materials, compare it with classical solvers that we tuned ourselves, and look for the conditions under which it loses.
+
+\textbf{Liquid crystals.} Our crystal energy follows the lattice model of Lebwohl and Lasher \cite{lebwohl}. Neural networks have been used to \emph{represent} the energy of a liquid crystal \cite{shi}. We keep the energy fixed and learn how to minimise it.
+
+\section{Two test systems}
+
+Both systems are stored as a grid of 3D vectors $x_i$, so the same network and the same classical solvers run on both without changes. One time step minimises
+\begin{equation}
+G(x)=\underbrace{\tfrac12\textstyle\sum_i\lVert x_i-\tilde x_i\rVert^2}_{\text{stay close to where the material was heading}}+\;\kappa\,\underbrace{E(x)}_{\text{internal energy}}+\;\text{external forces},
+\label{eq:step}
+\end{equation}
+where $\tilde x$ is the previous state (crystal) or the previous state plus momentum (hair). Table~\ref{tab:systems} puts the two side by side, and Appendix~\ref{app:energies} gives the full energies.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{2.6cm}p{6.5cm}p{6.5cm}@{}}
+\toprule
+& \textbf{Liquid crystal in a display} & \textbf{Hair on a moving head} \\
+\midrule
+Unknown & direction of the molecules at each grid point & position of 32 points on each of 32 strands \\
+Internal energy & neighbours want to align; a direction and its opposite count as the same & strands resist stretching and bending, stay outside the head and off their neighbours \\
+What keeps it moving & an electric field in square pixels, each turning by $60^\circ$ every 5 time steps & momentum, gravity, and a head that turns, nods and sways \\
+Without that & it settles, and later time steps become trivial & the head always moves in our tests \\
+Starting state & random directions, like a crystal cooled suddenly & a random hair style \\
+Training & 500,000 steps, stiffness 0.3 to 32, $32\times32$ grid & 40,000 steps, stiffness 10 to 1000, $32\times32$ grid \\
+Test simulations & 8 runs of 60 time steps on a $64\times64$ grid & 8 runs of 60 time steps on a $32\times32$ grid \\
+Left out & fluid flow, walls, the third dimension & twisting, curls, contact between distant strands \\
+\bottomrule
+\end{tabular}
+\caption{The two test systems. Neither is meant to predict a real product: they are test problems for solvers.}
+\label{tab:systems}
+\end{table}
+
+\section{Method}
+
+\textbf{The learned solver.} Figure~\ref{fig:method} shows one iteration. The network receives the current gradient, the previous gradient and its previous move, all scaled to a common size. It never sees the material, the stiffness or the energy formula. One layer mixes each grid point with its neighbours. The network then outputs a direction for every point and one step size for the whole grid, which it adjusts from iteration to iteration. We adapted NeDO's published network to regular grids and kept its size.
+
+\textbf{Training without solutions.} After every move, the loss is simply the energy of the new state, and the network is updated to make that energy lower. NeDO's recipe trains on short \emph{simulations} of 1 to 128 time steps with 10, 20 or 30 iterations each. Each time step starts from the network's own previous result, and the network keeps its memory (last gradient, last move and step size) throughout. The training optimizer is Muon \cite{muon}, as in NeDO. Following NeDO's code, simulations that blow up during training are discarded.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,inner sep=4pt},node distance=8mm]
+\node[box] (state) {current guess\\of the state};
+\node[box,right=of state] (grad) {gradient of\\the energy};
+\node[box,right=of grad,fill=blue!10] (net) {small network\\(113,574 parameters)};
+\node[box,right=of net] (move) {direction $\times$\\step size};
+\node[box,right=of move] (new) {improved\\guess};
+\node[box,below=5mm of net,fill=orange!14] (mem) {memory: last gradient,\\last move, step size};
+\draw[->] (state)--(grad); \draw[->] (grad)--(net); \draw[->] (net)--(move); \draw[->] (move)--(new);
+\draw[->] (mem)--(net); \draw[->] (move.south) |- (mem.east);
+\draw[->] (new.north) -- ++(0,4.5mm) -| node[pos=0.25,above]{repeat 20 or 60 times, then start the next time step from the result} (state.north);
+\node[left=3mm of mem,align=right,text=black!65] {kept from one time\\step to the next};
+\end{tikzpicture}
+\caption{One iteration of the learned solver. During training, the energy of the improved guess is the loss.}
+\label{fig:method}
+\end{figure}
+
+\textbf{Our extensions to the baseline recipe.} (a) New materials, including hair started from three points: random weights, NeDO's cloth network, and our own crystal network. (b) Training the crystal network with the switching field in half of its simulations. (c) A \emph{safety check}: if the energy rises above its recent maximum, undo the move, take one plain gradient step and clear the memory. (d) A \emph{hand-over}: 30 learned iterations, then L-BFGS.
+
+\textbf{How we score.} In simulations we report the share of each time step's work left \emph{undone}: 0\% means the time step was solved completely, and 100\% means no progress. The reference is found by letting L-BFGS continue from the solver's own result until it converges. For single problems we report the \emph{remaining gradient} relative to the start. A simulation \emph{blows up} when its values grow without limit, and it then counts as infinitely bad.
+
+\textbf{How we keep the comparison fair.}
+\begin{itemize}
+\item One iteration is one evaluation of the energy and its gradient for every solver.
+\item Training, validation and test problems come from separate random seeds. Gradient descent is tuned on validation problems separately for every setting and number of iterations, while the learned solver gets no such tuning.
+\item L-BFGS and gradient descent may also keep their memory between time steps. We run them both ways and report the better result.
+\item We train every variant three times with different seeds, always keep the final network, and report the median and range. All variants in a comparison have the same network size, and the exceptions in training length are stated.
+\item Before running an experiment we wrote down the result that would count as success, so that we could not move the target afterwards. Appendix~\ref{app:targets} lists these targets, including the ones we missed.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Inside simulations: fewer iterations favour the learned solver}
+
+Table~\ref{tab:main} is our main result. With 20 iterations per time step, the learned solver is ahead on every moving system: about 34 times less work undone on the softer crystal with a switching field, 2.7 times less on the stiffer one, and 2.4 times less on the main hair setting. All three trainings agree in each case. With 60 iterations the picture changes. On the crystal, L-BFGS draws level, and on hair at stiffness 1000 it is slightly ahead.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrrr@{\hspace{4pt}}l@{}}
+\toprule
+System & Stiffness & Iterations & L-BFGS & Gradient descent & \multicolumn{2}{c}{Learned (range of 3 trainings)} \\
+\midrule
+Crystal, switching field & 10 & 20 & 1.70 & 1.79 & \textbf{0.050} & (0.038 to 0.065) \\
+ & 30 & 20 & 18.2 & 26.0 & \textbf{6.8} & (6.2 to 8.1) \\
+ & 30 & 60 & 0.18 & 0.26 & 0.17 & (0.08 to 0.19) \\
+\addlinespace[2pt]
+Crystal, no field (settles) & 10 & 20 & 0.67 & 5.0 & \textbf{0.012} & (0.008 to 0.013) \\
+ & 30 & 20 & 2.2 & 3.2 & 3.4 & (2.8 to 5.1) \\
+ & 300 & 20 & 27 & 44 & 60 & (56 to 60) \\
+\addlinespace[2pt]
+Hair, moving head & 300 & 20 & 4.7 & 19.0 & \textbf{1.9} & (1.8 to 2.0) \\
+ & 300 & 60 & 0.081 & 2.4 & \textbf{0.038} & (0.033 to 0.045) \\
+ & 1000 & 20 & 14.8 & 34.8 & \textbf{8.9} & (8.7 to 9.8) \\
+ & 1000 & 60 & 0.70 & 13.1 & 0.78 & (0.77 to 1.01) \\
+\bottomrule
+\end{tabular}
+\caption{Share of each time step left undone, in \% (lower is better): median over 8 test simulations of 60 time steps. Bold marks a clear lead. We leave gaps below about 2 times unmarked on the crystal, because its medians move by that much between computers. With the field, the learned network was trained with switching fields; without it, it was trained without. Stiffness 300 is ten times beyond the crystal's training range. Hair networks were trained from scratch.}
+\label{tab:main}
+\end{table}
+
+\textbf{When each solver wins.} Figure~\ref{fig:when} explains the mixed result at stiffness 30. While the crystal is still changing quickly, the learned solver is far ahead. Once the crystal settles, L-BFGS solves the now easy time steps almost perfectly, while the learned solver keeps leaving 2.5 to 5\%. With a switching field the crystal never settles, and the learned solver is ahead at all 10 scored time steps in all three trainings. We had predicted this pattern before scoring it, after seeing it in one training. Hair on a moving head never settles either, which fits its result.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{who_wins_when.pdf}
+\caption{Crystal at stiffness 30 with 20 iterations per time step. The learned solver leads while the material moves, and L-BFGS leads once it settles.}
+\label{fig:when}
+\end{figure}
+
+\subsection{Single problems: early lead, late loss}
+
+Figure~\ref{fig:convergence} follows one hard time step from a random start for 500 iterations. On the crystal, the network trained with the full recipe is almost 3 times ahead of the best classical solver at 60 iterations and 22 times ahead at 150, and L-BFGS catches up only near 500. On hair the learned solver is 2 times ahead of L-BFGS at 60 iterations but only level with tuned gradient descent, which leads at 150, and L-BFGS leads from 300. Our hair networks had less than a tenth of the crystal's training steps, which may explain part of this gap, but we did not test it. Handing over to L-BFGS after 30 learned iterations removes the weakness. With a crystal network from the short training of Section~\ref{sec:matters}, it was the most accurate method at 500 iterations ($1.5\e{-10}$ against $2.2\e{-9}$ for L-BFGS alone), and on hair it was the best from 300 iterations on.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{convergence.pdf}
+\caption{One time step from 16 random test starts (crystal at stiffness 30, hair at 300). Lines are medians, and shading is the range over three trainings. Gradient descent is tuned separately for each number of iterations.}
+\label{fig:convergence}
+\end{figure}
+
+\subsection{Which ingredients matter (crystal)}
+\label{sec:matters}
+
+Table~\ref{tab:ablation} removes or changes one ingredient at a time, using a short training of 8,000 steps on single problems. We trained these variants twice, once on CPUs and once on a GPU, and the conclusions agree.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{\hspace{14pt}}ccc@{}}
+\toprule
+& \multicolumn{3}{c}{First set of trainings (CPU)} & \multicolumn{3}{c}{Second set (GPU)} \\
+Variant & 60 it. & 150 it. & 500 it. & 60 it. & 150 it. & 500 it. \\
+\midrule
+Reference (short training) & $4.6\e{-3}$ & $4.0\e{-4}$ & $4.1\e{-7}$ & $6.6\e{-3}$ & $4.5\e{-4}$ & $3.3\e{-7}$ \\
+No memory of the last gradient and move & $3.5\e{-2}$ & $1.6\e{-2}$ & $1.4\e{-2}$ & $3.0\e{-2}$ & $1.6\e{-2}$ & $7.6\e{-3}$ \\
+Memory of the last three & $4.4\e{-3}$ & $2.8\e{-4}$ & $1.2\e{-7}$ & $4.2\e{-3}$ & $3.3\e{-4}$ & $2.5\e{-7}$ \\
+Fixed step size & $9.1\e{-3}$ & $1.2\e{-3}$ & $8.2\e{-4}$ & $7.7\e{-3}$ & $1.0\e{-3}$ & $8.3\e{-4}$ \\
+AdamW instead of Muon, best rate & $9.0\e{-3}$ & $2.0\e{-3}$ & $2.0\e{-4}$ & $9.9\e{-3}$ & $1.6\e{-3}$ & $1.4\e{-4}$ \\
+Trained on up to 30 iterations, not 60 & $9.6\e{-3}$ & $5.0\e{-3}$ & $4.2\e{-4}$ & $1.3\e{-2}$ & $2.5\e{-3}$ & $1.5\e{-4}$ \\
+Trained on up to 240 iterations & $1.5\e{-2}$ & $7.8\e{-4}$ & $1.4\e{-6}$ & $1.1\e{-2}$ & $8.4\e{-4}$ & $1.2\e{-6}$ \\
+\midrule
+L-BFGS, for comparison & $1.1\e{-2}$ & $3.0\e{-3}$ & $2.2\e{-9}$ & \multicolumn{3}{c}{same problems} \\
+\bottomrule
+\end{tabular}
+\caption{Remaining gradient on single crystal problems (lower is better), median over three trainings.}
+\label{tab:ablation}
+\end{table}
+
+\textbf{Memory and step size are essential.} Without memory, or with a fixed step size, the solver stalls and never gets close to a solution. A longer memory helps only a little. Muon trains a solver that is about 4 to 5 times more accurate at 150 iterations than AdamW at the better of two learning rates. At the higher rate, AdamW networks blew up in two of three CPU trainings.
+
+\textbf{Keeping the memory between time steps.} Our first simulations failed: with 20 iterations the learned solver left 94\% undone. We had been clearing its memory at every time step. Keeping it, as NeDO does, cut this to 3.0\% with the same trained network. This was a single simulation. A check with several trainings and starts showed the same change, from 66 to 97\% down to 0.2 to 0.5\%.
+
+\textbf{Training on whole simulations.} We then separated training \emph{length} from training \emph{content}. Table~\ref{tab:training} compares two networks trained for the same 500,000 steps, one on single problems and one on simulations. Longer training on single problems made simulations \emph{worse} and unstable at stiffness 30, while the same length on simulations gave the best network in all three trainings. What the network practises on matters more than how long it practises.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training & Steps & Stiffness 10 & Stiffness 30 & Blew up at 30, worst training \\
+\midrule
+Single problems & 8,000 & 0.65 & 13 & 0 of 8 \\
+Single problems & 500,000 & 0.30 & 69 & 5 of 8 \\
+Simulations & 8,000 & 0.16 & 8.8 & 2 of 8 \\
+Simulations (NeDO's full recipe) & 500,000 & \textbf{0.012} & \textbf{3.4} & 0 of 8 \\
+\bottomrule
+\end{tabular}
+\caption{Work left undone (\%) in crystal simulations without a field, 20 iterations per time step, median of three trainings.}
+\label{tab:training}
+\end{table}
+
+\subsection{Does experience with one material help on another? (hair)}
+
+A solver that only sees gradients might not need to know the material. We tested this directly (Figure~\ref{fig:hairtraining}). Used on hair \emph{without any hair training}, NeDO's cloth network blew up in all 8 test simulations, but our crystal network survived all 8 and left 13\% undone, better than tuned gradient descent (19\%) though behind L-BFGS (4.7\%). As a starting point for hair training, both helped stability: the pre-trained networks never produced a simulation that had to be discarded, while training from scratch discarded 41 to 74. The final gain is small, however. After 40,000 steps, the pre-trained networks leave 1.7\% (crystal) and 1.8\% (cloth) undone, against 1.9\% from scratch, and the ranges overlap. We had hoped that a pre-trained network would reach the final quality of training from scratch in a quarter of the steps, but it needed 65 to 90\% of them.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{hair_training.pdf}
+\caption{Validation scores while training on hair, one line per training. Values that blew up are drawn at the top. Pre-training gives a head start and a steadier run, but training from scratch catches up.}
+\label{fig:hairtraining}
+\end{figure}
+
+\section{Where it fails}
+
+\textbf{Situations unlike the training.} Figure~\ref{fig:failures} shows the clearest failure of each system. The crystal network trained \emph{without} a field blew up in 6 of 24 simulations with a switching field at stiffness 30, all from one of its three trainings. The state looks normal until its step size runs away within one time step (\crystalfailure). On hair, none of our hair-trained networks blew up in any test. The failure we can show is NeDO's cloth network used as it is: the strands crumple into zigzags, and the simulation is lost by time step 3 to 5 (\hairfailure).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{failures.pdf}
+\caption{Failures and the matching networks that survive, in the first test simulation of each system. The crystal is shown at time step 16, one step before the values become infinite. The hair is shown at time step 2, its last recorded state.}
+\label{fig:failures}
+\end{figure}
+
+\textbf{Two remedies.} Training with switching fields reduced the crystal's failures from 6 of 24 to none, and a repeat on another computer had 1 of 24. The safety check also removed every failure, without new training, but it is the less accurate remedy: at stiffness 30 the network trained without a field left 10.3\% undone with the check, against 6.8\% for the network trained with one. Training with the field also had a cost. Without a field at stiffness 10, one of its three trainings left 0.57\% undone, where the networks trained without a field left about 0.01\%.
+
+\textbf{High stiffness.} Table~\ref{tab:stiff} moves the switching crystal to stiffness 100 and 300, far beyond the training range (at most 32), using the safety check because the plain network often blows up there. With 20 iterations the learned solver is slightly ahead, but no solver does even half of the work at stiffness 300, so this is hardly a win. With 60 iterations the two are close at stiffness 100 and L-BFGS leads at 300. With 150 iterations L-BFGS is at least 30 times better.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{\hspace{18pt}}rr@{\hspace{18pt}}rr@{}}
+\toprule
+& \multicolumn{2}{c@{\hspace{18pt}}}{20 iterations} & \multicolumn{2}{c@{\hspace{18pt}}}{60 iterations} & \multicolumn{2}{c}{150 iterations} \\
+Stiffness & L-BFGS & Learned & L-BFGS & Learned & L-BFGS & Learned \\
+\midrule
+100 & 53 & 43 (41 to 46) & 5.0 & 4.0 (2.2 to 5.1) & \textbf{0.001} & 0.048 (0.034 to 0.054) \\
+300 & 61 & 56 (53 to 57) & 16 & 21 (21 to 25) & \textbf{0.004} & 0.16 (0.12 to 0.25) \\
+\bottomrule
+\end{tabular}
+\caption{Work left undone (\%) on the crystal with a switching field at high stiffness. The learned solver is the network trained without a field, with the safety check: median and range of three trainings. None of these simulations blew up.}
+\label{tab:stiff}
+\end{table}
+
+\textbf{Time in seconds.} We count iterations, but a learned iteration also has to run the network. On an NVIDIA L4 GPU and a $32\times32$ grid, one iteration took 3.6~ms for the learned solver, 5.5~ms for L-BFGS and 2.1~ms for gradient descent. On a $64\times64$ grid the learned solver took 6.6~ms against 5.3 and 2.1. We did not score simulations at equal time, so our claims are about iterations. On single hair problems, where the two are level at 60 iterations, tuned gradient descent would win in seconds. Training the best crystal networks took about three hours on the GPU, which only pays off if the solver is used often.
+
+\textbf{Limits of our evidence.} Three trainings and 8 simulations are few. Crystal simulations are sensitive to rounding: the same code gave L-BFGS medians that differed by up to 2 times between two computers, which is why we make no claim from smaller gaps. We decided to train with switching fields after seeing failures on the same 8 test simulations that we later scored. We chose no setting on them, but fresh simulations would be stronger evidence. The hair tests use the grid size and stiffness range of the training, so they say less about generalisation than the crystal tests do.
+
+\section{Discussion}
+
+\textbf{Did we reproduce NeDO's findings?} In part, at a much smaller scale. As in the paper, a solver trained only on the energy converges, memory is necessary, and a longer memory adds little. (Without memory NeDO's solver diverged, while ours stalled.) We also confirm that the recipe extends to new energies. We could not confirm that a trained network can be used on new energies without retraining: the released cloth network failed on both of our materials, although our crystal network did transfer to hair. We compared neither with NeDO's main competitor nor in its setting of large meshes with contact, so our results do not test its speed claims.
+
+\textbf{Did our expectations hold?} We expected an early lead and a late loss against L-BFGS, and that is what we found. We expected longer training problems to improve late accuracy at the cost of early speed. That held from 30 to 60 iterations, but going to 240 only slowed the start. We expected that pre-training would save most of the hair training, and it did not.
+
+\textbf{Lessons learned.} First, a good score on isolated problems said little about simulations. Our first network looked strong on single problems and nearly useless in a simulation, and the cause was how we used it. Second, the measure mattered: comparing energies between solvers was misleading, because each solver takes its own path, so we switched to scoring each time step against its own best result. Third, careful baselines changed our story. Tuning gradient descent properly and letting L-BFGS keep its memory both shrank the learned solver's lead, and what remained is a result we trust.
+
+\section{Conclusion}
+
+One training recipe, developed for cloth, produced good solvers for a liquid crystal and for hair. The learned solver is the better choice when iterations are few and the material keeps moving, and L-BFGS is better when the material settles, when many iterations are allowed, or when the stiffness lies far outside the training range. The next step we would take is to combine them inside a simulation, using the learned solver while the material moves and handing over to L-BFGS as it settles.
+
+\section*{Author contributions}
+\red{[Draft from the project log, for the team to confirm.]} \textbf{Laxman Singh Rawat} scoped the project, wrote the first version of the solver and training code, and led NeDO's full training recipe, the simulation scoring, the training with switching fields and this report. \textbf{Yathin Reddy Duvuru} ran and evaluated the first 33 trainings (the ingredient study) and tested the crystal network under switching fields, including the safety check and higher stiffness. \textbf{Roshi Bhati} led the hair system: its physics, the training from scratch and from pre-trained networks, and its evaluation.
+
+\section*{Use of AI and external code}
+We used Anthropic's Claude (Claude Code) to write and test most of the code under our direction, to check results against each other, to draw the figures and videos, and to draft this report. We chose the questions and experiments, reviewed the output, and are responsible for it. The network in \texttt{nedo\_lc/model.py} is adapted from NeDO (Apache-2.0 licence), and we used NeDO's released cloth weights. The two energies, the classical solvers, the training loop and the evaluation were written for this project, with the training loop following NeDO's code.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{nedo} J. Zhou, C. Zhou, J. Cao, M. Macklin, A. H. Chen. Neural Deformable Optimizer. 2026. \href{https://zhoujingyu.com/nedo.pdf}{zhoujingyu.com/nedo.pdf}, code: \href{https://github.com/zhojyu/nedo}{github.com/zhojyu/nedo}.
+\bibitem{lbfgs} D. C. Liu, J. Nocedal. On the limited memory BFGS method for large scale optimization. \emph{Mathematical Programming} 45, 503--528, 1989.
+\bibitem{l2l} M. Andrychowicz et al. Learning to learn by gradient descent by gradient descent. \emph{NeurIPS}, 2016. \href{https://arxiv.org/abs/1606.04474}{arXiv:1606.04474}.
+\bibitem{velo} L. Metz et al. VeLO: Training versatile learned optimizers by scaling up. 2022. \href{https://arxiv.org/abs/2211.09760}{arXiv:2211.09760}.
+\bibitem{metamizer} N. Wandel, S. Schulz, R. Klein. Metamizer: a versatile neural optimizer for fast and accurate physics simulations. \emph{ICLR}, 2025. \href{https://arxiv.org/abs/2410.19746}{arXiv:2410.19746}.
+\bibitem{fnopt} R. Chen, T. Tran, S. Parashar. FNOpt: Resolution-agnostic, self-supervised cloth simulation using meta-optimization with Fourier neural operators. \emph{WACV}, 2026. \href{https://arxiv.org/abs/2512.05762}{arXiv:2512.05762}.
+\bibitem{lebwohl} P. A. Lebwohl, G. Lasher. Nematic-liquid-crystal order: a Monte Carlo calculation. \emph{Physical Review A} 6, 426--429, 1972.
+\bibitem{shi} B. Shi, A. Majumdar, L. Zhang. Neural network-based tensor model for nematic liquid crystals with accurate microscopic information. 2024. \href{https://arxiv.org/abs/2411.12224}{arXiv:2411.12224}.
+\bibitem{muon} K. Jordan et al. Muon: an optimizer for hidden layers in neural networks. 2024. \href{https://kellerjordan.github.io/posts/muon/}{kellerjordan.github.io/posts/muon}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\input{appendix}
+\end{document}

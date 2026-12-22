@@ -111,6 +111,18 @@ python -m nedo_lc.hair_eval sim --runs runs/hair/*_s0 --out results/hair/video -
 python -m nedo_lc.evaluate --runs runs/pilot/* --out results/pilot --fixes
 ```
 
+## Report and its videos
+
+```bash
+for s in lbfgs gd field nofield nofield_safe; do python -m nedo_lc.report_video simulate crystal --solver $s; done
+for s in lbfgs gd scratch cloth_untrained crystal_untrained; do python -m nedo_lc.report_video simulate hair --solver $s; done
+python -m nedo_lc.report_video check crystal              # compare with the published scores (also: hair)
+python -m nedo_lc.report_video render crystal             # results/videos/report_crystal.mp4 (also: hair)
+python report/make_report_figures.py                      # figures, then: cd report && tectonic report.tex
+```
+
+`cloth_untrained` needs `external/nedo` (see above).
+
 ## What is where
 
 | File | Contents |

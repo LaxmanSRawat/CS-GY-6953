@@ -1,0 +1,55 @@
+% Supplementary material (outside the 8 pages).
+\section{The two energies}
+\label{app:energies}
+\textbf{Liquid crystal.} Each grid point holds a vector $n_i$ whose direction is that of the molecules. One time step from the state $n^0$ minimises
+\begin{equation*}
+G(n)=\tfrac12\sum_i\lVert n_i-n_i^0\rVert^2+\kappa\Big[\sum_{(i,j)}\tfrac14\big(\lVert n_i\rVert^4+\lVert n_j\rVert^4-2(n_i\!\cdot\!n_j)^2\big)+\tfrac{\beta}{4}\sum_i(\lVert n_i\rVert^2-1)^2+\tfrac12\sum_i\big(\lVert e_i\rVert^2\lVert n_i\rVert^2-(n_i\!\cdot\!e_i)^2\big)\Big].
+\end{equation*}
+The first bracketed term is the elastic energy over neighbouring pairs, which does not change when $n_i$ becomes $-n_i$. The second keeps vectors close to unit length ($\beta=1$ in tests), and the third turns the molecules towards the electric field $e_i$ ($\lVert e_i\rVert^2=0.05$ in the switching display, zero without a field). Pixels are 16 grid points wide.
+
+\textbf{Hair.} Each of 32 strands has 32 points, the first fixed to the scalp. With momentum in $\tilde x=x^{t}+0.98\,(x^{t}-x^{t-1})$, one time step minimises
+\begin{equation*}
+G(x)=\tfrac12\sum_i\lVert x_i-\tilde x_i\rVert^2+\kappa\Big[\tfrac12\sum_{e}(\lVert e\rVert-1)^2+\tfrac{b}{2}\sum_j\lVert t_j-t_{j-1}\rVert^2+C_{\text{head}}(x)+C_{\text{apart}}(x)\Big]+g\sum_i z_i,
+\end{equation*}
+where $e$ are the segments between points (rest length 1), $t_j$ their unit directions, $C_{\text{head}}$ a penalty for points inside a head of radius 8, $C_{\text{apart}}$ one for neighbouring strands closer than 0.5, and $g$ gravity. Tests use $b=0.1$ and $g=0.01$.
+
+\section{Training settings and compute}
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Ingredient study (crystal) & Full recipe (crystal) & Hair \\
+\midrule
+Training problems & single, 10 to 60 iterations & simulations of 1 to 128 time steps & simulations of 1 to 128 time steps \\
+Training steps, batch & 8,000, 8 & 500,000, 8 of 12 simulations & 40,000, 8 of 12 simulations \\
+Learning rate & $10^{-3}$ & $10^{-4}$ falling to $10^{-7}$ & $3\times10^{-4}$ falling to $10^{-6}$ \\
+Gradient clipping & 1.0 & off, as in NeDO & off, as in NeDO \\
+Hardware & CPUs, repeated on an NVIDIA L4 & NVIDIA L4 (Google Colab) & NVIDIA A100 (NYU HPC) \\
+Time & 2 minutes per training on the L4 & 2.75 hours for 3 side by side & 45 minutes for 9 side by side \\
+\bottomrule
+\end{tabular}
+\end{center}
+All networks have width 96, one neighbour-mixing layer and 113,574 parameters (slightly different when the memory length changes). Exact settings are in \texttt{configs/}, and the README lists the command for every experiment. In total we trained 54 planned networks, repeated 30 of them on the GPU, and ran a few pilots.
+
+\section{Targets fixed before the experiments}
+\label{app:targets}
+\begin{center}\small
+\begin{tabular}{@{}p{4.1cm}p{7.4cm}p{4.3cm}@{}}
+\toprule
+Experiment & What we required in advance & Outcome \\
+\midrule
+Keep memory between time steps & under 10\% undone at 60 iterations (was 46\%) & met (0.01\%) \\
+Simulations, short training & better than single-problem training in every training, no blow-ups & missed: blow-ups in every training \\
+Simulations, full recipe & better than the same length on single problems, every training & met \\
+Full recipe against L-BFGS & lower median at 20 iterations & met at stiffness 10, missed at 30 and 300 \\
+Switching field, no new training & no blow-ups; better than L-BFGS in every training & met at stiffness 10, missed at 30 \\
+Training with switching fields & no blow-ups; better than the network trained without, every training & missed narrowly: one training behind at each stiffness, 1 blow-up in a repeat \\
+Which solver wins when & learned ahead early and L-BFGS late without a field; learned ahead at every scored step with it & met, both parts \\
+Stiffness 100 and 300, 60 and 150 iterations & better than L-BFGS in every training & missed \\
+Hair from scratch & ahead of both classical solvers on single problems at 60 and 150 iterations; ahead in simulations & missed on single problems, met in simulations \\
+Hair, pre-trained & scratch's final quality in a quarter of the steps; final result as good & missed; met \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The videos}
+Both videos replay the first of the 8 test simulations and end with the scores of all 8. Re-running the simulations for the videos gave medians of 18.9\% (L-BFGS), 26.0\% (gradient descent) and 6.1\% (learned) on the crystal, and 4.5\%, 19.0\% and 1.9\% on hair, in line with Table~\ref{tab:main}. The learned solver shown is the first of the three trainings.
