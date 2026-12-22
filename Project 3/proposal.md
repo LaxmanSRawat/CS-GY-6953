@@ -1,7 +1,7 @@
 # Learning to Solve Liquid Crystals: What Makes a Learned Optimizer Fast and Stable?
 
 CS-GY 6953 Deep Learning, Project 3. Report due December 22, 2026.
-Team: _add names here_
+Team: Laxman Singh Rawat, Yathin Reddy Duvuru, Roshi Bhati
 
 ## 1. Problem statement
 
