@@ -97,7 +97,9 @@ def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False
 
 
 def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), split="test", batch=8, steps=60,
-          device=None, learned_reset=False, safeguard=False):
+          device=None, learned_reset=False, safeguard=False, resume=False):
+    """Score every solver in simulations and write out/sim.csv, rewritten after each row. With resume, rows
+    already in out/sim.csv are kept and not run again, so an interrupted scoring picks up where it stopped."""
     from .train import pick_device
     device, out = pick_device(device), Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -106,14 +108,15 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
     if len(kinds) != 1:
         raise ValueError(f"score runs trained on one energy at a time, got {sorted(kinds)}")
     kind, rows = kinds.pop(), []
+    if resume and (out / "sim.csv").exists():
+        rows = read_rows([out / "sim.csv"])
+        print(f"resuming: {len(rows)} rows already in {out / 'sim.csv'}", flush=True)
+    done = {tuple(r[k] for k in FIELDS[:5]) for r in rows}
     for setting in settings:
         grid, kappa, beta, strength = SETTINGS[setting]
         start = fixed_problem(split, batch, grid, kappa, beta, kind).to(device)
         field = display_field(split, batch, grid, strength, dtype=start.n0.dtype, device=device) if strength else None
         for budget in budgets:
-            gd = {c: tune_gd_in_simulation(budget, grid, kappa, beta, kind, c, device=device, strength=strength)
-                  for c in (True, False)}
-            print(f"{setting}, {budget} iterations: tuned GD, memory carried {gd[True]}, reset {gd[False]}", flush=True)
             solvers = [("L-BFGS", "-", lambda p, st: solve_lbfgs(p, budget, state=st)),
                        ("tuned GD", "-", None)]
             solvers += [("learned", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st))
@@ -121,24 +124,44 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
             if safeguard:
                 solvers += [("safeguard", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st, safeguard=True))
                             for run, (m, _) in models.items()]
-            for solver, run, solve in solvers:
-                both = run == "-" or learned_reset
-                for memory in ("carried", "reset") if both else ("carried",):
-                    carry = memory == "carried"
-                    run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
-                    r = rollout(start, run_it, steps, carry=carry, field=field, polish=500 if strength else 150)
-                    per_start = torch.nan_to_num(r["undone"], nan=0.0, posinf=torch.inf).sort(0).values
-                    per_start = per_start[len(per_start) // 2]
-                    rows.append(dict(zip(FIELDS, (
-                        setting, budget, solver, run, memory, r["undone"].nanmedian().item(), per_start.max().item(),
-                        r["residual"].median().item(), r["failed"].double().mean().item(),
-                        1000 * r["seconds"] / (steps * (budget + 1))))))
-                with open(out / "sim.csv", "w", newline="") as f:       # rewritten as we go: safe to interrupt
+            todo = [(solver, run, solve, memory) for solver, run, solve in solvers
+                    for memory in (("carried", "reset") if run == "-" or learned_reset else ("carried",))
+                    if (setting, budget, solver, run, memory) not in done]
+            if not todo:
+                print(f"{setting}, {budget} iterations per step: already done", flush=True)
+                continue
+            if any(solver == "tuned GD" for solver, *_ in todo):
+                gd = {c: tune_gd_in_simulation(budget, grid, kappa, beta, kind, c, device=device, strength=strength)
+                      for c in (True, False)}
+                print(f"{setting}, {budget} iterations: tuned GD, memory carried {gd[True]}, reset {gd[False]}",
+                      flush=True)
+            for solver, run, solve, memory in todo:
+                carry, began = memory == "carried", time.perf_counter()
+                run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
+                r = rollout(start, run_it, steps, carry=carry, field=field, polish=500 if strength else 150)
+                per_start = torch.nan_to_num(r["undone"], nan=0.0, posinf=torch.inf).sort(0).values
+                per_start = per_start[len(per_start) // 2]
+                rows.append(dict(zip(FIELDS, (
+                    setting, budget, solver, run, memory, r["undone"].nanmedian().item(), per_start.max().item(),
+                    r["residual"].median().item(), r["failed"].double().mean().item(),
+                    1000 * r["seconds"] / (steps * (budget + 1))))))
+                print(f"{time.strftime('%H:%M')} {setting}, {budget} iterations, {solver} {run} {memory}: "
+                      f"undone {rows[-1]['undone']:.3%}, failed {rows[-1]['failed']:.0%}, "
+                      f"{time.perf_counter() - began:.0f} s", flush=True)
+                with open(out / "sim.csv", "w", newline="") as f:   # rewritten as we go: safe to interrupt
                     w = csv.DictWriter(f, FIELDS)
                     w.writeheader()
                     w.writerows(rows)
             print(f"{setting}, {budget} iterations per step: done", flush=True)
     print_table(rows)
+    return rows
+
+
+def read_rows(paths):
+    """Rows of finished sim.csv files, with numbers turned back into numbers."""
+    rows = [r for path in paths for r in csv.DictReader(open(path))]
+    for r in rows:
+        r.update({k: float(r[k]) for k in FIELDS[5:]}, budget=int(r["budget"]))
     return rows
 
 
@@ -168,15 +191,14 @@ def main():
     p.add_argument("--steps", type=int, default=60)
     p.add_argument("--learned-reset", action="store_true", help="also run learned solvers with memory reset")
     p.add_argument("--safeguard", action="store_true", help="also run learned solvers with the safeguard on")
+    p.add_argument("--resume", action="store_true", help="keep the rows already in OUT/sim.csv and run only the rest")
     p.add_argument("--from-csv", nargs="+", help="only print the table for finished sim.csv files")
     p.add_argument("--device")
     a = p.parse_args()
     if a.from_csv:
-        rows = [r for path in a.from_csv for r in csv.DictReader(open(path))]
-        for r in rows:
-            r.update({k: float(r[k]) for k in FIELDS[5:]}, budget=int(r["budget"]))
-        return print_table(rows)
-    score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset, a.safeguard)
+        return print_table(read_rows(a.from_csv))
+    score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset, a.safeguard,
+          a.resume)
 
 
 if __name__ == "__main__":

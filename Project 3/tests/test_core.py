@@ -234,6 +234,27 @@ def test_simulation_scores_are_written(tmp_path, monkeypatch):
     assert len(rows) == 6 and (tmp_path / "sim" / "sim.csv").exists()
 
 
+def test_interrupted_scoring_resumes_without_redoing_rows(tmp_path, monkeypatch, capsys):
+    module = __import__("nedo_lc.rollout", fromlist=["x"])
+    monkeypatch.setitem(module.SETTINGS, "k10", (12, 10.0, 1.0, 0.0))
+    train(load_config(None, EPISODES + ["steps=6"]), tmp_path / "a" / "x_s0", "cpu", quiet=True)
+    args = ([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val")
+    full = score(*args, batch=2, steps=6, device="cpu", safeguard=True)
+    path = tmp_path / "sim" / "sim.csv"
+    lines = path.read_text().splitlines()
+    path.write_text("\n".join(lines[:5]) + "\n")      # stopped after the 4 classical rows: no GD tuning
+    calls = []
+    real = module.rollout
+    monkeypatch.setattr(module, "rollout", lambda *a, **k: calls.append(1) or real(*a, **k))
+    resumed = score(*args, batch=2, steps=6, device="cpu", safeguard=True, resume=True)
+    assert len(calls) == 2 and len(resumed) == 6
+    assert [tuple(r[k] for k in module.FIELDS[:5]) for r in resumed] == [tuple(r[k] for k in module.FIELDS[:5]) for r in full]
+    assert [round(r["undone"], 12) for r in resumed] == [round(r["undone"], 12) for r in full]
+    calls.clear()
+    score(*args, batch=2, steps=6, device="cpu", safeguard=True, resume=True)
+    assert not calls and "already done" in capsys.readouterr().out
+
+
 def test_out_of_shape_episode_is_thrown_away_when_the_step_ends():
     cfg = load_config(None, EPISODES + ["horizons=[4]", "iteration_budgets=[2]", "pool_size=1", "batch_size=1"])
     pool = EpisodePool(cfg, LearnedOptimizer(width=16), torch.device("cpu"), torch.float64)

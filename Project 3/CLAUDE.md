@@ -44,7 +44,7 @@ Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/bl
 
 ## Code layout and commands
 
-All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 50 tests in about 15 seconds.
+All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 51 tests in about 15 seconds.
 
 - `nedo_lc/problem.py`: the energy (nematic `(|a|^4 + |b|^4 - 2(a.b)^2)/4` per neighbour pair, or polar `|a-b|^2/2`), `fixed_problem(split, ...)` and the seed ranges.
 - `nedo_lc/model.py`: the network (113,574 parameters), options `history` (past gradients and updates) and `scale_mode` (`global`, `per_node`, `fixed`); `load_nedo_cloth_weights` loads NeDO's released cloth checkpoint.
@@ -52,7 +52,7 @@ All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `pytho
 - `nedo_lc/train.py`: self-supervised training (loss = energy after one update). `python -m nedo_lc.train --config configs/base.yaml --out runs/x/name_s0 --set key=value`. `Pool` holds single solves; `EpisodePool` holds NeDO's simulations and is used when `horizons` is set. `ckpt_every` saves a resume point.
 - `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 54 planned runs (45 crystal, 9 hair). `--list`, `--experiment NAME`, `--index I`, `--jobs N` (N runs side by side on one GPU, one log each). Finished runs are skipped.
 - `nedo_lc/evaluate.py`: test scoring. `--runs ... --out results/x [--fixes] [--settings main soft stiff_x10 order_x10 grid64 grid128]`.
-- `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 f10 f30 f100 f300 --split val|test --safeguard`). The `f` settings have the switching pixels (`display_field` in `problem.py`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
+- `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 f10 f30 f100 f300 --split val|test --safeguard --resume`; `--resume` keeps the rows already in `sim.csv`, and every row prints a progress line). The `f` settings have the switching pixels (`display_field` in `problem.py`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
 - `nedo_lc/plots.py`: `convergence`, `training`, `texture` figures.
 - `nedo_lc/video.py` + `nedo_lc/video_render.py`: the simulation videos (`simulate`, then `render`). Needs `external/nedo` (clone of NeDO) for the cloth-model panel, `opencv-python-headless`, `cairocffi` and ffmpeg. Simulation files are about 75 MB and are not committed (`results/videos/sims/` is ignored).
 - `nedo_lc/hair.py`, `hair_train.py`, `hair_eval.py`: hair, the second physics. 32 strands x 32 nodes on a moving head (momentum, stretch, bend, gravity, head contact, neighbouring strands apart; no twist). `hair_train` = NeDO's episodes as in S01 with `init_from` (empty, `cloth`, or a model.pt path); `hair_eval bench|sim`, same files as `evaluate.py`/`rollout.py`, energy gap = share of the possible drop left (hair energy can be negative). Runs: `sweep --experiment hair` (indices 45 to 53).
