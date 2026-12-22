@@ -2,7 +2,7 @@
 
 **Task**: open-ended deep learning project. We apply the training recipe of NeDO (a small learned optimizer for cloth, [github.com/zhojyu/nedo](https://github.com/zhojyu/nedo)) to nematic liquid crystals and study what makes the learned solver fast and stable.
 **Deadline**: report and code due **2026-12-22 23:59 ET**. The course brief (`project3.pdf`, not in the repo) requires crediting external code and any LLM help, and every member must understand what is submitted.
-**Team**: Laxman Singh Rawat and Yathin Reddy Duvuru (from the git history; add anyone missing).
+**Team**: Laxman Singh Rawat, Yathin Reddy Duvuru and Roshi (hair, session 5).
 
 **Read before working**: [proposal.md](proposal.md) (research question, experiments A to E, hypotheses), [strategies.md](strategies.md) (every experiment, its bar and its result, and "Where things stand") and [session-history.md](session-history.md) (the running log). **When the user sends `--conclude`**, close the session as the root `CLAUDE.md` describes.
 
@@ -28,6 +28,7 @@ Laxman wants the execution as strong as possible, with something substantial to 
 3. **Bring the Drive files into the repo:** done 2026-12-21.
 4. **S02, a display with switching pixels:** our counterpart to the moving body that keeps pushing NeDO's cloth. S02a (S01 models, no retraining; `results/field/`): NeDO's recipe clearly beats L-BFGS at stiffness 10, but one seed blows up at stiffness 30. **Now S02b:** retrain with the field in half of the episodes, notebook section 9 (3 runs of 500,000 steps on Colab, then scoring). My own S02a run on Yathin's Mac agrees (`results/field/sim.csv`, `field_safeguard/`) and adds stiffness 100 and 300 (`results/field_high/`): with the safeguard `nedo_full` stays slightly ahead of L-BFGS there, but every solver leaves 40-60% undone at 20 iterations.
 5. **Report**, due 2026-12-22 23:59 ET. Then merge `project3` into `main`.
+6. **Hair (HAIR-A to C, branch `project3-hair`): trained and scored** (NYU HPC, 2026-12-22; `runs/hair/`, `results/hair/`, verdicts in `strategies.md`, log in `session-history.md` session 5). In test simulations at stiffness 300 with 20 iterations per step every learned model leaves 1.6-2.0% undone against 4.7% for L-BFGS; on single hard steps tuned GD leads from 150 iterations. Fine-tuning (cloth or crystal) trains without blow-ups but ends only 1.1-1.2x better than scratch. Video: `results/hair/video/hair_h300_20it.mp4`. Left: a report section and a PR into `project3`.
 
 Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/blob/project3/Project%203/notebooks/colab.ipynb`. Colab Pro had 60 compute units before the 2026-12-20 run; when they run out, move to NYU HPC (`cs_gy_6923-2026fa`, see `Project 2/hpc/`).
 
@@ -43,17 +44,20 @@ Colab: open `https://colab.research.google.com/github/LaxmanSRawat/CS-GY-6953/bl
 
 ## Code layout and commands
 
-All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 41 tests in about 10 seconds.
+All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `python -m pytest -q` runs 50 tests in about 15 seconds.
 
 - `nedo_lc/problem.py`: the energy (nematic `(|a|^4 + |b|^4 - 2(a.b)^2)/4` per neighbour pair, or polar `|a-b|^2/2`), `fixed_problem(split, ...)` and the seed ranges.
 - `nedo_lc/model.py`: the network (113,574 parameters), options `history` (past gradients and updates) and `scale_mode` (`global`, `per_node`, `fixed`); `load_nedo_cloth_weights` loads NeDO's released cloth checkpoint.
 - `nedo_lc/solvers.py`: `solve_gd`, `tune_gd`, batched `solve_lbfgs`, `solve_learned` (with `max_step` cap and `safeguard`), `solve_hybrid` (learned then L-BFGS).
 - `nedo_lc/train.py`: self-supervised training (loss = energy after one update). `python -m nedo_lc.train --config configs/base.yaml --out runs/x/name_s0 --set key=value`. `Pool` holds single solves; `EpisodePool` holds NeDO's simulations and is used when `horizons` is set. `ckpt_every` saves a resume point.
-- `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 45 planned runs. `--list`, `--experiment NAME`, `--index I`, `--jobs N` (N runs side by side on one GPU, one log each). Finished runs are skipped.
+- `nedo_lc/sweep.py` + `configs/experiments.yaml`: the 54 planned runs (45 crystal, 9 hair). `--list`, `--experiment NAME`, `--index I`, `--jobs N` (N runs side by side on one GPU, one log each). Finished runs are skipped.
 - `nedo_lc/evaluate.py`: test scoring. `--runs ... --out results/x [--fixes] [--settings main soft stiff_x10 order_x10 grid64 grid128]`.
 - `nedo_lc/rollout.py`: scoring inside simulations (`--runs ... --out ... --settings k10 k30 k300 f10 f30 f100 f300 --split val|test --safeguard`). The `f` settings have the switching pixels (`display_field` in `problem.py`). Every solver can carry its memory, classical ones included, and gradient descent is tuned on validation simulations.
 - `nedo_lc/plots.py`: `convergence`, `training`, `texture` figures.
 - `nedo_lc/video.py` + `nedo_lc/video_render.py`: the simulation videos (`simulate`, then `render`). Needs `external/nedo` (clone of NeDO) for the cloth-model panel, `opencv-python-headless`, `cairocffi` and ffmpeg. Simulation files are about 75 MB and are not committed (`results/videos/sims/` is ignored).
+- `nedo_lc/hair.py`, `hair_train.py`, `hair_eval.py`: hair, the second physics. 32 strands x 32 nodes on a moving head (momentum, stretch, bend, gravity, head contact, neighbouring strands apart; no twist). `hair_train` = NeDO's episodes as in S01 with `init_from` (empty, `cloth`, or a model.pt path); `hair_eval bench|sim`, same files as `evaluate.py`/`rollout.py`, energy gap = share of the possible drop left (hair energy can be negative). Runs: `sweep --experiment hair` (indices 45 to 53).
+- `nedo_lc/hair_video.py`: side-by-side 3D video of `hair_eval sim --save-trajectory` output (`--traj ... --out x.mp4`; MP4 through `imageio-ffmpeg`, otherwise GIF).
+- `hpc/` (hair on NYU HPC, after Project 2's scripts): `make_bundle.sh` on the Mac, then `submit.sh setup|check|run|status|results|stop` on OOD.
 - `slurm/sweep.sbatch` (NYU Torch array job, account not yet set), `slurm/vps_queue.sh` (Yathin's sequential CPU queue), `notebooks/colab.ipynb` (quick and full modes).
 
 ## Compute so far
@@ -61,4 +65,5 @@ All commands run from `Project 3/`. Python 3.10+ and PyTorch 2.9+ (Muon). `pytho
 - Laxman's sessions with Claude: a 2-core CPU container. Training about 72 ms per step (32x32 grid, batch 8).
 - Yathin's VPS: 2 vCPU, 11 GB, CPU only, `slurm/vps_queue.sh`, about 28 minutes per 8,000-step run (optimizer, ablation, energy experiments; log in `logs/vps_queue.log`).
 - The main and horizon runs took about 6 minutes each on a faster machine; check with Yathin which before quoting training times.
-- Colab L4 (2026-12-20): 15 ms per training step, 2 minutes per 8,000-step run; 30 runs, the evaluations and two simulations in one session. NYU HPC has not been used.
+- Colab L4 (2026-12-20): 15 ms per training step, 2 minutes per 8,000-step run; 30 runs, the evaluations and two simulations in one session.
+- NYU HPC (ood-burst, account `cs_gy_6923-2026fa`, A100 `c12m85-a100-1`), hair only, 2026-12-22: the 9 hair runs side by side at about 1,000 steps a minute each (GPU 99% busy), 40,000 steps in about 45 minutes (job 86837); scoring about 16 minutes (job 86981). OOD sessions were 1 hour, so training and scoring took two sessions; runs resume from checkpoints. Re-uploading a bundle with the same name did not replace the old one: delete it first and check with `grep`.

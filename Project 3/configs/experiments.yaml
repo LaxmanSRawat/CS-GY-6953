@@ -51,3 +51,11 @@ field:                     # S02b: nedo_full again, with the switching electric 
     nedo_field: {horizons: [1, 2, 4, 8, 16, 32, 64, 128], horizon_caps: {32: 2, 64: 2, 128: 2}, steps: 500000,
                  lr: 0.0001, lr_end: 0.0000001, grad_clip: 0.0, dtype: float64, val_every: 10000, ckpt_every: 10000,
                  field_share: 0.5}
+
+hair:                      # HAIR: the same recipe on new physics (nedo_lc/hair.py), from scratch against fine-tuning.
+  trainer: hair            # Every variant trains for the same steps; both fine-tunes start from one fixed model.
+  seeds: [0, 1, 2]
+  variants:
+    scratch: {}
+    ft_cloth: {init_from: cloth}                              # NeDO's released cloth weights (external/nedo)
+    ft_lc: {init_from: runs/nedo/nedo_full_s0/model.pt}       # our liquid-crystal model, NeDO's full recipe (S01)

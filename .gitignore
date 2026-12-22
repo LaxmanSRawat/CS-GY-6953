@@ -41,3 +41,8 @@ Project 2/runs/_*/
 Project 2/hpc/p2_hpc_bundle.zip
 Project 2/hpc/logs/
 Project 2/results/
+Project 3/hpc/p3_hpc_bundle.zip
+Project 3/hpc/logs/
+Project 3/results/p3_hair_*.tar.gz
+Project 3/results/hair/video/trajectories.pt
+Project 3/hpc/*.gz

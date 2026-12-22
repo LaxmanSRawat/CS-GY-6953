@@ -1,0 +1,77 @@
+main: done
+soft: done
+stiff_x10: done
+long: done
+dense: done
+
+setting    variant         solver                     @30       @60      @150      @300      @500   energy gap
+main       -               L-BFGS                 3.8e-02   1.1e-02   9.5e-04   3.5e-05   8.9e-08       +0.00%
+main       -               tuned GD               3.0e-02   5.6e-03   6.5e-04   9.2e-05   3.0e-06       +0.00%
+main       ft_cloth        learned                2.3e-02   5.6e-03   8.7e-04   2.1e-04   7.3e-05       +0.00%
+main       ft_cloth        learned+cap            2.7e-02   5.6e-03   8.2e-04   2.3e-04   6.4e-05       +0.00%
+main       ft_cloth        learned+safeguard      2.3e-02   5.6e-03   8.7e-04   2.1e-04   7.3e-05       +0.00%
+main       ft_cloth        learned+L-BFGS         2.3e-02   7.2e-03   8.9e-04   2.0e-05   5.2e-08       -0.00%
+main       ft_lc           learned                2.4e-02   5.4e-03   8.1e-04   2.2e-04   5.3e-05       +0.00%
+main       ft_lc           learned+cap            2.6e-02   6.1e-03   8.5e-04   2.2e-04   4.2e-05       +0.00%
+main       ft_lc           learned+safeguard      2.4e-02   5.4e-03   8.1e-04   2.2e-04   5.3e-05       +0.00%
+main       ft_lc           learned+L-BFGS         2.4e-02   7.0e-03   9.7e-04   2.1e-05   9.2e-08       +0.00%
+main       scratch         learned                2.4e-02   5.5e-03   9.8e-04   2.6e-04   1.2e-04       +0.00%
+main       scratch         learned+cap            2.8e-02   5.8e-03   9.5e-04   2.7e-04   1.1e-04       +0.00%
+main       scratch         learned+safeguard      2.4e-02   5.5e-03   9.8e-04   2.6e-04   1.2e-04       +0.00%
+main       scratch         learned+L-BFGS         2.4e-02   8.2e-03   8.5e-04   2.2e-05   1.5e-07       -0.00%
+soft       -               L-BFGS                 7.0e-03   4.8e-04   3.1e-07   3.8e-13   3.4e-15       +0.00%
+soft       -               tuned GD               1.6e-02   1.2e-03   9.1e-05   7.7e-06   1.2e-07       +0.00%
+soft       ft_cloth        learned                5.2e-03   2.3e-04   1.1e-05   5.0e-07   3.0e-08       +0.00%
+soft       ft_cloth        learned+cap            6.4e-03   3.3e-04   9.7e-06   5.4e-07   1.3e-08       +0.00%
+soft       ft_cloth        learned+safeguard      5.2e-03   2.3e-04   1.1e-05   5.0e-07   3.0e-08       +0.00%
+soft       ft_cloth        learned+L-BFGS         5.2e-03   4.6e-04   1.3e-07   1.1e-13   3.4e-15       +0.00%
+soft       ft_lc           learned                5.1e-03   2.4e-04   8.8e-06   1.6e-07   6.8e-10       +0.00%
+soft       ft_lc           learned+cap            6.1e-03   3.1e-04   6.9e-06   1.6e-07   6.9e-10       +0.00%
+soft       ft_lc           learned+safeguard      5.1e-03   2.4e-04   8.8e-06   1.6e-07   6.8e-10       +0.00%
+soft       ft_lc           learned+L-BFGS         5.1e-03   3.4e-04   1.3e-07   1.0e-13   3.3e-15       +0.00%
+soft       scratch         learned                5.9e-03   7.0e-04   4.8e-05   3.1e-06   6.8e-08       +0.00%
+soft       scratch         learned+cap            6.1e-03   6.6e-04   4.4e-05   1.4e-06   2.0e-08       +0.00%
+soft       scratch         learned+safeguard      5.9e-03   7.0e-04   5.8e-05   3.1e-06   6.8e-08       +0.00%
+soft       scratch         learned+L-BFGS         5.9e-03   4.9e-04   2.0e-07   7.5e-14   3.6e-15       +0.00%
+stiff_x10  -               L-BFGS                 4.0e-02   2.4e-02   7.1e-03   1.5e-03   3.4e-04       +0.00%
+stiff_x10  -               tuned GD               2.9e-02   8.4e-03   2.3e-03   8.7e-04   2.5e-04       +0.02%
+stiff_x10  ft_cloth        learned                3.8e-02   1.5e-02   4.9e-03   1.8e-03   7.4e-04       +0.01%
+stiff_x10  ft_cloth        learned+cap            4.3e-02   1.6e-02   5.0e-03   1.7e-03   7.4e-04       +0.01%
+stiff_x10  ft_cloth        learned+safeguard      3.8e-02   1.5e-02   4.9e-03   1.8e-03   7.4e-04       +0.01%
+stiff_x10  ft_cloth        learned+L-BFGS         3.8e-02   1.9e-02   4.9e-03   1.4e-03   3.8e-04       -0.00%
+stiff_x10  ft_lc           learned                3.8e-02   1.5e-02   4.9e-03   1.8e-03   7.5e-04       +0.01%
+stiff_x10  ft_lc           learned+cap            4.3e-02   1.6e-02   5.0e-03   1.7e-03   7.9e-04       +0.01%
+stiff_x10  ft_lc           learned+safeguard      3.8e-02   1.5e-02   4.9e-03   1.8e-03   7.5e-04       +0.01%
+stiff_x10  ft_lc           learned+L-BFGS         3.8e-02   1.9e-02   6.4e-03   1.6e-03   3.2e-04       -0.00%
+stiff_x10  scratch         learned                3.9e-02   1.6e-02   5.0e-03   1.8e-03   7.7e-04       +0.01%
+stiff_x10  scratch         learned+cap            4.2e-02   1.6e-02   5.2e-03   1.8e-03   8.1e-04       +0.01%
+stiff_x10  scratch         learned+safeguard      3.9e-02   1.6e-02   5.0e-03   1.8e-03   7.7e-04       +0.01%
+stiff_x10  scratch         learned+L-BFGS         3.9e-02   1.9e-02   6.4e-03   1.3e-03   2.9e-04       -0.00%
+long       -               L-BFGS                 4.3e-02   1.5e-02   1.5e-03   1.9e-04   2.8e-06       +0.00%
+long       -               tuned GD               3.2e-02   8.3e-03   7.1e-04   1.7e-04   6.4e-06       +0.00%
+long       ft_cloth        learned                2.7e-02   6.9e-03   1.1e-03   2.3e-04   9.5e-05       +0.00%
+long       ft_cloth        learned+cap            2.9e-02   7.0e-03   9.8e-04   3.4e-04   1.7e-04       +0.00%
+long       ft_cloth        learned+safeguard      2.7e-02   6.9e-03   1.1e-03   2.3e-04   9.5e-05       +0.00%
+long       ft_cloth        learned+L-BFGS         2.7e-02   8.7e-03   1.1e-03   9.9e-05   1.2e-06       -0.00%
+long       ft_lc           learned                2.8e-02   7.0e-03   1.0e-03   2.6e-04   1.1e-04       +0.00%
+long       ft_lc           learned+cap            2.9e-02   7.5e-03   9.9e-04   2.6e-04   1.2e-04       +0.00%
+long       ft_lc           learned+safeguard      2.8e-02   7.0e-03   1.0e-03   2.6e-04   1.1e-04       +0.00%
+long       ft_lc           learned+L-BFGS         2.8e-02   8.9e-03   1.1e-03   8.2e-05   1.6e-06       -0.00%
+long       scratch         learned                2.8e-02   7.1e-03   1.1e-03   3.4e-04   2.3e-04       +0.00%
+long       scratch         learned+cap            3.0e-02   7.3e-03   1.3e-03   4.9e-04   2.5e-04       +0.00%
+long       scratch         learned+safeguard      2.8e-02   7.1e-03   1.1e-03   3.4e-04   2.3e-04       +0.00%
+long       scratch         learned+L-BFGS         2.8e-02   8.6e-03   1.1e-03   7.5e-05   1.4e-06       -0.00%
+dense      -               L-BFGS                 4.1e-02   1.1e-02   1.6e-03   1.7e-04   6.0e-06       +0.00%
+dense      -               tuned GD               3.4e-02   6.8e-03   7.8e-04   1.8e-04   5.3e-05       +0.00%
+dense      ft_cloth        learned                2.7e-02   6.8e-03   1.0e-03   3.7e-04   3.2e-04       +0.00%
+dense      ft_cloth        learned+cap            3.0e-02   6.8e-03   1.1e-03   3.6e-04   3.3e-04       +0.00%
+dense      ft_cloth        learned+safeguard      2.7e-02   6.8e-03   1.0e-03   3.7e-04   3.2e-04       +0.00%
+dense      ft_cloth        learned+L-BFGS         2.7e-02   7.8e-03   1.4e-03   1.4e-04   2.4e-06       -0.00%
+dense      ft_lc           learned                2.7e-02   6.7e-03   1.1e-03   4.1e-04   3.2e-04       +0.00%
+dense      ft_lc           learned+cap            3.0e-02   6.8e-03   1.1e-03   3.5e-04   3.1e-04       +0.00%
+dense      ft_lc           learned+safeguard      2.7e-02   6.7e-03   1.1e-03   4.1e-04   3.2e-04       +0.00%
+dense      ft_lc           learned+L-BFGS         2.7e-02   8.7e-03   1.4e-03   1.6e-04   1.8e-06       -0.00%
+dense      scratch         learned                2.8e-02   7.0e-03   1.1e-03   5.5e-04   3.6e-04       +0.00%
+dense      scratch         learned+cap            3.3e-02   7.1e-03   1.3e-03   4.8e-04   3.8e-04       +0.00%
+dense      scratch         learned+safeguard      2.8e-02   7.0e-03   1.1e-03   5.5e-04   3.6e-04       +0.00%
+dense      scratch         learned+L-BFGS         2.8e-02   8.1e-03   1.4e-03   1.5e-04   1.7e-06       -0.00%

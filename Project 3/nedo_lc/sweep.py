@@ -4,6 +4,8 @@
     python -m nedo_lc.sweep --experiment horizon           # run one experiment in sequence
     python -m nedo_lc.sweep --index 3                      # run a single one (SLURM array jobs)
     python -m nedo_lc.sweep --experiment nedo --jobs 6     # six runs side by side on one GPU
+
+An experiment with `trainer: hair` trains on hair (nedo_lc/hair_train.py, configs/hair.yaml) instead.
 """
 import argparse
 import os
@@ -26,9 +28,10 @@ def planned_runs(experiment=None):
     runs = []
     for exp, spec in plan.items():
         if experiment in (None, exp):
+            trainer = {"trainer": spec["trainer"]} if "trainer" in spec else {}
             for name, settings in spec["variants"].items():
                 for seed in spec["seeds"]:
-                    runs.append((exp, f"{name}_s{seed}", {**(settings or {}), "seed": seed}))
+                    runs.append((exp, f"{name}_s{seed}", {**trainer, **(settings or {}), "seed": seed}))
     return runs
 
 
@@ -103,6 +106,12 @@ def main():
             print(f"skip {out} (finished)")
             continue
         print(f"=== {out}", flush=True)
+        settings = dict(settings)
+        if settings.pop("trainer", None) == "hair":
+            from . import hair_train
+            cfg = hair_train.load_config(ROOT / "configs" / "hair.yaml", [f"{k}={v}" for k, v in settings.items()] + a.set)
+            hair_train.train(cfg, out, a.device)
+            continue
         cfg = load_config(ROOT / "configs" / "base.yaml", [f"{k}={v}" for k, v in settings.items()] + a.set)
         train(cfg, out, a.device)
 

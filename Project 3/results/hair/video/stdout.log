@@ -1,0 +1,9 @@
+h300, 20 iterations: tuned GD, memory carried {'step': 4.0, 'momentum': 0.8}, reset {'step': 6.0, 'momentum': 0.8}
+h300, 20 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+h300       20  L-BFGS    -                                   4.693%        17.265%            1.0e-01      0%
+h300       20  tuned GD  -                                  29.451%        24.100%            1.2e-01      0%
+h300       20  learned   hair/ft_cloth                       2.700%              -            9.8e-02      0%
+h300       20  learned   hair/ft_lc                          2.881%              -            9.5e-02      0%
+h300       20  learned   hair/scratch                        2.876%              -            1.0e-01      0%

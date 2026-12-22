@@ -1,0 +1,98 @@
+% Hair section of the Project 3 report. Include it with \input{hair} from the main report (needs graphicx).
+% Figures: report/figs/hair_*.png, made by `python report/make_hair_figures.py` from Project 3/.
+% Every number below comes from results/hair/ (test problems) or runs/hair/*/log.jsonl (validation during training);
+% the experiment IDs (HAIR-A, -B, -C) and their bars, written before the runs, are in strategies.md.
+
+\section{A second physics: hair}
+\label{sec:hair}
+
+To test whether the recipe carries over beyond liquid crystals, we applied it unchanged to hair on a moving head. Hair is closer to NeDO's cloth than the crystal is: it has momentum and is pushed by a moving body at every time step, whereas the crystal only relaxes. We also used it to compare training from scratch with fine-tuning from an already trained optimizer.
+
+\subsection{Model}
+
+Each of 32 strands has 32 nodes, the first pinned to the scalp. The positions form a $32\times32$ grid of 3-vectors (rows are neighbouring strands), so the network, the solvers and NeDO's cloth weights apply without change. One backward-Euler time step minimises
+\begin{equation}
+G(x) = \tfrac12\sum_i \lVert x_i-\tilde x_i\rVert^2 + \kappa\Big[\tfrac12\sum_{e}(\lVert e\rVert-1)^2 + \tfrac{b}{2}\sum_j \lVert t_j-t_{j-1}\rVert^2 + C_{\mathrm{head}}(x) + C_{\mathrm{apart}}(x)\Big] + g\sum_i z_i ,
+\label{eq:hair}
+\end{equation}
+where $\tilde x = x^{(n)} + d\,(x^{(n)}-x^{(n-1)})$ carries the momentum ($d=0.98$), $e$ are edges of rest length 1, $t_j$ unit edge directions (the first compared with the scalp normal, a clamped root), $C_{\mathrm{head}}$ a quadratic penalty for nodes inside a spherical head of radius 8, $C_{\mathrm{apart}}$ one for neighbouring strands closer than 0.5, and $g$ gravity. The stiffness $\kappa$ sets the difficulty: at $\kappa=300$, L-BFGS reaches a relative gradient of $1.1\times10^{-2}$ after 60 iterations, as on the crystal's main setting. The head turns, nods and sways with random amplitudes and periods of 20 to 80 steps; 20\% of training heads stay still. We do not model twisting (it needs a twist angle per edge, which a grid of 3-vectors cannot hold), curls, or contact between strands that are not neighbours.
+
+\subsection{Training and evaluation}
+
+Training follows NeDO's episodes, as in our S01 runs: short simulations of 1 to 128 time steps (longer ones unlocked every 2,500 steps), 10, 20 or 30 iterations per step, the network's memory carried across steps, and the energy after one update as the loss. We trained for 40,000 steps (NeDO uses 500,000) with Muon, learning rate $3\times10^{-4}$ decaying to $10^{-6}$, on stiffness 10 to 1,000. Three starting points, three seeds each, all with identical settings:
+\emph{scratch} (random weights), \emph{cloth} (NeDO's released cloth weights) and \emph{crystal} (our best liquid-crystal model, \texttt{nedo\_full\_s0}). The nine runs shared one NYU HPC A100 and took about 45 minutes.
+
+Test problems come from their own random seeds. \emph{Single steps}: one time step from 16 random hair styles, up to 500 iterations. \emph{Simulations}: 8 heads moving for 60 steps, scored by the share of each step's possible energy drop left undone (against an L-BFGS polish of the solver's own result). Gradient descent with momentum is re-tuned on validation problems for every setting and budget; its step grid was widened before any test score was read, after it chose the largest step on the original grid. L-BFGS and gradient descent may also carry their memory between steps; we report the better of the two. One iteration is one energy-and-gradient evaluation for every solver.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+& \multicolumn{2}{c}{Stiffness 300} & \multicolumn{2}{c}{Stiffness 1000} \\
+Solver & 20 it./step & 60 it./step & 20 it./step & 60 it./step \\
+\hline
+L-BFGS & 4.70 & 0.081 & 14.8 & \textbf{0.70} \\
+Gradient descent, tuned & 19.0 & 2.42 & 34.8 & 13.1 \\
+Learned, scratch & 1.94 & 0.038 & 8.91 & 0.78 \\
+Learned, fine-tuned from cloth & 1.83 & 0.034 & \textbf{8.55} & 0.76 \\
+Learned, fine-tuned from crystal & \textbf{1.73} & \textbf{0.032} & 8.82 & 0.78 \\
+\hline
+\end{tabular}
+\caption{Hair simulations on test problems: median share of each time step left undone (\%), 8 simulations of 60 steps on moving heads. Learned rows are the median over 3 training seeds. No simulation failed for any solver.}
+\label{tab:hair-sim}
+\end{table}
+
+\paragraph{Simulations.} With 20 iterations per step at stiffness 300, every one of the nine learned models leaves 1.6--2.0\% of each step undone, against 4.7\% for L-BFGS and 19\% for tuned gradient descent (Table~\ref{tab:hair-sim}); the advantage of about $2.5\times$ holds in all three seeds of every starting point. The learned solvers stay ahead with 60 iterations per step and at stiffness 1000 with 20. At stiffness 1000 with 60 iterations, L-BFGS is slightly ahead in 7 of 9 seeds. Figure~\ref{fig:hair-frame} shows one simulation: with the same budget, gradient descent's strands visibly lag and kink.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\hline
+Solver & 30 & 60 & 150 & 300 & 500 \\
+\hline
+L-BFGS & $3.8\times10^{-2}$ & $1.1\times10^{-2}$ & $9.5\times10^{-4}$ & $3.5\times10^{-5}$ & $8.9\times10^{-8}$ \\
+Gradient descent, tuned & $3.0\times10^{-2}$ & $5.6\times10^{-3}$ & $\mathbf{6.5\times10^{-4}}$ & $9.2\times10^{-5}$ & $3.0\times10^{-6}$ \\
+Learned, scratch & $2.4\times10^{-2}$ & $5.5\times10^{-3}$ & $9.8\times10^{-4}$ & $2.6\times10^{-4}$ & $1.2\times10^{-4}$ \\
+Learned, from cloth & $\mathbf{2.3\times10^{-2}}$ & $5.6\times10^{-3}$ & $8.7\times10^{-4}$ & $2.1\times10^{-4}$ & $7.3\times10^{-5}$ \\
+Learned, from crystal & $2.4\times10^{-2}$ & $\mathbf{5.4\times10^{-3}}$ & $8.1\times10^{-4}$ & $2.2\times10^{-4}$ & $5.3\times10^{-5}$ \\
+Learned (cloth) 30 it., then L-BFGS & $2.3\times10^{-2}$ & $7.2\times10^{-3}$ & $8.9\times10^{-4}$ & $\mathbf{2.0\times10^{-5}}$ & $\mathbf{5.2\times10^{-8}}$ \\
+\hline
+\end{tabular}
+\caption{Single hair time steps (stiffness 300, 16 random test styles): median relative gradient norm after each number of iterations; learned rows are the median over 3 seeds. No test problem failed.}
+\label{tab:hair-bench}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{figs/hair_convergence.png}
+\caption{Convergence on single hair time steps (Table~\ref{tab:hair-bench}). Thick lines: median over seeds; thin lines: each seed. The learned solvers lead L-BFGS early but flatten after about 200 iterations.}
+\label{fig:hair-convergence}
+\end{figure}
+
+\paragraph{Single steps.} From a random hair style the picture is less favourable (Table~\ref{tab:hair-bench}, Figure~\ref{fig:hair-convergence}). The learned solvers are $2\times$ ahead of L-BFGS at 60 iterations but only level with tuned gradient descent, which leads from 150 iterations; L-BFGS leads from 300, where the learned solvers flatten out, as on the crystal. Running the learned solver for 30 iterations and then L-BFGS gives the best result at 300 and 500 iterations. On softer hair (stiffness 30) the fine-tuned models lead L-BFGS by about $2\times$ at 60 iterations, but the scratch models do not, and L-BFGS leads from 150. Longer (64 nodes) or denser (64 strands) hair behaves like the main setting. At stiffness 3000, outside the training range, tuned gradient descent is best throughout, although it fails on 1 of 16 problems at 500 iterations. All solvers reach the same final energy to within 0.02\% of the possible drop.
+
+\paragraph{Scratch against fine-tuning.} Fine-tuning gives a head start: the crystal model already works on hair before any training (residual $2.7\times10^{-3}$ at 150 iterations, no failures), while NeDO's cloth weights diverge until trained, as they did on the crystal. Fine-tuned runs also trained more steadily: they never had to discard an episode, whereas the scratch runs discarded 41 to 74 diverging episodes, and one scratch seed failed every validation solve at step 16,000 before recovering. By the end, however, scratch had caught up (Figure~\ref{fig:hair-training}). Our bar was that a fine-tuned run should reach scratch's final validation level within a quarter of the training; they took 65--90\% of it. The fine-tuned models end slightly better on single steps (at 150 iterations $1.1\times$ from cloth, $1.2\times$ from crystal) and in simulations (Table~\ref{tab:hair-sim}), a small but consistent gain.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figs/hair_training.png}
+\caption{Validation during training, one line per run (diverged values drawn at the top). Left: single steps after 150 iterations. Right: share of each step left undone in short simulations. Fine-tuning starts lower and never diverges; scratch catches up by about 30,000 steps.}
+\label{fig:hair-training}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figs/hair_frame.png}
+\caption{One test simulation at stiffness 300 with 20 iterations per step (still from the video \texttt{results/hair/video/hair\_h300\_20it.mp4}). Each panel runs its own simulation from the same start on the same moving head; titles give the share of each step left undone over this simulation.}
+\label{fig:hair-frame}
+\end{figure}
+
+\subsection{Discussion and limitations}
+
+On hair the learned optimizer does best where NeDO's design aims: within a simulation, with a few iterations per step and its memory carried across steps, it leaves less than half of what L-BFGS leaves undone at stiffness 300, and about 60\% at stiffness 1000 with 20 iterations. Solving one step from a random style to high accuracy is not what it was trained for (10 to 30 iterations per step), and there tuned gradient descent and L-BFGS overtake it; handing over to L-BFGS after 30 iterations removes that weakness. Fine-tuning from another physics, including our own crystal model, is a cheap way to start stably, but with enough steps it changes the final model little.
+
+The hair model is simplified (no twist, straight rest shape, a spherical head, contact only between neighbouring strands), training was 40,000 steps rather than NeDO's 500,000, each fine-tune started from a single model, and stiffness 3000 lies outside the training range. The video shows one simulation and is an illustration; the claims rest on the 8-simulation and 16-problem test scores with three seeds per starting point.

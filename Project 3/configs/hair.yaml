@@ -1,0 +1,44 @@
+# Hair (nedo_lc/hair.py), trained with NeDO's episode recipe as in S01. Variants are in experiments.yaml (hair).
+
+# Physics: 32 strands of 32 nodes on a moving head (same 32 x 32 grid as the crystal)
+strands: 32
+nodes: 32
+log10_kappa: [1.0, 3.0]      # stiffness 10 to 1000 (hair barely stretches, so stiff is realistic)
+log10_bend: [-1.5, -0.5]     # bending relative to stretching, 0.03 to 0.3
+log10_gravity: [-2.5, -1.5]  # 0.003 to 0.03 segment lengths per step squared
+damping: 0.98                # share of the velocity kept per step
+still: 0.2                   # share of heads that do not move
+
+# Network: same as NeDO and the crystal runs (113,574 parameters)
+width: 96
+depth: 1
+history: 1
+scale_mode: global
+initial_scale: 0.0001
+init_from: null              # null = from scratch; cloth; or the path of one of our model.pt files
+
+# Training: NeDO's episodes, shortened from 500,000 to 40,000 steps (pilot: scratch matches L-BFGS @60 by 4,000)
+steps: 40000
+batch_size: 8
+pool_size: 12
+optimizer: muon
+lr: 0.0003
+lr_end: 0.000001
+weight_decay: 0.000001
+grad_clip: 0.0               # off, as in NeDO
+horizons: [1, 2, 4, 8, 16, 32, 64, 128]
+horizon_caps: {32: 2, 64: 2, 128: 2}
+horizon_unlock_steps: 2500   # all lengths unlocked by step 17,500
+horizon_max_active: 6
+iteration_budgets: [10, 20, 30]
+dtype: float32
+seed: 0
+
+# Validation during training (first time step of validation simulations, and short simulations)
+val_every: 2000
+ckpt_every: 2000
+val_kappa: 300.0
+val_bend: 0.1
+val_gravity: 0.01
+val_batch: 8
+val_iterations: 300
