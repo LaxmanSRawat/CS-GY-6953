@@ -25,7 +25,7 @@ python -m nedo_lc.evaluate --runs runs/quick/quick_s0 --out results/quick --batc
 
 ## Reproducing the experiments
 
-There are 33 training runs. Finished runs are skipped, so any command can be restarted.
+There are 54 training runs: the 33 below, 12 that follow NeDO's own training (next section) and 9 on hair. Finished runs are skipped, so any command can be restarted.
 
 ```bash
 python -m nedo_lc.sweep --list                     # see all runs
@@ -50,6 +50,20 @@ python -m nedo_lc.evaluate --runs runs/main/* --out results/limits --settings ma
 
 # Microscope-style pictures, learned solver against L-BFGS
 python -m nedo_lc.plots texture --run runs/main/base_s0 --out results/texture.png
+```
+
+### NeDO's training recipe, scored inside simulations
+
+These runs train on short simulations instead of single solves. The 500,000-step runs need a GPU (about 2.75 hours for three side by side on a Colab L4; sections 8 and 9 of the notebook).
+
+```bash
+python -m nedo_lc.sweep --experiment episodes --jobs 3     # S01a: short simulations, 8,000 steps
+python -m nedo_lc.sweep --experiment nedo --jobs 6         # S01b: NeDO's full recipe against single solves
+python -m nedo_lc.sweep --experiment field --jobs 3        # S02b: with a switching electric field
+
+# 8 test simulations, 64x64 grid, 60 time steps. k = no field, f = switching field, then the stiffness
+python -m nedo_lc.rollout --runs runs/nedo/* --out results/sim --settings k10 k30 k300
+python -m nedo_lc.rollout --runs runs/nedo/nedo_full_* --out results/sim_field --settings f10 f30 --safeguard
 ```
 
 ### Simulation videos
@@ -87,7 +101,7 @@ python -m nedo_lc.hair_eval sim --runs runs/hair/*_s0 --out results/hair/video -
     --steps 240 --batch 2 --save-trajectory                            # positions for the video
 ```
 
-`ft_cloth` needs `external/nedo` (see below). On NYU HPC: `bash hpc/make_bundle.sh` on the Mac, then follow the steps at the top of `hpc/submit.sh` (`setup`, `check`, `run`, `status`, `results`). One 40,000-step run takes about 20 minutes on a Mac CPU (31 ms per step).
+`ft_cloth` needs `external/nedo` (see above). On NYU HPC: `bash hpc/make_bundle.sh` on the Mac, then follow the steps at the top of `hpc/submit.sh` (`setup`, `check`, `run`, `status`, `results`). One 40,000-step run takes about 20 minutes on a Mac CPU (31 ms per step).
 
 ## Pilot results
 
@@ -106,6 +120,7 @@ python -m nedo_lc.evaluate --runs runs/pilot/* --out results/pilot --fixes
 | `nedo_lc/solvers.py` | Gradient descent, L-BFGS, learned solver, cap, safeguard, hybrid |
 | `nedo_lc/train.py` | Self-supervised training |
 | `nedo_lc/evaluate.py` | Test-set scoring and baseline tuning |
+| `nedo_lc/rollout.py` | Scoring inside simulations, with or without the switching field |
 | `nedo_lc/sweep.py`, `configs/experiments.yaml` | The planned runs |
 | `nedo_lc/plots.py` | Figures |
 | `nedo_lc/video.py`, `nedo_lc/video_render.py` | Simulation videos |

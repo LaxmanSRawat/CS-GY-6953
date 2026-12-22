@@ -255,6 +255,18 @@ def test_interrupted_scoring_resumes_without_redoing_rows(tmp_path, monkeypatch,
     assert not calls and "already done" in capsys.readouterr().out
 
 
+def test_scores_per_time_step_agree_with_the_table_and_classical_solvers_can_be_left_out(tmp_path, monkeypatch):
+    module = __import__("nedo_lc.rollout", fromlist=["x"])
+    monkeypatch.setitem(module.SETTINGS, "k10", (12, 10.0, 1.0, 0.0))
+    train(load_config(None, EPISODES + ["steps=6"]), tmp_path / "a" / "x_s0", "cpu", quiet=True)
+    rows = score([tmp_path / "a" / "x_s0"], tmp_path / "sim", ["k10"], [5], "val", batch=1, steps=12, device="cpu",
+                 classical=False)
+    assert [r["solver"] for r in rows] == ["learned"]
+    steps = [line.split(",") for line in (tmp_path / "sim" / "steps.csv").read_text().splitlines()]
+    assert steps[0] == list(module.STEP_FIELDS) and [s[5] for s in steps[1:]] == ["6", "12"]
+    assert min(float(s[6]) for s in steps[1:]) == pytest.approx(rows[0]["undone"])     # one start: lower median
+
+
 def test_out_of_shape_episode_is_thrown_away_when_the_step_ends():
     cfg = load_config(None, EPISODES + ["horizons=[4]", "iteration_budgets=[2]", "pool_size=1", "batch_size=1"])
     pool = EpisodePool(cfg, LearnedOptimizer(width=16), torch.device("cpu"), torch.float64)

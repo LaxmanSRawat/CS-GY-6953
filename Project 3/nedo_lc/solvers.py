@@ -94,8 +94,10 @@ def _lbfgs_direction(g, pairs, gamma):
 def solve_lbfgs(problem, iterations, memory=10, n=None, state=None):
     """Batched L-BFGS with Armijo backtracking. Rejected trial points cost an iteration.
 
-    Its memory is the list of curvature pairs. They stay valid from one time step to the next, because
-    only n0 changes and that leaves the curvature of the energy the same."""
+    Its memory is the list of curvature pairs. Without a field only n0 changes between time steps, which
+    leaves the energy's curvature function the same, so the pairs stay valid. A switching field or a moving
+    head changes that function, and carried pairs are then only approximate. The simulation scores therefore
+    run L-BFGS both carried and reset, and claims are made against the better of the two."""
     n = problem.n0.clone() if n is None else n.clone()
     rec = _Recorder()
     e, g = problem.value_and_grad(n)

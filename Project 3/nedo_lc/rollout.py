@@ -6,13 +6,17 @@ Every solver runs its own simulation from the same random starts, with the same 
 time step. Two scores per time step, both independent of the path a solver took:
 
     undone     share of the step's possible energy drop left undone. The best reachable energy comes from
-               L-BFGS polishing the solver's own result (150 iterations, or 500 with a field, where 150 falls short). 0 = solved, 1 = no progress, above 1 = worse.
+               L-BFGS polishing the solver's own result (150 iterations, or 500 with a field, where 150 falls
+               short). 0 = solved, 1 = no progress, above 1 = worse. Steps with nothing left to solve are
+               skipped; simulations that blew up count as infinitely bad, they are not left out.
     residual   gradient norm after the step's last iteration, relative to the step's first.
 
 Classical solvers run twice, with their memory carried from one time step to the next and with it reset, so
 they get the same chance as the learned ones, which run carried (--learned-reset adds the other). Gradient
 descent is tuned on whole VALIDATION simulations, separately for every setting, budget and memory choice,
 because its best step for random starts is a poor one here.
+
+out/sim.csv has one row per solver; out/steps.csv has the median share undone at each scored time step.
 """
 import argparse
 import csv
@@ -32,6 +36,8 @@ SETTINGS = {"k10": (64, 10.0, 1.0, 0.0), "k30": (64, 30.0, 1.0, 0.0), "k300": (6
             "f300": (64, 300.0, 1.0, 0.05)}
 FIELDS = ("setting", "budget", "solver", "run", "memory", "undone", "undone_worst_start", "residual", "failed",
           "ms_per_iteration")
+SCORE_EVERY = 6          # time steps between scores
+STEP_FIELDS = ("setting", "budget", "solver", "run", "memory", "step", "undone")
 
 
 @torch.no_grad()
@@ -97,7 +103,7 @@ def tune_gd_in_simulation(budget, grid, kappa, beta, kind="nematic", carry=False
 
 
 def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), split="test", batch=8, steps=60,
-          device=None, learned_reset=False, safeguard=False, resume=False):
+          device=None, learned_reset=False, safeguard=False, resume=False, classical=True):
     """Score every solver in simulations and write out/sim.csv, rewritten after each row. With resume, rows
     already in out/sim.csv are kept and not run again, so an interrupted scoring picks up where it stopped."""
     from .train import pick_device
@@ -112,13 +118,15 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
         rows = read_rows([out / "sim.csv"])
         print(f"resuming: {len(rows)} rows already in {out / 'sim.csv'}", flush=True)
     done = {tuple(r[k] for k in FIELDS[:5]) for r in rows}
+    if not rows or not (out / "steps.csv").exists():
+        (out / "steps.csv").write_text(",".join(STEP_FIELDS) + "\n")
     for setting in settings:
         grid, kappa, beta, strength = SETTINGS[setting]
         start = fixed_problem(split, batch, grid, kappa, beta, kind).to(device)
         field = display_field(split, batch, grid, strength, dtype=start.n0.dtype, device=device) if strength else None
         for budget in budgets:
             solvers = [("L-BFGS", "-", lambda p, st: solve_lbfgs(p, budget, state=st)),
-                       ("tuned GD", "-", None)]
+                       ("tuned GD", "-", None)] if classical else []
             solvers += [("learned", run, lambda p, st, m=m: solve_learned(p, m, budget, state=st))
                         for run, (m, _) in models.items()]
             if safeguard:
@@ -138,7 +146,8 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
             for solver, run, solve, memory in todo:
                 carry, began = memory == "carried", time.perf_counter()
                 run_it = solve or (lambda p, st: solve_gd(p, budget, **gd[carry], state=st))
-                r = rollout(start, run_it, steps, carry=carry, field=field, polish=500 if strength else 150)
+                r = rollout(start, run_it, steps, carry=carry, score_every=SCORE_EVERY, field=field,
+                            polish=500 if strength else 150)
                 per_start = torch.nan_to_num(r["undone"], nan=0.0, posinf=torch.inf).sort(0).values
                 per_start = per_start[len(per_start) // 2]
                 rows.append(dict(zip(FIELDS, (
@@ -152,6 +161,10 @@ def score(run_dirs, out, settings=("k10", "k30", "k300"), budgets=(20, 60), spli
                     w = csv.DictWriter(f, FIELDS)
                     w.writeheader()
                     w.writerows(rows)
+                with open(out / "steps.csv", "a", newline="") as f:
+                    csv.writer(f, lineterminator="\n").writerows(
+                        (setting, budget, solver, run, memory, SCORE_EVERY * (i + 1), u)
+                        for i, u in enumerate(r["undone"].nanmedian(1).values.tolist()))
             print(f"{setting}, {budget} iterations per step: done", flush=True)
     print_table(rows)
     return rows
@@ -191,6 +204,7 @@ def main():
     p.add_argument("--steps", type=int, default=60)
     p.add_argument("--learned-reset", action="store_true", help="also run learned solvers with memory reset")
     p.add_argument("--safeguard", action="store_true", help="also run learned solvers with the safeguard on")
+    p.add_argument("--learned-only", action="store_true", help="skip L-BFGS and gradient descent, when another job runs them")
     p.add_argument("--resume", action="store_true", help="keep the rows already in OUT/sim.csv and run only the rest")
     p.add_argument("--from-csv", nargs="+", help="only print the table for finished sim.csv files")
     p.add_argument("--device")
@@ -198,7 +212,7 @@ def main():
     if a.from_csv:
         return print_table(read_rows(a.from_csv))
     score(a.runs, a.out, a.settings, a.budgets, a.split, a.batch, a.steps, a.device, a.learned_reset, a.safeguard,
-          a.resume)
+          a.resume, not a.learned_only)
 
 
 if __name__ == "__main__":

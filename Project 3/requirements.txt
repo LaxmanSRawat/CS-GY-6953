@@ -4,3 +4,4 @@ matplotlib
 pytest
 opencv-python-headless    # videos only
 cairocffi                 # videos only
+imageio-ffmpeg            # hair video and hair report figures only

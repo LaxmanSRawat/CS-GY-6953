@@ -74,9 +74,27 @@ Laxman's S01 work and the Colab runs (session 4 in `CLAUDE.md`) are not logged i
 
 **Results (test problems; verdicts in `strategies.md`).**
 - **Simulations, the main win.** Stiffness 300, 20 iterations per step: every learned model leaves 1.6-2.0% of each step undone, against 4.7% for L-BFGS (carried) and 19% for tuned GD; at 60 iterations 0.03-0.05% against 0.08%. Stiffness 1000, 20 iterations: 8.2-9.8% against 14.8%. Stiffness 1000, 60 iterations: L-BFGS is ahead (0.70% against 0.65-1.0%; only the seed-2 fine-tunes beat it). No failed simulation for any solver; the safeguard changes almost nothing.
-- **Single hard steps (bench, main).** Learned 5.4-5.6e-3 @60 against L-BFGS 1.1e-2 and tuned GD 5.6e-3; GD leads @150 (6.5e-4 against 8.1-9.8e-4) and L-BFGS from 300. Learned then L-BFGS is best @300 (2.0-2.2e-5). Softer hair (stiffness 30): learned ahead to 60 iterations, L-BFGS far ahead late. 10x stiffer (3000): tuned GD best throughout. Longer and denser hair: like main.
+- **Single hard steps (bench, main).** Learned 5.4-5.6e-3 @60 against L-BFGS 1.1e-2 and tuned GD 5.6e-3; GD leads @150 (6.5e-4 against 8.1-9.8e-4) and L-BFGS from 300. Learned then L-BFGS is best @300 (2.0-2.2e-5). Softer hair (stiffness 30): fine-tuned models ahead to 60 iterations, scratch only to 30 (7.0e-4 against L-BFGS's 4.8e-4 at 60), L-BFGS far ahead late. 10x stiffer (3000): tuned GD best throughout. Longer and denser hair: like main.
 - **Scratch against fine-tuning.** HAIR-A's simulation bar met, benchmark bar missed (GD at 150). Fine-tuning: the "a quarter of the steps" bar missed (scratch's final validation level reached after 65-90% of the steps); "as good" met, 1.1x (cloth) and 1.2x (crystal) better at 150. Fine-tuned runs never threw away an episode.
 
 **Video.** `nedo_lc/hair_video.py` renders `trajectories.pt` as side-by-side 3D panels with each solver's score in its title (matplotlib, MP4 through `imageio-ffmpeg`, otherwise GIF). `results/hair/video/hair_h300_20it.mp4`: 240 steps at stiffness 300, 20 iterations per step, L-BFGS, GD and the three seed-0 models. `trajectories.pt` (42 MB) is ignored by git.
 
 **Open.** A hair section for the report; Laxman to confirm where it goes; commit, push `project3-hair` and open a PR into `project3`; add Roshi to the proposal's team line.
+
+## Session 6, 2026-12-20 to 21 (Laxman with Claude): M01, Colab, S01, S02a and S02b
+
+Written afterwards from the commits and `strategies.md`, because this work had no entry. Numbers and verdicts are in `strategies.md`.
+
+- **M01 and G01 (12-20):** carrying the network's memory across time steps fixed the simulation failure without retraining; 30 runs were retrained on a Colab L4 and agree with the CPU runs.
+- **S01 (12-20 to 21):** `EpisodePool` trains the way NeDO does, and `rollout.py` scores inside simulations. Two pilots on validation problems led to NeDO's two safety checks and to tuning gradient descent on whole simulations. NeDO's full recipe met its bar; the short version (S01a) and longer single solves did not.
+- **S02a and S02b (12-21):** a display with switching pixels. The S01 model beats L-BFGS at stiffness 10 but one seed blows up at 30. Training with the field (3 runs, about 2.75 hours on the L4) removed every failure; its accuracy bar was narrowly missed.
+
+**Models.** The three S02b models were copied from Drive into `runs/field/` in session 7.
+
+## Session 7, 2026-12-21 (Laxman with Claude): review of the execution
+
+**What ran (Mac CPU, no training).** All tests; every table recomputed from the CSV files; gradient descent retuned on a wider grid; the same simulations rescored with longer polishes; the skipped steps counted; hair's rounding error measured; our training loop compared with NeDO's code. The results are in `strategies.md`, "Review of the execution".
+
+**Found and fixed.** No wrong score. A wrong note on how failed simulations enter the medians (S02a-rep), failures of gradient descent and single_long at f30 with 60 iterations that were not mentioned, an overstated line on soft hair (session 5), a comment claiming L-BFGS's memory stays exact under a switching field, `imageio-ffmpeg` missing from `requirements.txt`, the hair video caption not saying that gradient descent is shown with its weaker memory choice, a README without S01 and S02, and no log entry for session 6.
+
+**Open.** R01 (crystal report figures).

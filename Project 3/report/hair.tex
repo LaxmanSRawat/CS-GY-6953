@@ -87,7 +87,7 @@ Learned (cloth) 30 it., then L-BFGS & $2.3\times10^{-2}$ & $7.2\times10^{-3}$ & 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figs/hair_frame.png}
-\caption{One test simulation at stiffness 300 with 20 iterations per step (still from the video \texttt{results/hair/video/hair\_h300\_20it.mp4}). Each panel runs its own simulation from the same start on the same moving head; titles give the share of each step left undone over this simulation.}
+\caption{One test simulation at stiffness 300 with 20 iterations per step (still from the video \texttt{results/hair/video/hair\_h300\_20it.mp4}). Each panel runs its own simulation from the same start on the same moving head; titles give the median share of each step left undone from the two-simulation video run. L-BFGS and gradient descent are shown with their memory carried; gradient descent does somewhat better with it reset (24\% instead of 29\% here), and Table~\ref{tab:hair-sim} uses the better choice.}
 \label{fig:hair-frame}
 \end{figure}
 
