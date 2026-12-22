@@ -2,7 +2,7 @@
 
 **Task**: open-ended deep learning project. We apply the training recipe of NeDO (a small learned optimizer for cloth, [github.com/zhojyu/nedo](https://github.com/zhojyu/nedo)) to nematic liquid crystals and study what makes the learned solver fast and stable.
 **Deadline**: report and code due **2026-12-22 23:59 ET**. The course brief (`project3.pdf`, not in the repo) requires crediting external code and any LLM help, and every member must understand what is submitted.
-**Team**: Laxman Singh Rawat, Yathin Reddy Duvuru and Roshi (hair, session 5).
+**Team**: Laxman Singh Rawat, Yathin Reddy Duvuru and Roshi Bhati (hair, session 5).
 
 **Read before working**: [proposal.md](proposal.md) (research question, experiments A to E, hypotheses), [strategies.md](strategies.md) (every experiment, its bar and its result, and "Where things stand") and [session-history.md](session-history.md) (the running log). **When the user sends `--conclude`**, close the session as the root `CLAUDE.md` describes.
 
