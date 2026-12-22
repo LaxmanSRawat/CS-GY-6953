@@ -1,0 +1,7 @@
+00:05 f300, 60 iterations, learned nedo/nedo_full_s1 carried: undone 41.672%, failed 38%, 826 s
+00:18 f300, 60 iterations, safeguard nedo/nedo_full_s1 carried: undone 24.641%, failed 0%, 751 s
+f300, 60 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+f300       60  learned   nedo/nedo_full                     41.672%              -            3.9e-01     38%
+f300       60  safeguard nedo/nedo_full                     24.641%              -            2.9e-01      0%

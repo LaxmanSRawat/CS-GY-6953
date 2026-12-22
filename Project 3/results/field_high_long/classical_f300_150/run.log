@@ -1,0 +1,10 @@
+f300, 150 iterations: tuned GD, memory carried {'step': 1.5, 'momentum': 0.9}, reset {'step': 1.5, 'momentum': 0.9}
+23:37 f300, 150 iterations, L-BFGS - carried: undone 0.004%, failed 0%, 192 s
+23:41 f300, 150 iterations, L-BFGS - reset: undone 0.024%, failed 0%, 222 s
+23:46 f300, 150 iterations, tuned GD - carried: undone 1.219%, failed 0%, 317 s
+23:51 f300, 150 iterations, tuned GD - reset: undone 0.824%, failed 0%, 311 s
+f300, 150 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+f300      150  L-BFGS    -                                   0.004%         0.024%            1.3e-02      0%
+f300      150  tuned GD  -                                   1.219%         0.824%            3.0e-02      0%

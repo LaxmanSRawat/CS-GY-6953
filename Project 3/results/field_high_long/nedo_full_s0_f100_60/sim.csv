@@ -1,0 +1,3 @@
+setting,budget,solver,run,memory,undone,undone_worst_start,residual,failed,ms_per_iteration
+f100,60,learned,nedo/nedo_full_s0,carried,inf,inf,inf,0.75,129.30452029724592
+f100,60,safeguard,nedo/nedo_full_s0,carried,0.04003552066091018,0.13826259087011272,0.16595869036462854,0.0,123.8939537704748
