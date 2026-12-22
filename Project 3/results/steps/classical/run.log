@@ -1,0 +1,18 @@
+k30, 20 iterations: tuned GD, memory carried {'step': 2.0, 'momentum': 0.9}, reset {'step': 1.5, 'momentum': 0.8}
+22:56 k30, 20 iterations, L-BFGS - carried: undone 2.175%, failed 0%, 22 s
+22:56 k30, 20 iterations, L-BFGS - reset: undone 4.461%, failed 0%, 20 s
+22:57 k30, 20 iterations, tuned GD - carried: undone 3.182%, failed 0%, 15 s
+22:57 k30, 20 iterations, tuned GD - reset: undone 53.595%, failed 0%, 17 s
+k30, 20 iterations per step: done
+f30, 20 iterations: tuned GD, memory carried {'step': 2.0, 'momentum': 0.8}, reset {'step': 1.5, 'momentum': 0.8}
+22:59 f30, 20 iterations, L-BFGS - carried: undone 23.688%, failed 0%, 80 s
+23:01 f30, 20 iterations, L-BFGS - reset: undone 18.858%, failed 0%, 86 s
+23:02 f30, 20 iterations, tuned GD - carried: undone 25.957%, failed 0%, 97 s
+23:04 f30, 20 iterations, tuned GD - reset: undone 39.224%, failed 0%, 101 s
+f30, 20 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+k30        20  L-BFGS    -                                   2.175%         4.461%            3.5e-01      0%
+k30        20  tuned GD  -                                   3.182%        53.595%            1.8e-01      0%
+f30        20  L-BFGS    -                                  23.688%        18.858%            5.1e-01      0%
+f30        20  tuned GD  -                                  25.957%        39.224%            2.6e-01      0%

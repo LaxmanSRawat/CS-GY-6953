@@ -1,0 +1,8 @@
+23:05 k30, 20 iterations, learned field/nedo_field_s2 carried: undone 4.394%, failed 0%, 212 s
+k30, 20 iterations per step: done
+23:09 f30, 20 iterations, learned field/nedo_field_s2 carried: undone 7.998%, failed 0%, 257 s
+f30, 20 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+k30        20  learned   field/nedo_field                    4.394%              -            5.7e-01      0%
+f30        20  learned   field/nedo_field                    7.998%              -            3.6e-01      0%

@@ -1,0 +1,8 @@
+22:57 k30, 20 iterations, learned nedo/nedo_full_s2 carried: undone 4.695%, failed 0%, 145 s
+k30, 20 iterations per step: done
+23:02 f30, 20 iterations, learned nedo/nedo_full_s2 carried: undone 7.804%, failed 0%, 253 s
+f30, 20 iterations per step: done
+
+setting iters  solver    variant                    undone, carried  undone, reset  residual, carried  failed
+k30        20  learned   nedo/nedo_full                      4.695%              -            5.7e-01      0%
+f30        20  learned   nedo/nedo_full                      7.804%              -            3.9e-01      0%

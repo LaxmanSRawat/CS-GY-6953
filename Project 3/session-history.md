@@ -87,7 +87,7 @@ Written afterwards from the commits and `strategies.md`, because this work had n
 
 - **M01 and G01 (12-20):** carrying the network's memory across time steps fixed the simulation failure without retraining; 30 runs were retrained on a Colab L4 and agree with the CPU runs.
 - **S01 (12-20 to 21):** `EpisodePool` trains the way NeDO does, and `rollout.py` scores inside simulations. Two pilots on validation problems led to NeDO's two safety checks and to tuning gradient descent on whole simulations. NeDO's full recipe met its bar; the short version (S01a) and longer single solves did not.
-- **S02a and S02b (12-21):** a display with switching pixels. The S01 model beats L-BFGS at stiffness 10 but one seed blows up at 30. Training with the field (3 runs, about 2.75 hours on the L4) removed every failure; its accuracy bar was narrowly missed.
+- **S02a and S02b (12-21):** a display with switching pixels. The S01 model beats L-BFGS at stiffness 10 but one seed blows up at 30. Training with the field (3 runs, about 2.75 hours on the L4) removed every failure on the L4 (a later rerun on the Mac has one); its accuracy bar was narrowly missed.
 
 **Models.** The three S02b models were copied from Drive into `runs/field/` in session 7.
 
